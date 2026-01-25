@@ -1,48 +1,21 @@
 // ==UserScript==
 // @name Stash Checker
 // @description Add checkmarks on porn websites to scenes/performers that are present in your own Stash instance.
-// @version 1.1.0
+// @version 1.2.1
 // @author timo95
 // @match *://adultanime.dbsearch.net/*
-// @match *://www.brazzers.com/*
-// @match *://coomer.su/*
+// @match *://coomer.st/*
 // @match *://erommdtube.com/*
+// @match *://duga.jp/*
 // @match *://fansdb.cc/*
 // @match *://fansdb.xyz/*
 // @match *://fansly.com/*
-// @match *://www.slayed.com/*
-// @match *://www.blacked.com/*
-// @match *://www.tushy.com/*
-// @match *://www.vixen.com/*
-// @match *://www.blackedraw.com/*
-// @match *://www.tushyraw.com/*
-// @match *://www.deeper.com/*
-// @match *://www.milfy.com/*
-// @match *://www.wifey.com/*
-// @match *://www.angelslove.xxx/*
-// @match *://www.sensuallove.xxx/*
-// @match *://www.wowgirlsblog.com/*
-// @match *://www.ultrafilms.xxx/*
-// @match *://www.18onlygirlsblog.com/*
-// @match *://www.metart.com/*
-// @match *://www.metartx.com/*
-// @match *://www.sexart.com/*
-// @match *://www.vivthomas.com/*
-// @match *://www.thelifeerotic.com/*
-// @match *://www.straplez.com/*
-// @match *://www.errotica-archives.com/*
-// @match *://www.domai.com/*
-// @match *://www.goddessnudes.com/*
-// @match *://www.eroticbeauty.com/*
-// @match *://www.lovehairy.com/*
-// @match *://www.alsscan.com/*
-// @match *://www.rylskyart.com/*
-// @match *://www.eternaldesire.com/*
+// @match *://fc2ppvdb.com/*
 // @match *://gayeroticvideoindex.com/*
 // @match *://hobby.porn/*
 // @match *://javdb.com/*
 // @match *://javstash.org/*
-// @match *://kemono.su/*
+// @match *://kemono.cr/*
 // @match *://onlyfans.com/*
 // @match *://oreno3d.com/*
 // @match *://pmvhaven.com/*
@@ -54,7 +27,9 @@
 // @match *://warashi-asian-pornstars.fr/*
 // @match *://www.adultfilmdatabase.com/*
 // @match *://www.animecharactersdatabase.com/*
+// @match *://www.avbase.net/*
 // @match *://www.babepedia.com/*
+// @match *://www.brazzers.com/*
 // @match *://www.clips4sale.com/*
 // @match *://www.data18.com/*
 // @match *://www.freeones.com/*
@@ -69,6 +44,34 @@
 // @match *://www.thenude.com/*
 // @match *://xcity.jp/*
 // @match *://xslist.org/*
+// @match *://www.alsscan.com/*
+// @match *://www.domai.com/*
+// @match *://www.eroticbeauty.com/*
+// @match *://www.errotica-archives.com/*
+// @match *://www.eternaldesire.com/*
+// @match *://www.goddessnudes.com/*
+// @match *://www.lovehairy.com/*
+// @match *://www.metart.com/*
+// @match *://www.metartx.com/*
+// @match *://www.rylskyart.com/*
+// @match *://www.sexart.com/*
+// @match *://www.straplez.com/*
+// @match *://www.thelifeerotic.com/*
+// @match *://www.vivthomas.com/*
+// @match *://www.blacked.com/*
+// @match *://www.blackedraw.com/*
+// @match *://www.deeper.com/*
+// @match *://www.milfy.com/*
+// @match *://www.slayed.com/*
+// @match *://www.tushy.com/*
+// @match *://www.tushyraw.com/*
+// @match *://www.vixen.com/*
+// @match *://www.wifey.com/*
+// @match *://www.18onlygirlsblog.com/*
+// @match *://www.angelslove.xxx/*
+// @match *://www.sensuallove.xxx/*
+// @match *://www.ultrafilms.xxx/*
+// @match *://www.wowgirlsblog.com/*
 // @connect localhost
 // @connect *
 // @downloadURL https://github.com/timo95/stash-checker/releases/latest/download/index.prod.user.js
@@ -89,7 +92,7 @@
 (() => {
   "use strict";
   var __webpack_modules__ = {
-    6: (module, __webpack_exports__, __webpack_require__) => {
+    6(module, __webpack_exports__, __webpack_require__) {
       __webpack_require__.a(module, (async (__webpack_handle_async_dependencies__, __webpack_async_result__) => {
         try {
           __webpack_require__.d(__webpack_exports__, {
@@ -102,7 +105,7 @@
           var sortablejs__WEBPACK_IMPORTED_MODULE_3__ = __webpack_require__(246);
           var _utils__WEBPACK_IMPORTED_MODULE_4__ = __webpack_require__(185);
           var _providers__WEBPACK_IMPORTED_MODULE_5__ = __webpack_require__(710);
-          var _htmlHelper__WEBPACK_IMPORTED_MODULE_6__ = __webpack_require__(519);
+          var _util_htmlHelper__WEBPACK_IMPORTED_MODULE_6__ = __webpack_require__(128);
           var __webpack_async_dependencies__ = __webpack_handle_async_dependencies__([ _settings__WEBPACK_IMPORTED_MODULE_0__, _providers__WEBPACK_IMPORTED_MODULE_5__ ]);
           [_settings__WEBPACK_IMPORTED_MODULE_0__, _providers__WEBPACK_IMPORTED_MODULE_5__] = __webpack_async_dependencies__.then ? (await __webpack_async_dependencies__)() : __webpack_async_dependencies__;
           const customDisplayRules = await (0, _storage__WEBPACK_IMPORTED_MODULE_2__._W)(_storage__WEBPACK_IMPORTED_MODULE_2__.Zg.CustomDisplayRules, []);
@@ -113,15 +116,15 @@
             populateDisplaySection(displaySection);
           }
           function populateDisplaySection(displaySection) {
-            let table = (0, _htmlHelper__WEBPACK_IMPORTED_MODULE_6__.ZR)();
-            let tableHead = (0, _htmlHelper__WEBPACK_IMPORTED_MODULE_6__.Ve)();
+            let table = (0, _util_htmlHelper__WEBPACK_IMPORTED_MODULE_6__.ZR)();
+            let tableHead = (0, _util_htmlHelper__WEBPACK_IMPORTED_MODULE_6__.Ve)();
             tableHead.append(tableHeadRow());
             table.append(tableHead);
-            let tableBody = (0, _htmlHelper__WEBPACK_IMPORTED_MODULE_6__.$0)();
+            let tableBody = (0, _util_htmlHelper__WEBPACK_IMPORTED_MODULE_6__.$0)();
             tableBody.id = "stashChecker-displayRules";
             table.append(tableBody);
             displaySection.append(table);
-            displaySection.append((0, _htmlHelper__WEBPACK_IMPORTED_MODULE_6__.qi)());
+            displaySection.append((0, _util_htmlHelper__WEBPACK_IMPORTED_MODULE_6__.qi)());
             displaySection.append((0, _settings__WEBPACK_IMPORTED_MODULE_0__.jr)("Add Rule", addRuleListener, [ "align-end" ]));
             sortablejs__WEBPACK_IMPORTED_MODULE_3__.Ay.create(tableBody, {
               onEnd: event => {
@@ -138,27 +141,27 @@
             tableBody.replaceChildren(...tableRows);
           }
           function tableHeadRow() {
-            let row = (0, _htmlHelper__WEBPACK_IMPORTED_MODULE_6__.dc)();
+            let row = (0, _util_htmlHelper__WEBPACK_IMPORTED_MODULE_6__.dc)();
             let values = [ "Type", "URL Pattern", "GraphQL Filter", "Color", "Preview", "" ];
             row.innerHTML = values.map((value => `<th>${value}</th>`)).join("");
             return row;
           }
           function tableRow(customRule, index) {
-            let row = (0, _htmlHelper__WEBPACK_IMPORTED_MODULE_6__.dc)();
-            let preview = (0, _htmlHelper__WEBPACK_IMPORTED_MODULE_6__.VI)("stashCheckerSymbol", "stashCheckerPreview");
+            let row = (0, _util_htmlHelper__WEBPACK_IMPORTED_MODULE_6__.dc)();
+            let preview = (0, _util_htmlHelper__WEBPACK_IMPORTED_MODULE_6__.VI)("stashCheckerSymbol", "stashCheckerPreview");
             preview.innerHTML = _providers__WEBPACK_IMPORTED_MODULE_5__.i3.get(_providers__WEBPACK_IMPORTED_MODULE_5__.vw.checkMark);
             preview.style.color = customRule.display.color;
-            let previewCell = (0, _htmlHelper__WEBPACK_IMPORTED_MODULE_6__.Tg)("center");
+            let previewCell = (0, _util_htmlHelper__WEBPACK_IMPORTED_MODULE_6__.Tg)("center");
             previewCell.append(preview);
-            let buttonCell = (0, _htmlHelper__WEBPACK_IMPORTED_MODULE_6__.Tg)();
-            let buttonCellInner = (0, _htmlHelper__WEBPACK_IMPORTED_MODULE_6__.Sw)("buttonCell");
+            let buttonCell = (0, _util_htmlHelper__WEBPACK_IMPORTED_MODULE_6__.Tg)();
+            let buttonCellInner = (0, _util_htmlHelper__WEBPACK_IMPORTED_MODULE_6__.Sw)("buttonCell");
             buttonCellInner.append(editButton(index), deleteButton(index));
             buttonCell.append(buttonCellInner);
             row.append(htmlCell(customRule.target), htmlCell(customRule.pattern), htmlCell(customRule.filter), htmlCell(customRule.display.color), previewCell, buttonCell);
             return row;
           }
           function htmlCell(innerHtml) {
-            let htmlCell = (0, _htmlHelper__WEBPACK_IMPORTED_MODULE_6__.Tg)();
+            let htmlCell = (0, _util_htmlHelper__WEBPACK_IMPORTED_MODULE_6__.Tg)();
             htmlCell.innerHTML = innerHtml;
             return htmlCell;
           }
@@ -215,7 +218,7 @@
         }
       }), 1);
     },
-    42: (__unused_webpack_module, __webpack_exports__, __webpack_require__) => {
+    42(__unused_webpack_module, __webpack_exports__, __webpack_require__) {
       __webpack_require__.d(__webpack_exports__, {
         AA: () => initTooltip,
         Mf: () => symbolMouseoutListener,
@@ -260,8 +263,9 @@
       function floating_ui_utils_getAxisLength(axis) {
         return axis === "y" ? "height" : "width";
       }
+      const yAxisSides = new Set([ "top", "bottom" ]);
       function floating_ui_utils_getSideAxis(placement) {
-        return [ "top", "bottom" ].includes(floating_ui_utils_getSide(placement)) ? "y" : "x";
+        return yAxisSides.has(floating_ui_utils_getSide(placement)) ? "y" : "x";
       }
       function floating_ui_utils_getAlignmentAxis(placement) {
         return floating_ui_utils_getOppositeAxis(floating_ui_utils_getSideAxis(placement));
@@ -282,20 +286,20 @@
       function floating_ui_utils_getOppositeAlignmentPlacement(placement) {
         return placement.replace(/start|end/g, (alignment => oppositeAlignmentMap[alignment]));
       }
+      const lrPlacement = [ "left", "right" ];
+      const rlPlacement = [ "right", "left" ];
+      const tbPlacement = [ "top", "bottom" ];
+      const btPlacement = [ "bottom", "top" ];
       function getSideList(side, isStart, rtl) {
-        const lr = [ "left", "right" ];
-        const rl = [ "right", "left" ];
-        const tb = [ "top", "bottom" ];
-        const bt = [ "bottom", "top" ];
         switch (side) {
          case "top":
          case "bottom":
-          if (rtl) return isStart ? rl : lr;
-          return isStart ? lr : rl;
+          if (rtl) return isStart ? rlPlacement : lrPlacement;
+          return isStart ? lrPlacement : rlPlacement;
 
          case "left":
          case "right":
-          return isStart ? tb : bt;
+          return isStart ? tbPlacement : btPlacement;
 
          default:
           return [];
@@ -644,10 +648,8 @@
               const nextIndex = (((_middlewareData$flip2 = middlewareData.flip) == null ? void 0 : _middlewareData$flip2.index) || 0) + 1;
               const nextPlacement = placements[nextIndex];
               if (nextPlacement) {
-                var _overflowsData$;
                 const ignoreCrossAxisOverflow = checkCrossAxis === "alignment" ? initialSideAxis !== floating_ui_utils_getSideAxis(nextPlacement) : false;
-                const hasInitialMainAxisOverflow = ((_overflowsData$ = overflowsData[0]) == null ? void 0 : _overflowsData$.overflows[0]) > 0;
-                if (!ignoreCrossAxisOverflow || hasInitialMainAxisOverflow) return {
+                if (!ignoreCrossAxisOverflow || overflowsData.every((d => floating_ui_utils_getSideAxis(d.placement) === initialSideAxis ? d.overflows[0] > 0 : true))) return {
                   data: {
                     index: nextIndex,
                     overflows: overflowsData
@@ -841,13 +843,14 @@
           }
         };
       };
+      const originSides = new Set([ "left", "top" ]);
       async function convertValueToCoords(state, options) {
         const {placement, platform, elements} = state;
         const rtl = await (platform.isRTL == null ? void 0 : platform.isRTL(elements.floating));
         const side = floating_ui_utils_getSide(placement);
         const alignment = floating_ui_utils_getAlignment(placement);
         const isVertical = floating_ui_utils_getSideAxis(placement) === "y";
-        const mainAxisMulti = [ "left", "top" ].includes(side) ? -1 : 1;
+        const mainAxisMulti = originSides.has(side) ? -1 : 1;
         const crossAxisMulti = rtl && isVertical ? -1 : 1;
         const rawValue = floating_ui_utils_evaluate(options, state);
         let {mainAxis, crossAxis, alignmentAxis} = typeof rawValue === "number" ? {
@@ -904,14 +907,14 @@
                   y
                 };
               }
-            }, ...detectOverflowOptions} = evaluate(options, state);
+            }, ...detectOverflowOptions} = floating_ui_utils_evaluate(options, state);
             const coords = {
               x,
               y
             };
             const overflow = await detectOverflow(state, detectOverflowOptions);
-            const crossAxis = getSideAxis(getSide(placement));
-            const mainAxis = getOppositeAxis(crossAxis);
+            const crossAxis = floating_ui_utils_getSideAxis(floating_ui_utils_getSide(placement));
+            const mainAxis = floating_ui_utils_getOppositeAxis(crossAxis);
             let mainAxisCoord = coords[mainAxis];
             let crossAxisCoord = coords[crossAxis];
             if (checkMainAxis) {
@@ -919,14 +922,14 @@
               const maxSide = mainAxis === "y" ? "bottom" : "right";
               const min = mainAxisCoord + overflow[minSide];
               const max = mainAxisCoord - overflow[maxSide];
-              mainAxisCoord = clamp(min, mainAxisCoord, max);
+              mainAxisCoord = floating_ui_utils_clamp(min, mainAxisCoord, max);
             }
             if (checkCrossAxis) {
               const minSide = crossAxis === "y" ? "top" : "left";
               const maxSide = crossAxis === "y" ? "bottom" : "right";
               const min = crossAxisCoord + overflow[minSide];
               const max = crossAxisCoord - overflow[maxSide];
-              crossAxisCoord = clamp(min, crossAxisCoord, max);
+              crossAxisCoord = floating_ui_utils_clamp(min, crossAxisCoord, max);
             }
             const limitedCoords = limiter.fn({
               ...state,
@@ -980,7 +983,7 @@
             if (checkCrossAxis) {
               var _middlewareData$offse, _middlewareData$offse2;
               const len = mainAxis === "y" ? "width" : "height";
-              const isOriginSide = [ "top", "left" ].includes(getSide(placement));
+              const isOriginSide = originSides.has(getSide(placement));
               const limitMin = rects.reference[crossAxis] - rects.floating[len] + (isOriginSide ? ((_middlewareData$offse = middlewareData.offset) == null ? void 0 : _middlewareData$offse[crossAxis]) || 0 : 0) + (isOriginSide ? 0 : computedOffset.crossAxis);
               const limitMax = rects.reference[crossAxis] + rects.reference[len] + (isOriginSide ? 0 : ((_middlewareData$offse2 = middlewareData.offset) == null ? void 0 : _middlewareData$offse2[crossAxis]) || 0) - (isOriginSide ? computedOffset.crossAxis : 0);
               if (crossAxisCoord < limitMin) crossAxisCoord = limitMin; else if (crossAxisCoord > limitMax) crossAxisCoord = limitMax;
@@ -1077,26 +1080,32 @@
         if (!hasWindow() || typeof ShadowRoot === "undefined") return false;
         return value instanceof ShadowRoot || value instanceof getWindow(value).ShadowRoot;
       }
+      const invalidOverflowDisplayValues = new Set([ "inline", "contents" ]);
       function isOverflowElement(element) {
-        const {overflow, overflowX, overflowY, display} = getComputedStyle(element);
-        return /auto|scroll|overlay|hidden|clip/.test(overflow + overflowY + overflowX) && ![ "inline", "contents" ].includes(display);
+        const {overflow, overflowX, overflowY, display} = floating_ui_utils_dom_getComputedStyle(element);
+        return /auto|scroll|overlay|hidden|clip/.test(overflow + overflowY + overflowX) && !invalidOverflowDisplayValues.has(display);
       }
+      const tableElements = new Set([ "table", "td", "th" ]);
       function isTableElement(element) {
-        return [ "table", "td", "th" ].includes(getNodeName(element));
+        return tableElements.has(getNodeName(element));
       }
+      const topLayerSelectors = [ ":popover-open", ":modal" ];
       function isTopLayer(element) {
-        return [ ":popover-open", ":modal" ].some((selector => {
+        return topLayerSelectors.some((selector => {
           try {
             return element.matches(selector);
-          } catch (e) {
+          } catch (_e) {
             return false;
           }
         }));
       }
+      const transformProperties = [ "transform", "translate", "scale", "rotate", "perspective" ];
+      const willChangeValues = [ "transform", "translate", "scale", "rotate", "perspective", "filter" ];
+      const containValues = [ "paint", "layout", "strict", "content" ];
       function isContainingBlock(elementOrCss) {
         const webkit = isWebKit();
-        const css = isElement(elementOrCss) ? getComputedStyle(elementOrCss) : elementOrCss;
-        return [ "transform", "translate", "scale", "rotate", "perspective" ].some((value => css[value] ? css[value] !== "none" : false)) || (css.containerType ? css.containerType !== "normal" : false) || !webkit && (css.backdropFilter ? css.backdropFilter !== "none" : false) || !webkit && (css.filter ? css.filter !== "none" : false) || [ "transform", "translate", "scale", "rotate", "perspective", "filter" ].some((value => (css.willChange || "").includes(value))) || [ "paint", "layout", "strict", "content" ].some((value => (css.contain || "").includes(value)));
+        const css = isElement(elementOrCss) ? floating_ui_utils_dom_getComputedStyle(elementOrCss) : elementOrCss;
+        return transformProperties.some((value => css[value] ? css[value] !== "none" : false)) || (css.containerType ? css.containerType !== "normal" : false) || !webkit && (css.backdropFilter ? css.backdropFilter !== "none" : false) || !webkit && (css.filter ? css.filter !== "none" : false) || willChangeValues.some((value => (css.willChange || "").includes(value))) || containValues.some((value => (css.contain || "").includes(value)));
       }
       function getContainingBlock(element) {
         let currentNode = getParentNode(element);
@@ -1110,10 +1119,11 @@
         if (typeof CSS === "undefined" || !CSS.supports) return false;
         return CSS.supports("-webkit-backdrop-filter", "none");
       }
+      const lastTraversableNodeNames = new Set([ "html", "body", "#document" ]);
       function isLastTraversableNode(node) {
-        return [ "html", "body", "#document" ].includes(getNodeName(node));
+        return lastTraversableNodeNames.has(getNodeName(node));
       }
-      function getComputedStyle(element) {
+      function floating_ui_utils_dom_getComputedStyle(element) {
         return getWindow(element).getComputedStyle(element);
       }
       function getNodeScroll(element) {
@@ -1154,7 +1164,7 @@
         return win.parent && Object.getPrototypeOf(win.parent) ? win.frameElement : null;
       }
       function getCssDimensions(element) {
-        const css = getComputedStyle(element);
+        const css = floating_ui_utils_dom_getComputedStyle(element);
         let width = parseFloat(css.width) || 0;
         let height = parseFloat(css.height) || 0;
         const hasOffset = isHTMLElement(element);
@@ -1224,7 +1234,7 @@
           while (currentIFrame && offsetParent && offsetWin !== currentWin) {
             const iframeScale = getScale(currentIFrame);
             const iframeRect = currentIFrame.getBoundingClientRect();
-            const css = getComputedStyle(currentIFrame);
+            const css = floating_ui_utils_dom_getComputedStyle(currentIFrame);
             const left = iframeRect.left + (currentIFrame.clientLeft + parseFloat(css.paddingLeft)) * iframeScale.x;
             const top = iframeRect.top + (currentIFrame.clientTop + parseFloat(css.paddingTop)) * iframeScale.y;
             x *= iframeScale.x;
@@ -1249,10 +1259,9 @@
         if (!rect) return getBoundingClientRect(floating_ui_utils_dom_getDocumentElement(element)).left + leftScroll;
         return rect.left + leftScroll;
       }
-      function getHTMLOffset(documentElement, scroll, ignoreScrollbarX) {
-        if (ignoreScrollbarX === void 0) ignoreScrollbarX = false;
+      function getHTMLOffset(documentElement, scroll) {
         const htmlRect = documentElement.getBoundingClientRect();
-        const x = htmlRect.left + scroll.scrollLeft - (ignoreScrollbarX ? 0 : getWindowScrollBarX(documentElement, htmlRect));
+        const x = htmlRect.left + scroll.scrollLeft - getWindowScrollBarX(documentElement, htmlRect);
         const y = htmlRect.top + scroll.scrollTop;
         return {
           x,
@@ -1281,7 +1290,7 @@
             offsets.y = offsetRect.y + offsetParent.clientTop;
           }
         }
-        const htmlOffset = documentElement && !isOffsetParentAnElement && !isFixed ? getHTMLOffset(documentElement, scroll, true) : createCoords(0);
+        const htmlOffset = documentElement && !isOffsetParentAnElement && !isFixed ? getHTMLOffset(documentElement, scroll) : createCoords(0);
         return {
           width: rect.width * scale.x,
           height: rect.height * scale.y,
@@ -1300,7 +1309,7 @@
         const height = floating_ui_utils_max(html.scrollHeight, html.clientHeight, body.scrollHeight, body.clientHeight);
         let x = -scroll.scrollLeft + getWindowScrollBarX(element);
         const y = -scroll.scrollTop;
-        if (getComputedStyle(body).direction === "rtl") x += floating_ui_utils_max(html.clientWidth, body.clientWidth) - width;
+        if (floating_ui_utils_dom_getComputedStyle(body).direction === "rtl") x += floating_ui_utils_max(html.clientWidth, body.clientWidth) - width;
         return {
           width,
           height,
@@ -1308,6 +1317,7 @@
           y
         };
       }
+      const SCROLLBAR_MAX = 25;
       function getViewportRect(element, strategy) {
         const win = getWindow(element);
         const html = floating_ui_utils_dom_getDocumentElement(element);
@@ -1325,6 +1335,15 @@
             y = visualViewport.offsetTop;
           }
         }
+        const windowScrollbarX = getWindowScrollBarX(html);
+        if (windowScrollbarX <= 0) {
+          const doc = html.ownerDocument;
+          const body = doc.body;
+          const bodyStyles = getComputedStyle(body);
+          const bodyMarginInline = doc.compatMode === "CSS1Compat" ? parseFloat(bodyStyles.marginLeft) + parseFloat(bodyStyles.marginRight) || 0 : 0;
+          const clippingStableScrollbarWidth = Math.abs(html.clientWidth - body.clientWidth - bodyMarginInline);
+          if (clippingStableScrollbarWidth <= SCROLLBAR_MAX) width -= clippingStableScrollbarWidth;
+        } else if (windowScrollbarX <= SCROLLBAR_MAX) width += windowScrollbarX;
         return {
           width,
           height,
@@ -1332,6 +1351,7 @@
           y
         };
       }
+      const absoluteOrFixed = new Set([ "absolute", "fixed" ]);
       function getInnerBoundingClientRect(element, strategy) {
         const clientRect = getBoundingClientRect(element, true, strategy === "fixed");
         const top = clientRect.top + element.clientTop;
@@ -1364,20 +1384,20 @@
       function hasFixedPositionAncestor(element, stopNode) {
         const parentNode = getParentNode(element);
         if (parentNode === stopNode || !isElement(parentNode) || isLastTraversableNode(parentNode)) return false;
-        return getComputedStyle(parentNode).position === "fixed" || hasFixedPositionAncestor(parentNode, stopNode);
+        return floating_ui_utils_dom_getComputedStyle(parentNode).position === "fixed" || hasFixedPositionAncestor(parentNode, stopNode);
       }
       function getClippingElementAncestors(element, cache) {
         const cachedResult = cache.get(element);
         if (cachedResult) return cachedResult;
         let result = floating_ui_utils_dom_getOverflowAncestors(element, [], false).filter((el => isElement(el) && getNodeName(el) !== "body"));
         let currentContainingBlockComputedStyle = null;
-        const elementIsFixed = getComputedStyle(element).position === "fixed";
+        const elementIsFixed = floating_ui_utils_dom_getComputedStyle(element).position === "fixed";
         let currentNode = elementIsFixed ? getParentNode(element) : element;
         while (isElement(currentNode) && !isLastTraversableNode(currentNode)) {
-          const computedStyle = getComputedStyle(currentNode);
+          const computedStyle = floating_ui_utils_dom_getComputedStyle(currentNode);
           const currentNodeIsContaining = isContainingBlock(currentNode);
           if (!currentNodeIsContaining && computedStyle.position === "fixed") currentContainingBlockComputedStyle = null;
-          const shouldDropCurrentNode = elementIsFixed ? !currentNodeIsContaining && !currentContainingBlockComputedStyle : !currentNodeIsContaining && computedStyle.position === "static" && !!currentContainingBlockComputedStyle && [ "absolute", "fixed" ].includes(currentContainingBlockComputedStyle.position) || isOverflowElement(currentNode) && !currentNodeIsContaining && hasFixedPositionAncestor(element, currentNode);
+          const shouldDropCurrentNode = elementIsFixed ? !currentNodeIsContaining && !currentContainingBlockComputedStyle : !currentNodeIsContaining && computedStyle.position === "static" && !!currentContainingBlockComputedStyle && absoluteOrFixed.has(currentContainingBlockComputedStyle.position) || isOverflowElement(currentNode) && !currentNodeIsContaining && hasFixedPositionAncestor(element, currentNode);
           if (shouldDropCurrentNode) result = result.filter((ancestor => ancestor !== currentNode)); else currentContainingBlockComputedStyle = computedStyle;
           currentNode = getParentNode(currentNode);
         }
@@ -1444,10 +1464,10 @@
         };
       }
       function isStaticPositioned(element) {
-        return getComputedStyle(element).position === "static";
+        return floating_ui_utils_dom_getComputedStyle(element).position === "static";
       }
       function getTrueOffsetParent(element, polyfill) {
-        if (!isHTMLElement(element) || getComputedStyle(element).position === "fixed") return null;
+        if (!isHTMLElement(element) || floating_ui_utils_dom_getComputedStyle(element).position === "fixed") return null;
         if (polyfill) return polyfill(element);
         let rawOffsetParent = element.offsetParent;
         if (floating_ui_utils_dom_getDocumentElement(element) === rawOffsetParent) rawOffsetParent = rawOffsetParent.ownerDocument.body;
@@ -1484,7 +1504,7 @@
         };
       };
       function isRTL(element) {
-        return getComputedStyle(element).direction === "rtl";
+        return floating_ui_utils_dom_getComputedStyle(element).direction === "rtl";
       }
       const platform = {
         convertOffsetParentRelativeRectToViewportRelativeRect,
@@ -1608,7 +1628,7 @@
       const floating_ui_dom_detectOverflow = null && detectOverflow$1;
       const floating_ui_dom_offset = offset;
       const floating_ui_dom_autoPlacement = null && autoPlacement$1;
-      const floating_ui_dom_shift = null && shift$1;
+      const floating_ui_dom_shift = shift;
       const floating_ui_dom_flip = flip;
       const floating_ui_dom_size = null && size$1;
       const floating_ui_dom_hide = null && hide$1;
@@ -1630,7 +1650,7 @@
           platform: platformWithCache
         });
       };
-      var htmlHelper = __webpack_require__(519);
+      var htmlHelper = __webpack_require__(128);
       const tooltipWindowId = "stashChecker-tooltipWindow";
       const outHandleKey = "outHandle";
       const inHandleKey = "inHandle";
@@ -1675,7 +1695,9 @@
         let config = {
           placement: "top",
           strategy: "absolute",
-          middleware: [ floating_ui_dom_flip(), floating_ui_dom_offset(10) ]
+          middleware: [ floating_ui_dom_flip(), floating_ui_dom_offset(10), floating_ui_dom_shift({
+            padding: 5
+          }) ]
         };
         floating_ui_dom_computePosition(stashSymbol, tooltipWindow, config).then((({x, y}) => {
           tooltipWindow.style.left = `${x}px`;
@@ -1690,7 +1712,7 @@
         if (string !== null) return parseInt(string); else return;
       }
     },
-    44: (module, __webpack_exports__, __webpack_require__) => {
+    44(module, __webpack_exports__, __webpack_require__) {
       __webpack_require__.a(module, (async (__webpack_handle_async_dependencies__, __webpack_async_result__) => {
         try {
           __webpack_require__.d(__webpack_exports__, {
@@ -1698,11 +1720,11 @@
           });
           var _settings__WEBPACK_IMPORTED_MODULE_0__ = __webpack_require__(59);
           var _dataTypes__WEBPACK_IMPORTED_MODULE_1__ = __webpack_require__(389);
-          var _elements__WEBPACK_IMPORTED_MODULE_3__ = __webpack_require__(591);
-          var _providers__WEBPACK_IMPORTED_MODULE_2__ = __webpack_require__(710);
-          var _htmlHelper__WEBPACK_IMPORTED_MODULE_4__ = __webpack_require__(519);
-          var __webpack_async_dependencies__ = __webpack_handle_async_dependencies__([ _settings__WEBPACK_IMPORTED_MODULE_0__, _providers__WEBPACK_IMPORTED_MODULE_2__ ]);
-          [_settings__WEBPACK_IMPORTED_MODULE_0__, _providers__WEBPACK_IMPORTED_MODULE_2__] = __webpack_async_dependencies__.then ? (await __webpack_async_dependencies__)() : __webpack_async_dependencies__;
+          var _elements__WEBPACK_IMPORTED_MODULE_2__ = __webpack_require__(591);
+          var _providers__WEBPACK_IMPORTED_MODULE_3__ = __webpack_require__(710);
+          var _util_htmlHelper__WEBPACK_IMPORTED_MODULE_4__ = __webpack_require__(128);
+          var __webpack_async_dependencies__ = __webpack_handle_async_dependencies__([ _settings__WEBPACK_IMPORTED_MODULE_0__, _providers__WEBPACK_IMPORTED_MODULE_3__ ]);
+          [_settings__WEBPACK_IMPORTED_MODULE_0__, _providers__WEBPACK_IMPORTED_MODULE_3__] = __webpack_async_dependencies__.then ? (await __webpack_async_dependencies__)() : __webpack_async_dependencies__;
           function initGeneralSettings() {
             let generalSection = (0, _settings__WEBPACK_IMPORTED_MODULE_0__.Lc)("general", "General");
             generalSection.classList.add("flex-row");
@@ -1710,19 +1732,23 @@
           }
           function populateGeneralSection(generalSection) {
             let symbolSettings = fieldSet("symbol-settings", "Symbol");
-            symbolSettings.append((0, _elements__WEBPACK_IMPORTED_MODULE_3__.OO)(_providers__WEBPACK_IMPORTED_MODULE_2__.vw.showCheckMark, "Show check mark", _providers__WEBPACK_IMPORTED_MODULE_2__.$k), (0, 
-            _elements__WEBPACK_IMPORTED_MODULE_3__.OO)(_providers__WEBPACK_IMPORTED_MODULE_2__.vw.showCrossMark, "Show cross mark", _providers__WEBPACK_IMPORTED_MODULE_2__.$k), (0, 
-            _elements__WEBPACK_IMPORTED_MODULE_3__._V)(_providers__WEBPACK_IMPORTED_MODULE_2__.vw.checkMark, "Check mark", _providers__WEBPACK_IMPORTED_MODULE_2__.i3), (0, 
-            _elements__WEBPACK_IMPORTED_MODULE_3__._V)(_providers__WEBPACK_IMPORTED_MODULE_2__.vw.warningMark, "Duplicate mark", _providers__WEBPACK_IMPORTED_MODULE_2__.i3), (0, 
-            _elements__WEBPACK_IMPORTED_MODULE_3__._V)(_providers__WEBPACK_IMPORTED_MODULE_2__.vw.crossMark, "Cross mark", _providers__WEBPACK_IMPORTED_MODULE_2__.i3));
+            symbolSettings.append((0, _elements__WEBPACK_IMPORTED_MODULE_2__.OO)(_providers__WEBPACK_IMPORTED_MODULE_3__.vw.showCheckMark, "Show check mark", _providers__WEBPACK_IMPORTED_MODULE_3__.$k), (0, 
+            _elements__WEBPACK_IMPORTED_MODULE_2__.OO)(_providers__WEBPACK_IMPORTED_MODULE_3__.vw.showCrossMark, "Show cross mark", _providers__WEBPACK_IMPORTED_MODULE_3__.$k), (0, 
+            _elements__WEBPACK_IMPORTED_MODULE_2__._V)(_providers__WEBPACK_IMPORTED_MODULE_3__.vw.checkMark, "Check mark", _providers__WEBPACK_IMPORTED_MODULE_3__.i3), (0, 
+            _elements__WEBPACK_IMPORTED_MODULE_2__._V)(_providers__WEBPACK_IMPORTED_MODULE_3__.vw.warningMark, "Duplicate mark", _providers__WEBPACK_IMPORTED_MODULE_3__.i3), (0, 
+            _elements__WEBPACK_IMPORTED_MODULE_2__._V)(_providers__WEBPACK_IMPORTED_MODULE_3__.vw.crossMark, "Cross mark", _providers__WEBPACK_IMPORTED_MODULE_3__.i3));
             generalSection.appendChild(symbolSettings);
             let tooltipSettings = fieldSet("tooltip-settings", "Tooltip");
-            tooltipSettings.append((0, _elements__WEBPACK_IMPORTED_MODULE_3__.OO)(_providers__WEBPACK_IMPORTED_MODULE_2__.vw.showTags, "Show tags", _providers__WEBPACK_IMPORTED_MODULE_2__.$k), (0, 
-            _elements__WEBPACK_IMPORTED_MODULE_3__.OO)(_providers__WEBPACK_IMPORTED_MODULE_2__.vw.showFiles, "Show files", _providers__WEBPACK_IMPORTED_MODULE_2__.$k), (0, 
-            _elements__WEBPACK_IMPORTED_MODULE_3__.g4)(_providers__WEBPACK_IMPORTED_MODULE_2__.vw.theme, "Theme", [ _dataTypes__WEBPACK_IMPORTED_MODULE_1__.Sx.Light, _dataTypes__WEBPACK_IMPORTED_MODULE_1__.Sx.Dark, _dataTypes__WEBPACK_IMPORTED_MODULE_1__.Sx.Device ], _providers__WEBPACK_IMPORTED_MODULE_2__.i3));
+            tooltipSettings.append((0, _elements__WEBPACK_IMPORTED_MODULE_2__.OO)(_providers__WEBPACK_IMPORTED_MODULE_3__.vw.showTags, "Show tags", _providers__WEBPACK_IMPORTED_MODULE_3__.$k), (0, 
+            _elements__WEBPACK_IMPORTED_MODULE_2__.OO)(_providers__WEBPACK_IMPORTED_MODULE_3__.vw.showFiles, "Show files", _providers__WEBPACK_IMPORTED_MODULE_3__.$k), (0, 
+            _elements__WEBPACK_IMPORTED_MODULE_2__.g4)(_providers__WEBPACK_IMPORTED_MODULE_3__.vw.theme, "Theme", [ _dataTypes__WEBPACK_IMPORTED_MODULE_1__.Sx.Light, _dataTypes__WEBPACK_IMPORTED_MODULE_1__.Sx.Dark, _dataTypes__WEBPACK_IMPORTED_MODULE_1__.Sx.Device ], _providers__WEBPACK_IMPORTED_MODULE_3__.i3));
             generalSection.appendChild(tooltipSettings);
+            let querySettings = fieldSet("query-settings", "Query");
+            querySettings.append((0, _elements__WEBPACK_IMPORTED_MODULE_2__.g4)(_providers__WEBPACK_IMPORTED_MODULE_3__.vw.queryMethod, "Method", [ _dataTypes__WEBPACK_IMPORTED_MODULE_1__.IT.Get, _dataTypes__WEBPACK_IMPORTED_MODULE_1__.IT.Post ], _providers__WEBPACK_IMPORTED_MODULE_3__.i3), (0, 
+            _elements__WEBPACK_IMPORTED_MODULE_2__.jB)(_providers__WEBPACK_IMPORTED_MODULE_3__.vw.batchSize, "Batch size", _providers__WEBPACK_IMPORTED_MODULE_3__.Es));
+            generalSection.appendChild(querySettings);
             let defaultButton = fieldSet("default-button", "Default Settings");
-            let div = (0, _htmlHelper__WEBPACK_IMPORTED_MODULE_4__.Sw)("option");
+            let div = (0, _util_htmlHelper__WEBPACK_IMPORTED_MODULE_4__.Sw)("option");
             div.appendChild((0, _settings__WEBPACK_IMPORTED_MODULE_0__.g8)("Reset", resetToDefault));
             defaultButton.append(div);
             generalSection.appendChild(defaultButton);
@@ -1734,8 +1760,8 @@
             return fieldSet;
           }
           function resetToDefault() {
-            _providers__WEBPACK_IMPORTED_MODULE_2__.$k.clear();
-            _providers__WEBPACK_IMPORTED_MODULE_2__.i3.clear();
+            _providers__WEBPACK_IMPORTED_MODULE_3__.$k.clear();
+            _providers__WEBPACK_IMPORTED_MODULE_3__.i3.clear();
             let generalSection = (0, _settings__WEBPACK_IMPORTED_MODULE_0__.zH)("general");
             populateGeneralSection(generalSection);
           }
@@ -1745,14 +1771,14 @@
         }
       }));
     },
-    56: (module, __unused_webpack_exports, __webpack_require__) => {
+    56(module, __unused_webpack_exports, __webpack_require__) {
       function setAttributesWithoutAttributes(styleElement) {
         var nonce = true ? __webpack_require__.nc : 0;
         if (nonce) styleElement.setAttribute("nonce", nonce);
       }
       module.exports = setAttributesWithoutAttributes;
     },
-    59: (module, __webpack_exports__, __webpack_require__) => {
+    59(module, __webpack_exports__, __webpack_require__) {
       __webpack_require__.a(module, (async (__webpack_handle_async_dependencies__, __webpack_async_result__) => {
         try {
           __webpack_require__.d(__webpack_exports__, {
@@ -1763,37 +1789,37 @@
             yD: () => initSettingsWindow,
             zH: () => getSettingsSection
           });
-          var _observer__WEBPACK_IMPORTED_MODULE_5__ = __webpack_require__(648);
-          var _tooltip_tooltip__WEBPACK_IMPORTED_MODULE_0__ = __webpack_require__(219);
-          var _stashChecker__WEBPACK_IMPORTED_MODULE_1__ = __webpack_require__(782);
-          var _statistics__WEBPACK_IMPORTED_MODULE_2__ = __webpack_require__(821);
-          var _style_theme__WEBPACK_IMPORTED_MODULE_3__ = __webpack_require__(483);
-          var _htmlHelper__WEBPACK_IMPORTED_MODULE_4__ = __webpack_require__(519);
-          var __webpack_async_dependencies__ = __webpack_handle_async_dependencies__([ _tooltip_tooltip__WEBPACK_IMPORTED_MODULE_0__, _stashChecker__WEBPACK_IMPORTED_MODULE_1__, _statistics__WEBPACK_IMPORTED_MODULE_2__, _style_theme__WEBPACK_IMPORTED_MODULE_3__ ]);
-          [_tooltip_tooltip__WEBPACK_IMPORTED_MODULE_0__, _stashChecker__WEBPACK_IMPORTED_MODULE_1__, _statistics__WEBPACK_IMPORTED_MODULE_2__, _style_theme__WEBPACK_IMPORTED_MODULE_3__] = __webpack_async_dependencies__.then ? (await __webpack_async_dependencies__)() : __webpack_async_dependencies__;
+          var _observer__WEBPACK_IMPORTED_MODULE_0__ = __webpack_require__(648);
+          var _tooltip_tooltip__WEBPACK_IMPORTED_MODULE_1__ = __webpack_require__(219);
+          var _stashChecker__WEBPACK_IMPORTED_MODULE_2__ = __webpack_require__(782);
+          var _statistics__WEBPACK_IMPORTED_MODULE_3__ = __webpack_require__(821);
+          var _style_theme__WEBPACK_IMPORTED_MODULE_4__ = __webpack_require__(483);
+          var _util_htmlHelper__WEBPACK_IMPORTED_MODULE_5__ = __webpack_require__(128);
+          var __webpack_async_dependencies__ = __webpack_handle_async_dependencies__([ _tooltip_tooltip__WEBPACK_IMPORTED_MODULE_1__, _stashChecker__WEBPACK_IMPORTED_MODULE_2__, _statistics__WEBPACK_IMPORTED_MODULE_3__, _style_theme__WEBPACK_IMPORTED_MODULE_4__ ]);
+          [_tooltip_tooltip__WEBPACK_IMPORTED_MODULE_1__, _stashChecker__WEBPACK_IMPORTED_MODULE_2__, _statistics__WEBPACK_IMPORTED_MODULE_3__, _style_theme__WEBPACK_IMPORTED_MODULE_4__] = __webpack_async_dependencies__.then ? (await __webpack_async_dependencies__)() : __webpack_async_dependencies__;
           function initSettingsWindow() {
-            let settingsModal = (0, _htmlHelper__WEBPACK_IMPORTED_MODULE_4__.Sw)("stashChecker", "modal");
+            let settingsModal = (0, _util_htmlHelper__WEBPACK_IMPORTED_MODULE_5__.Sw)("stashChecker", "modal");
             settingsModal.id = "stashChecker-settingsModal";
             settingsModal.style.display = "none";
             settingsModal.addEventListener("click", closeSettingsWindow);
-            let settings = (0, _htmlHelper__WEBPACK_IMPORTED_MODULE_4__.Sw)("stashChecker", "settings");
+            let settings = (0, _util_htmlHelper__WEBPACK_IMPORTED_MODULE_5__.Sw)("stashChecker", "settings");
             settings.id = "stashChecker-settings";
             settingsModal.append(settings);
             document.body.append(settingsModal);
           }
           function newSettingsSection(id, title, description) {
-            let section = (0, _htmlHelper__WEBPACK_IMPORTED_MODULE_4__.Sw)("stashChecker", "settingsSection");
+            let section = (0, _util_htmlHelper__WEBPACK_IMPORTED_MODULE_5__.Sw)("stashChecker", "settingsSection");
             section.id = `stashChecker-settingsSection-${id}`;
             getSettings().append(section);
-            let heading = (0, _htmlHelper__WEBPACK_IMPORTED_MODULE_4__.RA)(2, "stashChecker", "heading");
+            let heading = (0, _util_htmlHelper__WEBPACK_IMPORTED_MODULE_5__.RA)(2, "stashChecker", "heading");
             heading.innerHTML = title;
             section.append(heading);
             if (description) {
-              let text = (0, _htmlHelper__WEBPACK_IMPORTED_MODULE_4__.NY)("stashChecker", "sub-heading");
+              let text = (0, _util_htmlHelper__WEBPACK_IMPORTED_MODULE_5__.NY)("stashChecker", "sub-heading");
               text.innerHTML = description;
               section.append(text);
             }
-            let body = (0, _htmlHelper__WEBPACK_IMPORTED_MODULE_4__.Sw)("stashChecker", "settingsSectionBody");
+            let body = (0, _util_htmlHelper__WEBPACK_IMPORTED_MODULE_5__.Sw)("stashChecker", "settingsSectionBody");
             body.id = `stashChecker-settingsSectionBody-${id}`;
             section.append(body);
             return body;
@@ -1807,27 +1833,27 @@
           function openSettingsWindow() {
             let settingsModal = document.getElementById("stashChecker-settingsModal");
             if (settingsModal?.style?.display) {
-              (0, _statistics__WEBPACK_IMPORTED_MODULE_2__.n)();
+              (0, _statistics__WEBPACK_IMPORTED_MODULE_3__.n)();
               settingsModal.style.display = "initial";
             }
           }
           function closeSettingsWindow(event) {
             if (event.target === this) {
               this.style.display = "none";
-              (0, _observer__WEBPACK_IMPORTED_MODULE_5__.r)();
-              (0, _tooltip_tooltip__WEBPACK_IMPORTED_MODULE_0__.T)();
-              (0, _style_theme__WEBPACK_IMPORTED_MODULE_3__.Y)();
-              void (0, _stashChecker__WEBPACK_IMPORTED_MODULE_1__.C)();
+              (0, _observer__WEBPACK_IMPORTED_MODULE_0__.r)();
+              (0, _tooltip_tooltip__WEBPACK_IMPORTED_MODULE_1__.T)();
+              (0, _style_theme__WEBPACK_IMPORTED_MODULE_4__.Y)();
+              void (0, _stashChecker__WEBPACK_IMPORTED_MODULE_2__.C)();
             }
           }
           function buttonPrimary(label, listener, classes = []) {
-            let button = (0, _htmlHelper__WEBPACK_IMPORTED_MODULE_4__.Tf)("stashChecker", "btn", "btn-primary", ...classes);
+            let button = (0, _util_htmlHelper__WEBPACK_IMPORTED_MODULE_5__.Tf)("stashChecker", "btn", "btn-primary", ...classes);
             button.addEventListener("click", listener);
             button.innerHTML = label;
             return button;
           }
           function buttonDanger(label, listener, classes = []) {
-            let button = (0, _htmlHelper__WEBPACK_IMPORTED_MODULE_4__.Tf)("stashChecker", "btn", "btn-danger", ...classes);
+            let button = (0, _util_htmlHelper__WEBPACK_IMPORTED_MODULE_5__.Tf)("stashChecker", "btn", "btn-danger", ...classes);
             button.addEventListener("click", listener);
             button.innerHTML = label;
             return button;
@@ -1838,7 +1864,7 @@
         }
       }));
     },
-    72: module => {
+    72(module) {
       var stylesInDOM = [];
       function getIndexByIdentifier(identifier) {
         var result = -1;
@@ -1916,7 +1942,7 @@
         };
       };
     },
-    113: module => {
+    113(module) {
       function styleTagTransform(css, styleElement) {
         if (styleElement.styleSheet) styleElement.styleSheet.cssText = css; else {
           while (styleElement.firstChild) styleElement.removeChild(styleElement.firstChild);
@@ -1925,31 +1951,146 @@
       }
       module.exports = styleTagTransform;
     },
-    156: (module, __unused_webpack___webpack_exports__, __webpack_require__) => {
+    128(__unused_webpack_module, __webpack_exports__, __webpack_require__) {
+      __webpack_require__.d(__webpack_exports__, {
+        $0: () => createTableBody,
+        NY: () => createParagraph,
+        RA: () => createHeading,
+        Sw: () => createDiv,
+        Tf: () => createButton,
+        Tg: () => createTableCell,
+        VI: () => createSpan,
+        Ve: () => createTableHead,
+        ZR: () => createTable,
+        dc: () => createTableRow,
+        fp: () => createLabel,
+        ph: () => createInput,
+        qi: () => createBreak
+      });
+      function createBreak(...classes) {
+        let element = document.createElement("br");
+        if (classes.length !== 0) element.classList.add(...classes);
+        return element;
+      }
+      function createButton(...classes) {
+        let element = document.createElement("button");
+        if (classes.length !== 0) element.classList.add(...classes);
+        return element;
+      }
+      function createDiv(...classes) {
+        let element = document.createElement("div");
+        if (classes.length !== 0) element.classList.add(...classes);
+        return element;
+      }
+      function createInput(...classes) {
+        let element = document.createElement("input");
+        if (classes.length !== 0) element.classList.add(...classes);
+        return element;
+      }
+      function createLabel(...classes) {
+        let element = document.createElement("label");
+        if (classes.length !== 0) element.classList.add(...classes);
+        return element;
+      }
+      function createParagraph(...classes) {
+        let element = document.createElement("p");
+        if (classes.length !== 0) element.classList.add(...classes);
+        return element;
+      }
+      function createSpan(...classes) {
+        let element = document.createElement("span");
+        if (classes.length !== 0) element.classList.add(...classes);
+        return element;
+      }
+      function createHeading(size, ...classes) {
+        let element;
+        switch (size) {
+         case 1:
+          element = document.createElement("h1");
+          break;
+
+         case 2:
+          element = document.createElement("h2");
+          break;
+
+         case 3:
+          element = document.createElement("h3");
+          break;
+
+         case 4:
+          element = document.createElement("h4");
+          break;
+
+         case 5:
+          element = document.createElement("h5");
+          break;
+
+         case 6:
+          element = document.createElement("h6");
+          break;
+
+         default:
+          throw Error("Size not a valid header size");
+        }
+        if (classes.length !== 0) element.classList.add(...classes);
+        return element;
+      }
+      function createTable(...classes) {
+        let element = document.createElement("table");
+        if (classes.length !== 0) element.classList.add(...classes);
+        return element;
+      }
+      function createTableBody(...classes) {
+        let element = document.createElement("tbody");
+        if (classes.length !== 0) element.classList.add(...classes);
+        return element;
+      }
+      function createTableCell(...classes) {
+        let element = document.createElement("td");
+        if (classes.length !== 0) element.classList.add(...classes);
+        return element;
+      }
+      function createTableHead(...classes) {
+        let element = document.createElement("thead");
+        if (classes.length !== 0) element.classList.add(...classes);
+        return element;
+      }
+      function createTableRow(...classes) {
+        let element = document.createElement("tr");
+        if (classes.length !== 0) element.classList.add(...classes);
+        return element;
+      }
+    },
+    156(module, __unused_webpack___webpack_exports__, __webpack_require__) {
       __webpack_require__.a(module, (async (__webpack_handle_async_dependencies__, __webpack_async_result__) => {
         try {
           var _style_main_important_scss__WEBPACK_IMPORTED_MODULE_0__ = __webpack_require__(397);
-          var _settings_endpoints__WEBPACK_IMPORTED_MODULE_1__ = __webpack_require__(378);
-          var _settings_settings__WEBPACK_IMPORTED_MODULE_2__ = __webpack_require__(59);
-          var _settings_menu__WEBPACK_IMPORTED_MODULE_3__ = __webpack_require__(513);
-          var _settings_general__WEBPACK_IMPORTED_MODULE_4__ = __webpack_require__(44);
-          var _stashChecker__WEBPACK_IMPORTED_MODULE_5__ = __webpack_require__(782);
-          var _settings_statistics__WEBPACK_IMPORTED_MODULE_6__ = __webpack_require__(821);
-          var _settings_display__WEBPACK_IMPORTED_MODULE_7__ = __webpack_require__(6);
-          var _style_theme__WEBPACK_IMPORTED_MODULE_8__ = __webpack_require__(483);
-          var _tooltip_tooltipElement__WEBPACK_IMPORTED_MODULE_9__ = __webpack_require__(42);
-          var __webpack_async_dependencies__ = __webpack_handle_async_dependencies__([ _settings_endpoints__WEBPACK_IMPORTED_MODULE_1__, _settings_settings__WEBPACK_IMPORTED_MODULE_2__, _settings_menu__WEBPACK_IMPORTED_MODULE_3__, _settings_general__WEBPACK_IMPORTED_MODULE_4__, _stashChecker__WEBPACK_IMPORTED_MODULE_5__, _settings_statistics__WEBPACK_IMPORTED_MODULE_6__, _settings_display__WEBPACK_IMPORTED_MODULE_7__, _style_theme__WEBPACK_IMPORTED_MODULE_8__ ]);
-          [_settings_endpoints__WEBPACK_IMPORTED_MODULE_1__, _settings_settings__WEBPACK_IMPORTED_MODULE_2__, _settings_menu__WEBPACK_IMPORTED_MODULE_3__, _settings_general__WEBPACK_IMPORTED_MODULE_4__, _stashChecker__WEBPACK_IMPORTED_MODULE_5__, _settings_statistics__WEBPACK_IMPORTED_MODULE_6__, _settings_display__WEBPACK_IMPORTED_MODULE_7__, _style_theme__WEBPACK_IMPORTED_MODULE_8__] = __webpack_async_dependencies__.then ? (await __webpack_async_dependencies__)() : __webpack_async_dependencies__;
+          var _util_booleanUtils__WEBPACK_IMPORTED_MODULE_1__ = __webpack_require__(484);
+          var _util_booleanUtils__WEBPACK_IMPORTED_MODULE_1___default = __webpack_require__.n(_util_booleanUtils__WEBPACK_IMPORTED_MODULE_1__);
+          var _util_nodeUtils__WEBPACK_IMPORTED_MODULE_2__ = __webpack_require__(244);
+          var _util_nodeUtils__WEBPACK_IMPORTED_MODULE_2___default = __webpack_require__.n(_util_nodeUtils__WEBPACK_IMPORTED_MODULE_2__);
+          var _util_stringUtils__WEBPACK_IMPORTED_MODULE_3__ = __webpack_require__(583);
+          var _settings_endpoints__WEBPACK_IMPORTED_MODULE_4__ = __webpack_require__(378);
+          var _settings_settings__WEBPACK_IMPORTED_MODULE_5__ = __webpack_require__(59);
+          var _settings_menu__WEBPACK_IMPORTED_MODULE_6__ = __webpack_require__(513);
+          var _settings_general__WEBPACK_IMPORTED_MODULE_7__ = __webpack_require__(44);
+          var _stashChecker__WEBPACK_IMPORTED_MODULE_8__ = __webpack_require__(782);
+          var _settings_statistics__WEBPACK_IMPORTED_MODULE_9__ = __webpack_require__(821);
+          var _settings_display__WEBPACK_IMPORTED_MODULE_10__ = __webpack_require__(6);
+          var _style_theme__WEBPACK_IMPORTED_MODULE_11__ = __webpack_require__(483);
+          var _tooltip_tooltipElement__WEBPACK_IMPORTED_MODULE_12__ = __webpack_require__(42);
+          var __webpack_async_dependencies__ = __webpack_handle_async_dependencies__([ _settings_endpoints__WEBPACK_IMPORTED_MODULE_4__, _settings_settings__WEBPACK_IMPORTED_MODULE_5__, _settings_menu__WEBPACK_IMPORTED_MODULE_6__, _settings_general__WEBPACK_IMPORTED_MODULE_7__, _stashChecker__WEBPACK_IMPORTED_MODULE_8__, _settings_statistics__WEBPACK_IMPORTED_MODULE_9__, _settings_display__WEBPACK_IMPORTED_MODULE_10__, _style_theme__WEBPACK_IMPORTED_MODULE_11__ ]);
+          [_settings_endpoints__WEBPACK_IMPORTED_MODULE_4__, _settings_settings__WEBPACK_IMPORTED_MODULE_5__, _settings_menu__WEBPACK_IMPORTED_MODULE_6__, _settings_general__WEBPACK_IMPORTED_MODULE_7__, _stashChecker__WEBPACK_IMPORTED_MODULE_8__, _settings_statistics__WEBPACK_IMPORTED_MODULE_9__, _settings_display__WEBPACK_IMPORTED_MODULE_10__, _style_theme__WEBPACK_IMPORTED_MODULE_11__] = __webpack_async_dependencies__.then ? (await __webpack_async_dependencies__)() : __webpack_async_dependencies__;
           (async function() {
-            await (0, _tooltip_tooltipElement__WEBPACK_IMPORTED_MODULE_9__.AA)();
-            (0, _settings_settings__WEBPACK_IMPORTED_MODULE_2__.yD)();
-            (0, _settings_statistics__WEBPACK_IMPORTED_MODULE_6__.S)();
-            (0, _settings_general__WEBPACK_IMPORTED_MODULE_4__.W)();
-            (0, _settings_display__WEBPACK_IMPORTED_MODULE_7__.s)();
-            (0, _style_theme__WEBPACK_IMPORTED_MODULE_8__.Y)();
-            await (0, _settings_endpoints__WEBPACK_IMPORTED_MODULE_1__.P)();
-            await (0, _settings_menu__WEBPACK_IMPORTED_MODULE_3__.Q)();
-            await (0, _stashChecker__WEBPACK_IMPORTED_MODULE_5__.C)();
+            await (0, _tooltip_tooltipElement__WEBPACK_IMPORTED_MODULE_12__.AA)();
+            (0, _settings_settings__WEBPACK_IMPORTED_MODULE_5__.yD)();
+            (0, _settings_statistics__WEBPACK_IMPORTED_MODULE_9__.S)();
+            (0, _settings_general__WEBPACK_IMPORTED_MODULE_7__.W)();
+            (0, _settings_display__WEBPACK_IMPORTED_MODULE_10__.s)();
+            (0, _style_theme__WEBPACK_IMPORTED_MODULE_11__.Y)();
+            await (0, _settings_endpoints__WEBPACK_IMPORTED_MODULE_4__.P)();
+            await (0, _settings_menu__WEBPACK_IMPORTED_MODULE_6__.Q)();
+            await (0, _stashChecker__WEBPACK_IMPORTED_MODULE_8__.C)();
           })();
           __webpack_async_result__();
         } catch (e) {
@@ -1957,42 +2098,50 @@
         }
       }));
     },
-    185: (__unused_webpack_module, __webpack_exports__, __webpack_require__) => {
+    172(__unused_webpack_module, __webpack_exports__, __webpack_require__) {
+      __webpack_require__.d(__webpack_exports__, {
+        O: () => DefaultableMap
+      });
+      class DefaultableMap extends Map {
+        defaults;
+        constructor(map, defaults, onChange) {
+          super(map.entries());
+          this.defaults = defaults;
+          this.onChange = onChange;
+        }
+        onChange() {}
+        clear() {
+          super.clear();
+          this.onChange();
+        }
+        delete(key) {
+          let result = super.delete(key);
+          this.onChange();
+          return result;
+        }
+        get(key) {
+          return super.get(key) ?? this.defaults.get(key);
+        }
+        set(key, value) {
+          super.set(key, value);
+          this.onChange();
+          return this;
+        }
+      }
+    },
+    185(__unused_webpack_module, __webpack_exports__, __webpack_require__) {
       __webpack_require__.d(__webpack_exports__, {
         $R: () => bytesToReadable,
-        Si: () => nakedDomain,
-        Yz: () => firstTextChild,
-        _t: () => hasKanji,
         bM: () => entryLink,
         e6: () => moveIndex,
-        gS: () => hasKana,
         iy: () => friendlyHttpStatus,
-        l2: () => capitalized,
         ou: () => firstText,
         xG: () => typeToString,
-        xr: () => secondsToReadable,
-        zW: () => allText
+        xr: () => secondsToReadable
       });
       var _dataTypes__WEBPACK_IMPORTED_MODULE_0__ = __webpack_require__(389);
-      function firstTextChild(node) {
-        if (!node) return node;
-        if (node.nodeType === Node.TEXT_NODE && node.textContent?.match(/^[\s<>]*$/) === null) return node; else return Array.from(node.childNodes).filter((n => ![ "svg" ].includes(n.nodeName.toLowerCase()))).filter((n => asElement(n)?.getAttribute("data-type") !== "stash-symbol")).filter((n => isElement(n) ? !isHidden(n) : true)).map(firstTextChild).find((n => n));
-      }
-      function isElement(childNode) {
-        return childNode.nodeType === Node.ELEMENT_NODE;
-      }
-      function asElement(childNode) {
-        if (isElement(childNode)) return childNode; else return null;
-      }
-      function isHidden(element) {
-        return window.getComputedStyle(element).display === "none";
-      }
       function firstText(node) {
-        return firstTextChild(node)?.textContent?.trim();
-      }
-      function allText(node) {
-        let words = node ? Array.from(node.childNodes).flatMap((n => n.nodeType == Node.TEXT_NODE ? [ n.textContent ] : allText(n))).filter((s => s)) : [];
-        return words;
+        return node?.firstTextChildDfs()?.textContent?.trim();
       }
       function entryLink(stashUrl, target, id) {
         let path;
@@ -2000,14 +2149,8 @@
         let url = `${stashUrl}/${path}/${id}`;
         return `<a target="_blank" href="${url}">${url}</a>`;
       }
-      function secondsToReadable(seconds) {
-        let h = Math.floor(seconds / 3600);
-        let m = Math.floor(seconds / 60) % 60;
-        let s = Math.floor(seconds) % 60;
-        return [ h, m, s ].map((v => v.toString().padStart(2, "0"))).filter(((v, i) => v !== "00" || i > 0)).join(":");
-      }
       function bytesToReadable(bytes) {
-        let labels = [ "KB", "MB", "GB", "TB", "PB" ];
+        const labels = [ "KB", "MB", "GB", "TB", "PB" ];
         let label;
         for (label of labels) {
           bytes /= 1e3;
@@ -2015,21 +2158,11 @@
         }
         return bytes.toFixed(2) + label;
       }
-      function hasKanji(text) {
-        return /[\u4e00-\u9faf\u3400-\u4dbf]/.test(text);
-      }
-      function hasKana(text) {
-        return /[\u3041-\u3096\u30a0-\u30ff\uff5f-\uff9f]/.test(text);
-      }
-      function capitalized(word) {
-        return word[0].toUpperCase() + word.slice(1).toLowerCase();
-      }
-      function titleCase(text) {
-        return text.split(" ").map((n => capitalized(n))).join(" ");
-      }
-      function nakedDomain(url) {
-        const regex = /^(https?:\/\/)?(www\.)?/i;
-        return url.replace(regex, "");
+      function secondsToReadable(seconds) {
+        let h = Math.floor(seconds / 3600);
+        let m = Math.floor(seconds / 60) % 60;
+        let s = Math.floor(seconds) % 60;
+        return [ h, m, s ].map((v => v.toString().padStart(2, "0"))).filter(((v, i) => v !== "00" || i > 0)).join(":");
       }
       function interleave(array, between) {
         return array.flatMap((element => [ element, between.cloneNode(true) ])).slice(0, -1);
@@ -2040,9 +2173,54 @@
         return list;
       }
       let friendlyHttpStatus = new Map([ [ 200, "OK" ], [ 201, "Created" ], [ 202, "Accepted" ], [ 203, "Non-Authoritative Information" ], [ 204, "No Content" ], [ 205, "Reset Content" ], [ 206, "Partial Content" ], [ 300, "Multiple Choices" ], [ 301, "Moved Permanently" ], [ 302, "Found" ], [ 303, "See Other" ], [ 304, "Not Modified" ], [ 305, "Use Proxy" ], [ 306, "Unused" ], [ 307, "Temporary Redirect" ], [ 400, "Bad Request" ], [ 401, "Unauthorized" ], [ 402, "Payment Required" ], [ 403, "Forbidden" ], [ 404, "Not Found" ], [ 405, "Method Not Allowed" ], [ 406, "Not Acceptable" ], [ 407, "Proxy Authentication Required" ], [ 408, "Request Timeout" ], [ 409, "Conflict" ], [ 410, "Gone" ], [ 411, "Length Required" ], [ 412, "Precondition Required" ], [ 413, "Request Entry Too Large" ], [ 414, "Request-URI Too Long" ], [ 415, "Unsupported Media Type" ], [ 416, "Requested Range Not Satisfiable" ], [ 417, "Expectation Failed" ], [ 418, "I'm a teapot" ], [ 429, "Too Many Requests" ], [ 500, "Internal Server Error" ], [ 501, "Not Implemented" ], [ 502, "Bad Gateway" ], [ 503, "Service Unavailable" ], [ 504, "Gateway Timeout" ], [ 505, "HTTP Version Not Supported" ] ]);
-      const typeToString = new Map([ [ _dataTypes__WEBPACK_IMPORTED_MODULE_0__.ZU.Url, "URL" ], [ _dataTypes__WEBPACK_IMPORTED_MODULE_0__.ZU.Code, "Code" ], [ _dataTypes__WEBPACK_IMPORTED_MODULE_0__.ZU.StashId, "StashId" ], [ _dataTypes__WEBPACK_IMPORTED_MODULE_0__.ZU.Name, "Name" ], [ _dataTypes__WEBPACK_IMPORTED_MODULE_0__.ZU.Title, "Title" ] ]);
+      const typeToString = new Map([ [ _dataTypes__WEBPACK_IMPORTED_MODULE_0__.ZU.Url, "URL" ], [ _dataTypes__WEBPACK_IMPORTED_MODULE_0__.ZU.Code, "Code" ], [ _dataTypes__WEBPACK_IMPORTED_MODULE_0__.ZU.StashId, "StashId" ], [ _dataTypes__WEBPACK_IMPORTED_MODULE_0__.ZU.Name, "Name" ], [ _dataTypes__WEBPACK_IMPORTED_MODULE_0__.ZU.Aliases, "Aliases" ], [ _dataTypes__WEBPACK_IMPORTED_MODULE_0__.ZU.Title, "Title" ] ]);
     },
-    219: (module, __webpack_exports__, __webpack_require__) => {
+    207(__unused_webpack_module, __webpack_exports__, __webpack_require__) {
+      __webpack_require__.d(__webpack_exports__, {
+        J: () => JobQueue
+      });
+      var Status;
+      (function(Status) {
+        Status[Status["WAITING"] = 0] = "WAITING";
+        Status[Status["RUNNING"] = 1] = "RUNNING";
+        Status[Status["FINISHED"] = 2] = "FINISHED";
+      })(Status || (Status = {}));
+      class JobQueue {
+        parallel;
+        queue=[];
+        constructor(parallel) {
+          this.parallel = parallel;
+        }
+        enqueue(job) {
+          return new Promise(((resolve, reject) => {
+            this.queue.push({
+              job,
+              resolve,
+              reject,
+              status: Status.WAITING
+            });
+            this.dequeue();
+          }));
+        }
+        dequeue() {
+          let job = this.queue.find(((job, index) => index < this.parallel && job.status === Status.WAITING));
+          if (job) {
+            job.status = Status.RUNNING;
+            void 0;
+            job.job().then(job.resolve).catch(job.reject).finally((() => {
+              job.status = Status.FINISHED;
+              this.queue = this.queue.filter((job => job.status !== Status.FINISHED));
+              void 0;
+              this.dequeue();
+            }));
+          }
+        }
+        length() {
+          return this.queue.length;
+        }
+      }
+    },
+    219(module, __webpack_exports__, __webpack_require__) {
       __webpack_require__.a(module, (async (__webpack_handle_async_dependencies__, __webpack_async_result__) => {
         try {
           __webpack_require__.d(__webpack_exports__, {
@@ -2052,19 +2230,20 @@
           var _dataTypes__WEBPACK_IMPORTED_MODULE_0__ = __webpack_require__(389);
           var _utils__WEBPACK_IMPORTED_MODULE_1__ = __webpack_require__(185);
           var _stashQuery__WEBPACK_IMPORTED_MODULE_2__ = __webpack_require__(657);
-          var _tooltipElement__WEBPACK_IMPORTED_MODULE_5__ = __webpack_require__(42);
-          var _settings_providers__WEBPACK_IMPORTED_MODULE_3__ = __webpack_require__(710);
-          var _htmlHelper__WEBPACK_IMPORTED_MODULE_4__ = __webpack_require__(519);
-          var __webpack_async_dependencies__ = __webpack_handle_async_dependencies__([ _settings_providers__WEBPACK_IMPORTED_MODULE_3__ ]);
-          _settings_providers__WEBPACK_IMPORTED_MODULE_3__ = (__webpack_async_dependencies__.then ? (await __webpack_async_dependencies__)() : __webpack_async_dependencies__)[0];
-          function getExistingSymbol(element) {
-            if (element.getAttribute("data-type") === "stash-symbol") return element; else return Array.from(element.childNodes).filter((n => n.nodeType === Node.ELEMENT_NODE)).map((n => n)).map(getExistingSymbol).find((n => n));
+          var _tooltipElement__WEBPACK_IMPORTED_MODULE_3__ = __webpack_require__(42);
+          var _settings_providers__WEBPACK_IMPORTED_MODULE_4__ = __webpack_require__(710);
+          var _util_htmlHelper__WEBPACK_IMPORTED_MODULE_5__ = __webpack_require__(128);
+          var __webpack_async_dependencies__ = __webpack_handle_async_dependencies__([ _settings_providers__WEBPACK_IMPORTED_MODULE_4__ ]);
+          var __webpack_async_dependencies_result__ = __webpack_async_dependencies__.then ? (await __webpack_async_dependencies__)() : __webpack_async_dependencies__;
+          _settings_providers__WEBPACK_IMPORTED_MODULE_4__ = __webpack_async_dependencies_result__[0];
+          function getExistingSymbol(node) {
+            if (node instanceof Element) if (node.getAttribute("data-type") === "stash-symbol") return node; else return Array.from(node.childNodes).filter((n => n.isElement())).map(getExistingSymbol).find((n => n)); else return Array.from(node.parentElement?.childNodes ?? []).filter((n => n.isElement())).map(getExistingSymbol).find((n => n));
           }
           function clearSymbols() {
             document.querySelectorAll(":not(.stashCheckerPreview).stashCheckerSymbol").forEach((symbol => symbol.remove()));
           }
-          const propertyStrings = new Map([ [ _dataTypes__WEBPACK_IMPORTED_MODULE_0__.J7.Aliases, aliases => aliases.length === 0 ? "" : `<br>Aliases: ${aliases.join(", <wbr>")}` ], [ _dataTypes__WEBPACK_IMPORTED_MODULE_0__.J7.AliasList, aliasList => aliasList.length === 0 ? "" : `<br>Aliases: ${aliasList.join(", <wbr>")}` ], [ _dataTypes__WEBPACK_IMPORTED_MODULE_0__.J7.Birthdate, birthdate => `<br>Birthdate: ${birthdate}` ], [ _dataTypes__WEBPACK_IMPORTED_MODULE_0__.J7.BitRate, bit_rate => `&nbsp;&nbsp;&nbsp;&nbsp;Bitrate: ${(bit_rate / 1e6).toFixed(2)}Mbit/s` ], [ _dataTypes__WEBPACK_IMPORTED_MODULE_0__.J7.Code, code => `<br>Code: ${code}` ], [ _dataTypes__WEBPACK_IMPORTED_MODULE_0__.J7.Date, date => `<br>Date: ${date}` ], [ _dataTypes__WEBPACK_IMPORTED_MODULE_0__.J7.Disambiguation, disambiguation => ` <span style="color: grey">(${disambiguation})</span>` ], [ _dataTypes__WEBPACK_IMPORTED_MODULE_0__.J7.Duration, duration => `&nbsp;&nbsp;&nbsp;&nbsp;Duration: ${(0, 
-          _utils__WEBPACK_IMPORTED_MODULE_1__.xr)(duration)}` ], [ _dataTypes__WEBPACK_IMPORTED_MODULE_0__.J7.Favorite, () => "&emsp;&#10084;&#65039;" ], [ _dataTypes__WEBPACK_IMPORTED_MODULE_0__.J7.Files, (files, queries, target, numQueries) => `${files.map((file => formatFileData(file, queries, target, numQueries))).join("")}` ], [ _dataTypes__WEBPACK_IMPORTED_MODULE_0__.J7.Height, height => `x${height})` ], [ _dataTypes__WEBPACK_IMPORTED_MODULE_0__.J7.HeightCm, height => `<br>Height: ${height} cm` ], [ _dataTypes__WEBPACK_IMPORTED_MODULE_0__.J7.Id, (id, queries, target, numQueries) => `<br>${formatQueries(queries, target, id, numQueries)}` ], [ _dataTypes__WEBPACK_IMPORTED_MODULE_0__.J7.Name, name => `<br>Name: ${name}` ], [ _dataTypes__WEBPACK_IMPORTED_MODULE_0__.J7.Organized, organized => organized ? `&emsp;&#128230;` : "" ], [ _dataTypes__WEBPACK_IMPORTED_MODULE_0__.J7.Path, path => `Path: ${path}` ], [ _dataTypes__WEBPACK_IMPORTED_MODULE_0__.J7.Size, size => `&nbsp;&nbsp;&nbsp;&nbsp;Size: ${(0, 
+          const propertyStrings = new Map([ [ _dataTypes__WEBPACK_IMPORTED_MODULE_0__.J7.Aliases, aliases => aliases.length === 0 ? "" : `<br>Aliases: ${aliases.join(", <wbr>")}` ], [ _dataTypes__WEBPACK_IMPORTED_MODULE_0__.J7.AliasList, aliasList => aliasList.length === 0 ? "" : `<br>Aliases: ${aliasList.join(", <wbr>")}` ], [ _dataTypes__WEBPACK_IMPORTED_MODULE_0__.J7.Birthdate, birthdate => `<br>Birthdate: ${birthdate}` ], [ _dataTypes__WEBPACK_IMPORTED_MODULE_0__.J7.BitRate, bit_rate => `&nbsp;&nbsp;&nbsp;&nbsp;Bitrate: ${(bit_rate / 1e6).toFixed(2)}Mbit/s` ], [ _dataTypes__WEBPACK_IMPORTED_MODULE_0__.J7.Code, code => `<br>Code: ${code}` ], [ _dataTypes__WEBPACK_IMPORTED_MODULE_0__.J7.Date, date => `<br>Date: ${date}` ], [ _dataTypes__WEBPACK_IMPORTED_MODULE_0__.J7.Director, director => `<br>Director: ${director}` ], [ _dataTypes__WEBPACK_IMPORTED_MODULE_0__.J7.Disambiguation, disambiguation => ` <span style="color: grey">(${disambiguation})</span>` ], [ _dataTypes__WEBPACK_IMPORTED_MODULE_0__.J7.Duration, duration => `&nbsp;&nbsp;&nbsp;&nbsp;Duration: ${(0, 
+          _utils__WEBPACK_IMPORTED_MODULE_1__.xr)(duration)}` ], [ _dataTypes__WEBPACK_IMPORTED_MODULE_0__.J7.Favorite, () => "&emsp;&#10084;&#65039;" ], [ _dataTypes__WEBPACK_IMPORTED_MODULE_0__.J7.Files, (files, queries, target, numQueries) => `${files.map((file => formatFileData(file, queries, target, numQueries))).join("")}` ], [ _dataTypes__WEBPACK_IMPORTED_MODULE_0__.J7.Height, height => `x${height})` ], [ _dataTypes__WEBPACK_IMPORTED_MODULE_0__.J7.HeightCm, height => `<br>Height: ${height} cm` ], [ _dataTypes__WEBPACK_IMPORTED_MODULE_0__.J7.Id, (id, queries, target, numQueries) => `<br>${formatQueries(queries, target, id, numQueries)}` ], [ _dataTypes__WEBPACK_IMPORTED_MODULE_0__.J7.Name, name => `<br>Name: ${name}` ], [ _dataTypes__WEBPACK_IMPORTED_MODULE_0__.J7.Organized, organized => organized ? `&emsp;&#128230;` : "" ], [ _dataTypes__WEBPACK_IMPORTED_MODULE_0__.J7.Path, path => `Path: ${path}` ], [ _dataTypes__WEBPACK_IMPORTED_MODULE_0__.J7.SceneCount, count => `<br>Scene Count: ${count}` ], [ _dataTypes__WEBPACK_IMPORTED_MODULE_0__.J7.Size, size => `&nbsp;&nbsp;&nbsp;&nbsp;Size: ${(0, 
           _utils__WEBPACK_IMPORTED_MODULE_1__.$R)(size)}` ], [ _dataTypes__WEBPACK_IMPORTED_MODULE_0__.J7.Studio, studio => `<br>Studio: ${studio[_dataTypes__WEBPACK_IMPORTED_MODULE_0__.J7.Name]}` ], [ _dataTypes__WEBPACK_IMPORTED_MODULE_0__.J7.Tags, tags => tags.length === 0 ? "" : `<br>Tags: ${tags.map(formatTagPill).join("<wbr>")}` ], [ _dataTypes__WEBPACK_IMPORTED_MODULE_0__.J7.Title, title => `<br>Title: ${title}` ], [ _dataTypes__WEBPACK_IMPORTED_MODULE_0__.J7.VideoCodec, video_codec => `<br>Codec: ${video_codec}` ], [ _dataTypes__WEBPACK_IMPORTED_MODULE_0__.J7.Width, width => ` (${width}` ] ]);
           function formatFileData(file, queries, target, numQueries) {
             let text = Object.entries(file).map((([key, value]) => value ? propertyStrings.get(key)?.(value, queries, target, numQueries) : void 0)).filter((s => s)).join("");
@@ -2104,14 +2283,14 @@
             return `${entry.endpoint}-${entry.id}`;
           }
           function stashSymbol() {
-            let symbol = (0, _htmlHelper__WEBPACK_IMPORTED_MODULE_4__.VI)("stashCheckerSymbol");
+            let symbol = (0, _util_htmlHelper__WEBPACK_IMPORTED_MODULE_5__.VI)("stashCheckerSymbol");
             symbol.setAttribute("data-type", "stash-symbol");
             symbol.setAttribute("data-count", "1");
-            symbol.addEventListener("mouseover", _tooltipElement__WEBPACK_IMPORTED_MODULE_5__.aN);
-            symbol.addEventListener("mouseout", _tooltipElement__WEBPACK_IMPORTED_MODULE_5__.Mf);
+            symbol.addEventListener("mouseover", _tooltipElement__WEBPACK_IMPORTED_MODULE_3__.aN);
+            symbol.addEventListener("mouseout", _tooltipElement__WEBPACK_IMPORTED_MODULE_3__.Mf);
             return symbol;
           }
-          function prefixSymbol(element, target, type, endpoint, data, display) {
+          function prefixSymbol(node, target, type, endpoint, data, display) {
             let endpoints = [ endpoint.name ];
             let queryTypes = [ type ];
             let baseUrl = endpoint.url.replace(/\/graphql\/?$/, "");
@@ -2125,7 +2304,7 @@
               entry.endpoint = endpoint.name;
               entry.display = display;
             }));
-            let symbol = getExistingSymbol(element);
+            let symbol = getExistingSymbol(node);
             if (symbol) {
               endpoints = [ ...new Set(JSON.parse(symbol.getAttribute("data-endpoints"))).add(endpoint.name) ].sort();
               queryTypes = [ ...new Set(JSON.parse(symbol.getAttribute("data-queries"))).add(type) ].sort();
@@ -2133,8 +2312,8 @@
               symbol.setAttribute("data-count", (parseInt(symbol.getAttribute("data-count")) + 1).toString());
             } else {
               symbol = stashSymbol();
-              let text = (0, _utils__WEBPACK_IMPORTED_MODULE_1__.Yz)(element);
-              if (text) text.parentNode?.insertBefore(symbol, text); else return;
+              let text = node.firstTextChildDfs();
+              if (text) text?.parentNode?.insertBefore(symbol, text); else return;
             }
             symbol.setAttribute("data-endpoints", JSON.stringify(endpoints));
             symbol.setAttribute("data-target", target);
@@ -2145,17 +2324,17 @@
             let targetReadable = (0, _dataTypes__WEBPACK_IMPORTED_MODULE_0__.HD)(target);
             if (count === 0) {
               symbol.setAttribute("data-symbol", _dataTypes__WEBPACK_IMPORTED_MODULE_0__.Wb.Cross);
-              if (_settings_providers__WEBPACK_IMPORTED_MODULE_3__.$k.get(_settings_providers__WEBPACK_IMPORTED_MODULE_3__.vw.showCrossMark)) symbol.innerHTML = `${_settings_providers__WEBPACK_IMPORTED_MODULE_3__.i3.get(_settings_providers__WEBPACK_IMPORTED_MODULE_3__.vw.crossMark)}&nbsp;`;
+              if (_settings_providers__WEBPACK_IMPORTED_MODULE_4__.$k.get(_settings_providers__WEBPACK_IMPORTED_MODULE_4__.vw.showCrossMark)) symbol.innerHTML = `${_settings_providers__WEBPACK_IMPORTED_MODULE_4__.i3.get(_settings_providers__WEBPACK_IMPORTED_MODULE_4__.vw.crossMark)}&nbsp;`;
               symbol.style.color = "red";
               tooltip = `${targetReadable} not in Stash<br>`;
             } else if (new Set(data.map((e => e.endpoint))).size < data.length) {
               symbol.setAttribute("data-symbol", _dataTypes__WEBPACK_IMPORTED_MODULE_0__.Wb.Warning);
-              symbol.innerHTML = `${_settings_providers__WEBPACK_IMPORTED_MODULE_3__.i3.get(_settings_providers__WEBPACK_IMPORTED_MODULE_3__.vw.warningMark)}&nbsp;`;
+              symbol.innerHTML = `${_settings_providers__WEBPACK_IMPORTED_MODULE_4__.i3.get(_settings_providers__WEBPACK_IMPORTED_MODULE_4__.vw.warningMark)}&nbsp;`;
               symbol.style.color = "orange";
               tooltip = `${targetReadable} has duplicate matches<br>`;
             } else {
               symbol.setAttribute("data-symbol", _dataTypes__WEBPACK_IMPORTED_MODULE_0__.Wb.Check);
-              if (_settings_providers__WEBPACK_IMPORTED_MODULE_3__.$k.get(_settings_providers__WEBPACK_IMPORTED_MODULE_3__.vw.showCheckMark)) symbol.innerHTML = `${_settings_providers__WEBPACK_IMPORTED_MODULE_3__.i3.get(_settings_providers__WEBPACK_IMPORTED_MODULE_3__.vw.checkMark)}&nbsp;`;
+              if (_settings_providers__WEBPACK_IMPORTED_MODULE_4__.$k.get(_settings_providers__WEBPACK_IMPORTED_MODULE_4__.vw.showCheckMark)) symbol.innerHTML = `${_settings_providers__WEBPACK_IMPORTED_MODULE_4__.i3.get(_settings_providers__WEBPACK_IMPORTED_MODULE_4__.vw.checkMark)}&nbsp;`;
               symbol.style.color = data[0].display.color;
             }
             tooltip += `Endpoints: ${endpoints.join(", ")}`;
@@ -2170,7 +2349,27 @@
         }
       }));
     },
-    246: (__unused_webpack_module, __webpack_exports__, __webpack_require__) => {
+    244() {
+      function asElement(node) {
+        if (node.isElement()) return node; else return null;
+      }
+      Node.prototype.firstTextChildDfs = function() {
+        if (this.isText() && this.textContent?.match(/^[\s<>]*$/) === null) return this; else return Array.from(this.childNodes).filter((n => ![ "svg" ].includes(n.nodeName.toLowerCase()))).filter((n => asElement(n)?.getAttribute("data-type") !== "stash-symbol")).filter((n => !asElement(n)?.isHidden())).map((n => n.firstTextChildDfs())).find((n => n));
+      };
+      Node.prototype.allTextRecursive = function() {
+        return Array.from(this.childNodes).flatMap((n => n.isText() ? [ n.textContent ] : n.allTextRecursive())).filter((s => s));
+      };
+      Node.prototype.isElement = function() {
+        return this.nodeType === Node.ELEMENT_NODE;
+      };
+      Node.prototype.isText = function() {
+        return this.nodeType === Node.TEXT_NODE;
+      };
+      Element.prototype.isHidden = function() {
+        return window.getComputedStyle(this).display === "none";
+      };
+    },
+    246(__unused_webpack_module, __webpack_exports__, __webpack_require__) {
       __webpack_require__.d(__webpack_exports__, {
         Ay: () => __WEBPACK_DEFAULT_EXPORT__
       });
@@ -4427,7 +4626,7 @@
       Sortable.mount(Remove, Revert);
       const __WEBPACK_DEFAULT_EXPORT__ = Sortable;
     },
-    314: module => {
+    314(module) {
       module.exports = function(cssWithMappingToString) {
         var list = [];
         list.toString = function toString() {
@@ -4472,7 +4671,7 @@
         return list;
       };
     },
-    378: (module, __webpack_exports__, __webpack_require__) => {
+    378(module, __webpack_exports__, __webpack_require__) {
       __webpack_require__.a(module, (async (__webpack_handle_async_dependencies__, __webpack_async_result__) => {
         try {
           __webpack_require__.d(__webpack_exports__, {
@@ -4480,11 +4679,12 @@
             P: () => initEndpointSettings
           });
           var _storage__WEBPACK_IMPORTED_MODULE_0__ = __webpack_require__(613);
-          var _request__WEBPACK_IMPORTED_MODULE_1__ = __webpack_require__(463);
-          var _settings__WEBPACK_IMPORTED_MODULE_2__ = __webpack_require__(59);
-          var _htmlHelper__WEBPACK_IMPORTED_MODULE_3__ = __webpack_require__(519);
-          var __webpack_async_dependencies__ = __webpack_handle_async_dependencies__([ _settings__WEBPACK_IMPORTED_MODULE_2__ ]);
-          _settings__WEBPACK_IMPORTED_MODULE_2__ = (__webpack_async_dependencies__.then ? (await __webpack_async_dependencies__)() : __webpack_async_dependencies__)[0];
+          var _request__WEBPACK_IMPORTED_MODULE_1__ = __webpack_require__(494);
+          var _dataTypes__WEBPACK_IMPORTED_MODULE_2__ = __webpack_require__(389);
+          var _settings__WEBPACK_IMPORTED_MODULE_3__ = __webpack_require__(59);
+          var _util_htmlHelper__WEBPACK_IMPORTED_MODULE_4__ = __webpack_require__(128);
+          var __webpack_async_dependencies__ = __webpack_handle_async_dependencies__([ _request__WEBPACK_IMPORTED_MODULE_1__, _settings__WEBPACK_IMPORTED_MODULE_3__ ]);
+          [_request__WEBPACK_IMPORTED_MODULE_1__, _settings__WEBPACK_IMPORTED_MODULE_3__] = __webpack_async_dependencies__.then ? (await __webpack_async_dependencies__)() : __webpack_async_dependencies__;
           const defaultData = [ {
             name: "Localhost",
             url: "http://localhost:9999/graphql",
@@ -4493,26 +4693,26 @@
           const stashEndpoints = await (0, _storage__WEBPACK_IMPORTED_MODULE_0__._W)(_storage__WEBPACK_IMPORTED_MODULE_0__.Zg.StashEndpoints, defaultData);
           async function initEndpointSettings() {
             let description = "The GraphQL endpoint URL can be generated by appending '/graphql' to your Stash base URL. The API key can be found on your security settings page. Leave the field empty, if none is required.";
-            let endpointSection = (0, _settings__WEBPACK_IMPORTED_MODULE_2__.Lc)("endpoints", "Stash Endpoints", description);
+            let endpointSection = (0, _settings__WEBPACK_IMPORTED_MODULE_3__.Lc)("endpoints", "Stash Endpoints", description);
             endpointSection.classList.add("flex-column");
             await updateEndpoints(endpointSection);
           }
           async function updateEndpoints(container) {
             let endpointList = stashEndpoints.map(((endpoint, index) => {
-              let div = (0, _htmlHelper__WEBPACK_IMPORTED_MODULE_3__.Sw)("stashChecker", "endpoint");
+              let div = (0, _util_htmlHelper__WEBPACK_IMPORTED_MODULE_4__.Sw)("stashChecker", "endpoint");
               div.innerHTML = `<div><h3>${endpoint.name}</h3><p>${endpoint.url}</p></div>`;
               getVersion(endpoint, div.querySelector("h3"));
-              let editButton = (0, _settings__WEBPACK_IMPORTED_MODULE_2__.jr)("Edit", editEndpointListener);
+              let editButton = (0, _settings__WEBPACK_IMPORTED_MODULE_3__.jr)("Edit", editEndpointListener);
               editButton.setAttribute("data-index", index.toString());
               div.append(editButton);
-              let deleteButton = (0, _settings__WEBPACK_IMPORTED_MODULE_2__.g8)("Delete", deleteEndpointListener);
+              let deleteButton = (0, _settings__WEBPACK_IMPORTED_MODULE_3__.g8)("Delete", deleteEndpointListener);
               deleteButton.setAttribute("data-index", index.toString());
               div.append(deleteButton);
               return div;
             }));
-            let div = (0, _htmlHelper__WEBPACK_IMPORTED_MODULE_3__.Sw)("stashChecker", "endpoint");
+            let div = (0, _util_htmlHelper__WEBPACK_IMPORTED_MODULE_4__.Sw)("stashChecker", "endpoint");
             div.innerHTML = "<div></div>";
-            div.append((0, _settings__WEBPACK_IMPORTED_MODULE_2__.jr)("Add", addEndpointListener));
+            div.append((0, _settings__WEBPACK_IMPORTED_MODULE_3__.jr)("Add", addEndpointListener));
             endpointList.push(div);
             container.replaceChildren(...endpointList);
           }
@@ -4524,7 +4724,7 @@
             };
             stashEndpoints.push(newEndpoint);
             void (0, _storage__WEBPACK_IMPORTED_MODULE_0__.KY)(_storage__WEBPACK_IMPORTED_MODULE_0__.Zg.StashEndpoints, stashEndpoints);
-            await updateEndpoints((0, _settings__WEBPACK_IMPORTED_MODULE_2__.zH)("endpoints"));
+            await updateEndpoints((0, _settings__WEBPACK_IMPORTED_MODULE_3__.zH)("endpoints"));
           }
           async function editEndpointListener() {
             let index = parseInt(this.getAttribute("data-index"));
@@ -4535,13 +4735,13 @@
               key: prompt("API Key:", oldEndpoint.key)?.trim() ?? oldEndpoint.key
             };
             void (0, _storage__WEBPACK_IMPORTED_MODULE_0__.KY)(_storage__WEBPACK_IMPORTED_MODULE_0__.Zg.StashEndpoints, stashEndpoints);
-            await updateEndpoints((0, _settings__WEBPACK_IMPORTED_MODULE_2__.zH)("endpoints"));
+            await updateEndpoints((0, _settings__WEBPACK_IMPORTED_MODULE_3__.zH)("endpoints"));
           }
           async function deleteEndpointListener() {
             let index = parseInt(this.getAttribute("data-index"));
             stashEndpoints.splice(index, 1);
             void (0, _storage__WEBPACK_IMPORTED_MODULE_0__.KY)(_storage__WEBPACK_IMPORTED_MODULE_0__.Zg.StashEndpoints, stashEndpoints);
-            await updateEndpoints((0, _settings__WEBPACK_IMPORTED_MODULE_2__.zH)("endpoints"));
+            await updateEndpoints((0, _settings__WEBPACK_IMPORTED_MODULE_3__.zH)("endpoints"));
           }
           async function getVersion(endpoint, element) {
             let resolve = data => {
@@ -4552,7 +4752,7 @@
               if (message) explanation = message.length < 30 ? message?.trim() : "wrong URL";
               element.innerHTML += `<span class="version"> (${explanation})</span>`;
             };
-            await (0, _request__WEBPACK_IMPORTED_MODULE_1__.E)(endpoint, "version{version}").then(resolve).catch(reject);
+            await (0, _request__WEBPACK_IMPORTED_MODULE_1__.E)(endpoint, "version{version}", _dataTypes__WEBPACK_IMPORTED_MODULE_2__.IT.Get).then(resolve).catch(reject);
           }
           __webpack_async_result__();
         } catch (e) {
@@ -4560,9 +4760,10 @@
         }
       }), 1);
     },
-    389: (__unused_webpack_module, __webpack_exports__, __webpack_require__) => {
+    389(__unused_webpack_module, __webpack_exports__, __webpack_require__) {
       __webpack_require__.d(__webpack_exports__, {
         HD: () => readable,
+        IT: () => Method,
         J7: () => DataField,
         Sx: () => Theme,
         T4: () => readablePlural,
@@ -4570,6 +4771,11 @@
         We: () => Target,
         ZU: () => Type
       });
+      var Method;
+      (function(Method) {
+        Method["Get"] = "GET";
+        Method["Post"] = "POST";
+      })(Method || (Method = {}));
       var DataField;
       (function(DataField) {
         DataField["Aliases"] = "aliases";
@@ -4578,6 +4784,7 @@
         DataField["BitRate"] = "bit_rate";
         DataField["Code"] = "code";
         DataField["Date"] = "date";
+        DataField["Director"] = "director";
         DataField["Disambiguation"] = "disambiguation";
         DataField["Duration"] = "duration";
         DataField["Favorite"] = "favorite";
@@ -4588,6 +4795,7 @@
         DataField["Name"] = "name";
         DataField["Organized"] = "organized";
         DataField["Path"] = "path";
+        DataField["SceneCount"] = "scene_count";
         DataField["Size"] = "size";
         DataField["Studio"] = "studio";
         DataField["Tags"] = "tags";
@@ -4604,7 +4812,7 @@
       var Target;
       (function(Target) {
         Target["Gallery"] = "gallery";
-        Target["Movie"] = "movie";
+        Target["Group"] = "group";
         Target["Performer"] = "performer";
         Target["Scene"] = "scene";
         Target["Studio"] = "studio";
@@ -4624,6 +4832,7 @@
       }
       var Type;
       (function(Type) {
+        Type["Aliases"] = "aliases";
         Type["Code"] = "code";
         Type["Name"] = "name";
         Type["StashId"] = "stash_id";
@@ -4637,7 +4846,7 @@
         Theme["Device"] = "device";
       })(Theme || (Theme = {}));
     },
-    397: (__unused_webpack_module, __unused_webpack___webpack_exports__, __webpack_require__) => {
+    397(__unused_webpack_module, __unused_webpack___webpack_exports__, __webpack_require__) {
       var _node_modules_style_loader_dist_runtime_injectStylesIntoStyleTag_js__WEBPACK_IMPORTED_MODULE_0__ = __webpack_require__(72);
       var _node_modules_style_loader_dist_runtime_injectStylesIntoStyleTag_js__WEBPACK_IMPORTED_MODULE_0___default = __webpack_require__.n(_node_modules_style_loader_dist_runtime_injectStylesIntoStyleTag_js__WEBPACK_IMPORTED_MODULE_0__);
       var _node_modules_style_loader_dist_runtime_styleDomAPI_js__WEBPACK_IMPORTED_MODULE_1__ = __webpack_require__(825);
@@ -4660,7 +4869,7 @@
       var update = _node_modules_style_loader_dist_runtime_injectStylesIntoStyleTag_js__WEBPACK_IMPORTED_MODULE_0___default()(_node_modules_css_loader_dist_cjs_js_node_modules_cssimportant_loader_index_js_node_modules_sass_loader_dist_cjs_js_main_important_scss__WEBPACK_IMPORTED_MODULE_6__.A, options);
       var __WEBPACK_DEFAULT_EXPORT__ = _node_modules_css_loader_dist_cjs_js_node_modules_cssimportant_loader_index_js_node_modules_sass_loader_dist_cjs_js_main_important_scss__WEBPACK_IMPORTED_MODULE_6__.A && _node_modules_css_loader_dist_cjs_js_node_modules_cssimportant_loader_index_js_node_modules_sass_loader_dist_cjs_js_main_important_scss__WEBPACK_IMPORTED_MODULE_6__.A.locals ? _node_modules_css_loader_dist_cjs_js_node_modules_cssimportant_loader_index_js_node_modules_sass_loader_dist_cjs_js_main_important_scss__WEBPACK_IMPORTED_MODULE_6__.A.locals : void 0;
     },
-    452: (module, __webpack_exports__, __webpack_require__) => {
+    452(module, __webpack_exports__, __webpack_require__) {
       __webpack_require__.d(__webpack_exports__, {
         A: () => __WEBPACK_DEFAULT_EXPORT__
       });
@@ -4669,162 +4878,10 @@
       var _node_modules_css_loader_dist_runtime_api_js__WEBPACK_IMPORTED_MODULE_1__ = __webpack_require__(314);
       var _node_modules_css_loader_dist_runtime_api_js__WEBPACK_IMPORTED_MODULE_1___default = __webpack_require__.n(_node_modules_css_loader_dist_runtime_api_js__WEBPACK_IMPORTED_MODULE_1__);
       var ___CSS_LOADER_EXPORT___ = _node_modules_css_loader_dist_runtime_api_js__WEBPACK_IMPORTED_MODULE_1___default()(_node_modules_css_loader_dist_runtime_noSourceMaps_js__WEBPACK_IMPORTED_MODULE_0___default());
-      ___CSS_LOADER_EXPORT___.push([ module.id, `:root {\n  --stash-checker-color-text: #323232 !important;\n  --stash-checker-color-text-light: #989898 !important;\n  --stash-checker-color-link-visited: #323232 !important;\n  --stash-checker-color-link-hover: #039 !important;\n  --stash-checker-color-link-active: #039 !important;\n  --stash-checker-color-border: #323232 !important;\n  --stash-checker-color-border-light: #989898 !important;\n  --stash-checker-color-bg: #ffffff !important;\n  --stash-checker-color-card: #f2f2f2 !important;\n}\n\n.stashChecker-dark-mode {\n  --stash-checker-color-text: #e0e0e0 !important;\n  --stash-checker-color-text-light: #707070 !important;\n  --stash-checker-color-link-visited: #c7c7c7 !important;\n  --stash-checker-color-link-hover: #f2f2f2 !important;\n  --stash-checker-color-link-active: #039 !important;\n  --stash-checker-color-border: #5a5a5a !important;\n  --stash-checker-color-border-light: #707070 !important;\n  --stash-checker-color-bg: #202020 !important;\n  --stash-checker-color-card: #464646 !important;\n}\n\n.stashChecker {\n  color: var(--stash-checker-color-text) !important;\n  text-align: left !important;\n  font-size: medium !important;\n  line-height: normal !important;\n  opacity: 1 !important;\n}\n\n.stashChecker.sub-heading {\n  font-size: .8rem !important;\n  text-align: center !important;\n  margin: 0 0 .5rem !important;\n}\n\n.stashChecker.tooltip {\n  visibility: visible !important;\n  z-index: 99999 !important;\n  background-color: var(--stash-checker-color-bg) !important;\n  border: .1rem solid var(--stash-checker-color-border) !important;\n  border-radius: .5rem !important;\n  padding: .5rem !important;\n  max-width: 60rem !important;\n  position: absolute !important;\n  width: max-content !important;\n}\n\n.stashChecker.file {\n  position: relative !important;\n  margin: .5rem !important;\n  padding: .5rem !important;\n  background-color: var(--stash-checker-color-card) !important;\n}\n\n.stashChecker.tag {\n  white-space: nowrap !important;\n  line-height: 1.5rem !important;\n  margin-right: .5rem !important;\n  padding: 0 .5rem !important;\n  background-color: var(--stash-checker-color-card) !important;\n  border-radius: .5rem !important;\n}\n\n.stashChecker.modal {\n  position: fixed !important;\n  z-index: 999999 !important;\n  left: 0 !important;\n  top: 0 !important;\n  width: 100% !important;\n  height: 100% !important;\n  overflow: hidden auto !important;\n  overscroll-behavior: contain !important;\n  background-color: #000 !important;\n  background-color: rgba(0,0,0,.4) !important;\n}\n\n.stashChecker.settings {\n  margin: 10vh auto !important;\n  background-color: var(--stash-checker-color-bg) !important;\n  border: .1rem solid var(--stash-checker-color-border) !important;\n  border-radius: .5rem !important;\n  padding: .5rem !important;\n  width: fit-content !important;\n  display: grid !important;\n  gap: 1rem !important;\n}\n\n.stashChecker.settings .version {\n  color: var(--stash-checker-color-text-light) !important;\n  font-size: 1.25rem !important;\n}\n\n.stashChecker.settingsSection {\n  width: 50rem !important;\n}\n\n.stashChecker.settingsSectionBody {\n  width: 100% !important;\n  gap: .5rem !important;\n}\n\n.stashChecker.flex-row {\n  display: flex !important;\n  flex-flow: row wrap !important;\n  justify-content: flex-start !important;\n  align-items: flex-start !important;\n}\n\n.stashChecker.flex-column {\n  display: flex !important;\n  flex-flow: column wrap !important;\n  justify-content: flex-start !important;\n  align-items: flex-start !important;\n}\n\n.stashChecker.align-end {\n  align-self: end !important;\n}\n\n.stashChecker .buttonCell {\n  display: flex !important;\n  flex-flow: row wrap !important;\n  justify-content: end !important;\n  column-gap: .2rem !important;\n}\n\n.stashChecker.endpoint {\n  width: 100% !important;\n  display: flex !important;\n  flex-direction: row !important;\n  justify-content: space-between !important;\n  justify-items: flex-start !important;\n  align-items: center !important;\n  padding: 1rem !important;\n  margin: .1rem !important;\n  background-color: var(--stash-checker-color-card) !important;\n}\n\n.stashChecker.endpoint>button {\n  flex-grow: 0 !important;\n  margin-left: .5rem !important;\n}\n\n.stashChecker.endpoint>div {\n  flex-grow: 1 !important;\n}\n\n.stashChecker.endpoint>div>* {\n  margin: 0 !important;\n}\n\n.stashChecker.heading {\n  font-size: 1.5rem !important;\n  text-align: center !important;\n}\n\n.stashChecker fieldset {\n  width: fit-content !important;\n  border: .1rem solid var(--stash-checker-color-border-light) !important;\n  border-radius: .5rem !important;\n  margin: .5rem 0 .5rem 0 !important;\n  padding: .5rem !important;\n  flex-grow: 1 !important;\n}\n\n.stashChecker legend {\n  float: unset !important;\n  width: auto !important;\n  height: auto !important;\n  margin-left: .5rem !important;\n  margin-bottom: 0 !important;\n  padding-left: .2rem !important;\n  padding-right: .2rem !important;\n  line-height: unset !important;\n  font-size: unset !important;\n}\n\n.stashChecker table {\n  width: 100% !important;\n}\n\n.stashChecker table,\n.stashChecker thead,\n.stashChecker tbody,\n.stashChecker tr,\n.stashChecker th,\n.stashChecker td {\n  border-collapse: collapse !important;\n  border: .1rem solid var(--stash-checker-color-border) !important;\n  padding: .2rem !important;\n}\n\n.stashChecker .center {\n  text-align: center !important;\n}\n\n.stashChecker .option {\n  text-align: right !important;\n  margin: .5rem !important;\n}\n\n.stashChecker .option>input {\n  margin-left: .5rem !important;\n  color: var(--stash-checker-color-text) !important;\n  background-color: var(--stash-checker-color-bg) !important;\n}\n\n.stashChecker .option>select {\n  margin-left: .5rem !important;\n}\n\n.stashChecker>.matchQuality {\n  width: .8em !important;\n  height: .8em !important;\n  display: inline-block !important;\n  border-radius: 50% !important;\n}\n\n.stashChecker.btn {\n  display: inline-block !important;\n  font-weight: 400 !important;\n  color: #212529 !important;\n  text-align: center !important;\n  vertical-align: middle !important;\n  user-select: none !important;\n  background-color: rgba(0,0,0,0) !important;\n  border: 1px solid rgba(0,0,0,0) !important;\n  padding: .375rem .75rem !important;\n  font-size: 1rem !important;\n  line-height: 1.5 !important;\n  border-radius: .25rem !important;\n  transition: color .15s ease-in-out,background-color .15s ease-in-out,border-color .15s ease-in-out,box-shadow .15s ease-in-out !important;\n}\n\n.stashChecker.btn:not(:disabled):not(.disabled) {\n  cursor: pointer !important;\n}\n\n.stashChecker.btn:hover {\n  color: #212529 !important;\n  text-decoration: none !important;\n}\n\n.stashChecker.btn-primary {\n  color: #fff !important;\n  background-color: #137cbd !important;\n  border-color: #137cbd !important;\n}\n\n.stashChecker.btn-primary:hover {\n  color: #fff !important;\n  background-color: #10659a !important;\n  border-color: #0e5e8f !important;\n}\n\n.stashChecker.btn-danger {\n  color: #fff !important;\n  background-color: #db3737 !important;\n  border-color: #db3737 !important;\n}\n\n.stashChecker.btn-danger:hover {\n  color: #fff !important;\n  background-color: #c82424 !important;\n  border-color: #bd2222 !important;\n}\n\n.stashChecker.tooltip a:link {\n  color: var(--stash-checker-color-text) !important;\n}\n\n.stashChecker.tooltip a:visited {\n  color: var(--stash-checker-color-link-visited) !important;\n}\n\n.stashChecker.tooltip a:hover {\n  color: var(--stash-checker-color-link-hover) !important;\n}\n\n.stashChecker.tooltip a:active {\n  color: var(--stash-checker-color-link-active) !important;\n}\n\n.stashChecker.tooltip hr {\n  margin-top: .5rem !important;\n  margin-bottom: .5rem !important;\n  border-color: var(--stash-checker-color-border-light) !important;\n  background-color: var(--stash-checker-color-border-light) !important;\n}\n\n.stashChecker.tooltip hr+br {\n  display: none !important;\n}\n\n.stashChecker.file+br {\n  display: none !important;\n}\n\n.stashCheckerSymbol {\n  font-size: inherit !important;\n}`, "" ]);
+      ___CSS_LOADER_EXPORT___.push([ module.id, `:root {\n  --stash-checker-color-text: #323232 !important;\n  --stash-checker-color-text-light: #989898 !important;\n  --stash-checker-color-link-visited: #323232 !important;\n  --stash-checker-color-link-hover: #039 !important;\n  --stash-checker-color-link-active: #039 !important;\n  --stash-checker-color-border: #323232 !important;\n  --stash-checker-color-border-light: #989898 !important;\n  --stash-checker-color-bg: #ffffff !important;\n  --stash-checker-color-card: #f2f2f2 !important;\n}\n\n.stashChecker-dark-mode {\n  --stash-checker-color-text: #e0e0e0 !important;\n  --stash-checker-color-text-light: #707070 !important;\n  --stash-checker-color-link-visited: #c7c7c7 !important;\n  --stash-checker-color-link-hover: #f2f2f2 !important;\n  --stash-checker-color-link-active: #039 !important;\n  --stash-checker-color-border: #5a5a5a !important;\n  --stash-checker-color-border-light: #707070 !important;\n  --stash-checker-color-bg: #202020 !important;\n  --stash-checker-color-card: #464646 !important;\n}\n\n.stashChecker {\n  color: var(--stash-checker-color-text) !important;\n  text-align: left !important;\n  font-size: medium !important;\n  line-height: normal !important;\n  opacity: 1 !important;\n}\n\n.stashChecker.sub-heading {\n  font-size: .8rem !important;\n  text-align: center !important;\n  margin: 0 0 .5rem !important;\n}\n\n.stashChecker.tooltip {\n  visibility: visible !important;\n  z-index: 99999 !important;\n  background-color: var(--stash-checker-color-bg) !important;\n  border: .1rem solid var(--stash-checker-color-border) !important;\n  border-radius: .5rem !important;\n  padding: .5rem !important;\n  max-width: 60rem !important;\n  position: absolute !important;\n  width: max-content !important;\n}\n\n.stashChecker.file {\n  position: relative !important;\n  margin: .5rem !important;\n  padding: .5rem !important;\n  background-color: var(--stash-checker-color-card) !important;\n}\n\n.stashChecker.tag {\n  white-space: nowrap !important;\n  line-height: 1.5rem !important;\n  margin-right: .5rem !important;\n  padding: 0 .5rem !important;\n  background-color: var(--stash-checker-color-card) !important;\n  border-radius: .5rem !important;\n}\n\n.stashChecker.modal {\n  position: fixed !important;\n  z-index: 999999 !important;\n  left: 0 !important;\n  top: 0 !important;\n  width: 100% !important;\n  height: 100% !important;\n  overflow: hidden auto !important;\n  overscroll-behavior: contain !important;\n  background-color: #000 !important;\n  background-color: rgba(0,0,0,.4) !important;\n}\n\n.stashChecker.settings {\n  margin: 10vh auto !important;\n  background-color: var(--stash-checker-color-bg) !important;\n  border: .1rem solid var(--stash-checker-color-border) !important;\n  border-radius: .5rem !important;\n  padding: .5rem !important;\n  width: fit-content !important;\n  display: grid !important;\n  gap: 1rem !important;\n}\n\n.stashChecker.settings .version {\n  color: var(--stash-checker-color-text-light) !important;\n  font-size: 1.25rem !important;\n}\n\n.stashChecker.settings select {\n  padding: .25rem 2.25rem .25rem .25rem !important;\n}\n\n.stashChecker.settings input[type=text] {\n  padding: .25rem !important;\n}\n\n.stashChecker.settings input[type=radio] {\n  appearance: radio !important;\n  vertical-align: middle !important;\n}\n\n.stashChecker.settings input[type=checkbox] {\n  appearance: checkbox !important;\n  vertical-align: middle !important;\n}\n\n.stashChecker.settingsSection {\n  width: 50rem !important;\n}\n\n.stashChecker.settingsSectionBody {\n  width: 100% !important;\n  gap: .5rem !important;\n}\n\n.stashChecker.flex-row {\n  display: flex !important;\n  flex-flow: row wrap !important;\n  justify-content: flex-start !important;\n  align-items: flex-start !important;\n}\n\n.stashChecker.flex-column {\n  display: flex !important;\n  flex-flow: column wrap !important;\n  justify-content: flex-start !important;\n  align-items: flex-start !important;\n}\n\n.stashChecker.align-end {\n  align-self: end !important;\n}\n\n.stashChecker .buttonCell {\n  display: flex !important;\n  flex-flow: row wrap !important;\n  justify-content: end !important;\n  column-gap: .2rem !important;\n}\n\n.stashChecker.endpoint {\n  width: 100% !important;\n  display: flex !important;\n  box-sizing: border-box !important;\n  flex-direction: row !important;\n  justify-content: space-between !important;\n  justify-items: flex-start !important;\n  align-items: center !important;\n  padding: 1rem !important;\n  background-color: var(--stash-checker-color-card) !important;\n}\n\n.stashChecker.endpoint>button {\n  flex-grow: 0 !important;\n  margin-left: .5rem !important;\n}\n\n.stashChecker.endpoint>div {\n  flex-grow: 1 !important;\n}\n\n.stashChecker.endpoint>div>* {\n  margin: 0 !important;\n}\n\n.stashChecker.heading {\n  font-size: 1.5rem !important;\n  text-align: center !important;\n}\n\n.stashChecker fieldset {\n  width: fit-content !important;\n  border: .1rem solid var(--stash-checker-color-border-light) !important;\n  border-radius: .5rem !important;\n  margin: .5rem 0 .5rem 0 !important;\n  padding: .5rem !important;\n  flex-grow: 1 !important;\n}\n\n.stashChecker legend {\n  float: unset !important;\n  width: auto !important;\n  height: auto !important;\n  margin-left: .5rem !important;\n  margin-bottom: 0 !important;\n  padding-left: .2rem !important;\n  padding-right: .2rem !important;\n  line-height: unset !important;\n  font-size: unset !important;\n}\n\n.stashChecker table {\n  width: 100% !important;\n}\n\n.stashChecker table,\n.stashChecker thead,\n.stashChecker tbody,\n.stashChecker tr,\n.stashChecker th,\n.stashChecker td {\n  border-collapse: collapse !important;\n  border: .1rem solid var(--stash-checker-color-border) !important;\n  padding: .2rem !important;\n}\n\n.stashChecker .center {\n  text-align: center !important;\n}\n\n.stashChecker .option {\n  text-align: right !important;\n  margin: .5rem !important;\n}\n\n.stashChecker .option>input {\n  margin-left: .5rem !important;\n  color: var(--stash-checker-color-text) !important;\n  background-color: var(--stash-checker-color-bg) !important;\n}\n\n.stashChecker .option>select {\n  margin-left: .5rem !important;\n}\n\n.stashChecker>.matchQuality {\n  width: .8em !important;\n  height: .8em !important;\n  display: inline-block !important;\n  border-radius: 50% !important;\n}\n\n.stashChecker.btn {\n  display: inline-block !important;\n  font-weight: 400 !important;\n  color: #212529 !important;\n  text-align: center !important;\n  vertical-align: middle !important;\n  user-select: none !important;\n  background-color: rgba(0,0,0,0) !important;\n  border: 1px solid rgba(0,0,0,0) !important;\n  padding: .375rem .75rem !important;\n  font-size: 1rem !important;\n  line-height: 1.5 !important;\n  border-radius: .25rem !important;\n  transition: color .15s ease-in-out,background-color .15s ease-in-out,border-color .15s ease-in-out,box-shadow .15s ease-in-out !important;\n}\n\n.stashChecker.btn:not(:disabled):not(.disabled) {\n  cursor: pointer !important;\n}\n\n.stashChecker.btn:hover {\n  color: #212529 !important;\n  text-decoration: none !important;\n}\n\n.stashChecker.btn-primary {\n  color: #fff !important;\n  background-color: #137cbd !important;\n  border-color: #137cbd !important;\n}\n\n.stashChecker.btn-primary:hover {\n  color: #fff !important;\n  background-color: #10659a !important;\n  border-color: #0e5e8f !important;\n}\n\n.stashChecker.btn-danger {\n  color: #fff !important;\n  background-color: #db3737 !important;\n  border-color: #db3737 !important;\n}\n\n.stashChecker.btn-danger:hover {\n  color: #fff !important;\n  background-color: #c82424 !important;\n  border-color: #bd2222 !important;\n}\n\n.stashChecker.tooltip a:link {\n  color: var(--stash-checker-color-text) !important;\n}\n\n.stashChecker.tooltip a:visited {\n  color: var(--stash-checker-color-link-visited) !important;\n}\n\n.stashChecker.tooltip a:hover {\n  color: var(--stash-checker-color-link-hover) !important;\n}\n\n.stashChecker.tooltip a:active {\n  color: var(--stash-checker-color-link-active) !important;\n}\n\n.stashChecker.tooltip hr {\n  margin-top: .5rem !important;\n  margin-bottom: .5rem !important;\n  border-color: var(--stash-checker-color-border-light) !important;\n  background-color: var(--stash-checker-color-border-light) !important;\n}\n\n.stashChecker.tooltip hr+br {\n  display: none !important;\n}\n\n.stashChecker.file+br {\n  display: none !important;\n}\n\n.stashCheckerSymbol {\n  font-size: inherit !important;\n}`, "" ]);
       const __WEBPACK_DEFAULT_EXPORT__ = ___CSS_LOADER_EXPORT___;
     },
-    463: (__unused_webpack_module, __webpack_exports__, __webpack_require__) => {
-      __webpack_require__.d(__webpack_exports__, {
-        E: () => request
-      });
-      var utils = __webpack_require__(185);
-      var Status;
-      (function(Status) {
-        Status[Status["WAITING"] = 0] = "WAITING";
-        Status[Status["RUNNING"] = 1] = "RUNNING";
-        Status[Status["FINISHED"] = 2] = "FINISHED";
-      })(Status || (Status = {}));
-      class JobQueue {
-        constructor(parallel = 1) {
-          this.queue = [];
-          this.parallel = parallel;
-        }
-        enqueue(job) {
-          return new Promise(((resolve, reject) => {
-            this.queue.push({
-              job,
-              resolve,
-              reject,
-              status: Status.WAITING
-            });
-            this.dequeue();
-          }));
-        }
-        dequeue() {
-          let job = this.queue.find(((job, index) => index < this.parallel && job.status === Status.WAITING));
-          if (job) {
-            job.status = Status.RUNNING;
-            void 0;
-            job.job().then(job.resolve).catch(job.reject).finally((() => {
-              job.status = Status.FINISHED;
-              this.queue = this.queue.filter((job => job.status !== Status.FINISHED));
-              void 0;
-              this.dequeue();
-            }));
-          }
-        }
-        length() {
-          return this.queue.length;
-        }
-      }
-      const batchTimeout = 10;
-      const maxBatchSize = 100;
-      let batchQueries = new Map;
-      let batchQueues = new Map;
-      async function request(endpoint, query, batchQueries = false) {
-        if (batchQueries) return addQuery(endpoint, query); else return new Promise(((resolve, reject) => sendQuery(endpoint, `q:${query}`).then((data => resolve(data.q))).catch(reject)));
-      }
-      async function addQuery(endpoint, query) {
-        return new Promise(((resolve, reject) => {
-          let batchQueue = batchQueues.get(endpoint);
-          if (!batchQueue) {
-            batchQueue = new JobQueue(2);
-            batchQueues.set(endpoint, batchQueue);
-          }
-          let batchQuery = batchQueries.get(endpoint);
-          if (!batchQuery) {
-            let timerHandle = window.setTimeout((() => {
-              let query = buildBatchQuery(endpoint, batchQueries.get(endpoint));
-              batchQueue.enqueue((() => sendQuery(endpoint, query.query))).then(query.resolve).catch(query.reject);
-              batchQueries.delete(endpoint);
-            }), batchTimeout);
-            batchQuery = {
-              timerHandle,
-              queries: []
-            };
-            batchQueries.set(endpoint, batchQuery);
-          }
-          batchQuery.queries.push({
-            query,
-            resolve,
-            reject
-          });
-          if (batchQuery.queries.length >= maxBatchSize) {
-            window.clearTimeout(batchQuery.timerHandle);
-            batchQueries.delete(endpoint);
-            let query = buildBatchQuery(endpoint, batchQuery);
-            return batchQueue.enqueue((() => sendQuery(endpoint, query.query))).then(query.resolve).catch(query.reject);
-          }
-        }));
-      }
-      function buildBatchQuery(endpoint, batchQuery) {
-        let query = batchQuery.queries.map(((request, index) => `q${index}:${request.query}`)).join();
-        let resolve = data => {
-          void 0;
-          batchQuery.queries.forEach(((request, index) => {
-            if (request.resolve) request.resolve(data[`q${index}`]);
-          }));
-        };
-        let reject = message => {
-          void 0;
-          batchQuery.queries.forEach((request => {
-            if (request.reject) request.reject(message);
-          }));
-        };
-        console.info(`Build batch query of size ${batchQuery.queries.length} for endpoint '${endpoint.name}'`);
-        return {
-          query,
-          resolve,
-          reject
-        };
-      }
-      async function sendQuery(endpoint, query) {
-        void 0;
-        return new Promise(((resolve, reject) => {
-          GM.xmlHttpRequest({
-            method: "GET",
-            url: `${endpoint.url}?query={${query}}`,
-            headers: {
-              "Content-Type": "application/json",
-              ApiKey: endpoint.key
-            },
-            onload: response => {
-              switch (response.status) {
-               case 200:
-                try {
-                  let r = JSON.parse(response.responseText);
-                  if ("errors" in r) r.errors.forEach((e => {
-                    console.error(`Stash returned "${e.extensions.code}" error: ${e.message}`);
-                    reject(e.message);
-                  })); else resolve(r.data);
-                } catch (e) {
-                  void 0;
-                  reject(response.responseText);
-                }
-                break;
-
-               default:
-                void 0;
-                reject(response.responseText ?? statusMessage(response.status, response.statusText));
-              }
-            },
-            onerror: response => {
-              void 0;
-              reject(response.responseText ?? statusMessage(response.status, response.statusText));
-            },
-            onabort() {
-              reject("aborted");
-            },
-            ontimeout() {
-              reject("timeout");
-            }
-          });
-        }));
-      }
-      function statusMessage(status, statusText) {
-        if (statusText && statusText.trim() !== "") return `${status}: ${statusText}`; else return `${status}: ${utils.iy.get(status)}`;
-      }
-    },
-    464: (module, __webpack_exports__, __webpack_require__) => {
+    464(module, __webpack_exports__, __webpack_require__) {
       __webpack_require__.a(module, (async (__webpack_handle_async_dependencies__, __webpack_async_result__) => {
         try {
           __webpack_require__.d(__webpack_exports__, {
@@ -4834,19 +4891,19 @@
           var _settings_endpoints__WEBPACK_IMPORTED_MODULE_1__ = __webpack_require__(378);
           var _utils__WEBPACK_IMPORTED_MODULE_2__ = __webpack_require__(185);
           var _dataTypes__WEBPACK_IMPORTED_MODULE_3__ = __webpack_require__(389);
-          var _request__WEBPACK_IMPORTED_MODULE_4__ = __webpack_require__(463);
-          var _observer__WEBPACK_IMPORTED_MODULE_8__ = __webpack_require__(648);
-          var _settings_display__WEBPACK_IMPORTED_MODULE_5__ = __webpack_require__(6);
-          var _settings_providers__WEBPACK_IMPORTED_MODULE_6__ = __webpack_require__(710);
-          var urlpattern_polyfill__WEBPACK_IMPORTED_MODULE_7__ = __webpack_require__(487);
-          var __webpack_async_dependencies__ = __webpack_handle_async_dependencies__([ _tooltip_tooltip__WEBPACK_IMPORTED_MODULE_0__, _settings_endpoints__WEBPACK_IMPORTED_MODULE_1__, _settings_display__WEBPACK_IMPORTED_MODULE_5__, _settings_providers__WEBPACK_IMPORTED_MODULE_6__ ]);
-          [_tooltip_tooltip__WEBPACK_IMPORTED_MODULE_0__, _settings_endpoints__WEBPACK_IMPORTED_MODULE_1__, _settings_display__WEBPACK_IMPORTED_MODULE_5__, _settings_providers__WEBPACK_IMPORTED_MODULE_6__] = __webpack_async_dependencies__.then ? (await __webpack_async_dependencies__)() : __webpack_async_dependencies__;
-          const supportedDataFields = new Map([ [ _dataTypes__WEBPACK_IMPORTED_MODULE_3__.We.Scene, [ _dataTypes__WEBPACK_IMPORTED_MODULE_3__.J7.Id, _dataTypes__WEBPACK_IMPORTED_MODULE_3__.J7.Title, _dataTypes__WEBPACK_IMPORTED_MODULE_3__.J7.Organized, _dataTypes__WEBPACK_IMPORTED_MODULE_3__.J7.Studio, _dataTypes__WEBPACK_IMPORTED_MODULE_3__.J7.Code, _dataTypes__WEBPACK_IMPORTED_MODULE_3__.J7.Date, _dataTypes__WEBPACK_IMPORTED_MODULE_3__.J7.Tags, _dataTypes__WEBPACK_IMPORTED_MODULE_3__.J7.Files ] ], [ _dataTypes__WEBPACK_IMPORTED_MODULE_3__.We.Performer, [ _dataTypes__WEBPACK_IMPORTED_MODULE_3__.J7.Id, _dataTypes__WEBPACK_IMPORTED_MODULE_3__.J7.Name, _dataTypes__WEBPACK_IMPORTED_MODULE_3__.J7.Disambiguation, _dataTypes__WEBPACK_IMPORTED_MODULE_3__.J7.Favorite, _dataTypes__WEBPACK_IMPORTED_MODULE_3__.J7.AliasList, _dataTypes__WEBPACK_IMPORTED_MODULE_3__.J7.Birthdate, _dataTypes__WEBPACK_IMPORTED_MODULE_3__.J7.HeightCm, _dataTypes__WEBPACK_IMPORTED_MODULE_3__.J7.Tags ] ], [ _dataTypes__WEBPACK_IMPORTED_MODULE_3__.We.Gallery, [ _dataTypes__WEBPACK_IMPORTED_MODULE_3__.J7.Id, _dataTypes__WEBPACK_IMPORTED_MODULE_3__.J7.Title, _dataTypes__WEBPACK_IMPORTED_MODULE_3__.J7.Date, _dataTypes__WEBPACK_IMPORTED_MODULE_3__.J7.Tags, _dataTypes__WEBPACK_IMPORTED_MODULE_3__.J7.Files ] ], [ _dataTypes__WEBPACK_IMPORTED_MODULE_3__.We.Movie, [ _dataTypes__WEBPACK_IMPORTED_MODULE_3__.J7.Id, _dataTypes__WEBPACK_IMPORTED_MODULE_3__.J7.Name, _dataTypes__WEBPACK_IMPORTED_MODULE_3__.J7.Date ] ], [ _dataTypes__WEBPACK_IMPORTED_MODULE_3__.We.Studio, [ _dataTypes__WEBPACK_IMPORTED_MODULE_3__.J7.Id, _dataTypes__WEBPACK_IMPORTED_MODULE_3__.J7.Name, _dataTypes__WEBPACK_IMPORTED_MODULE_3__.J7.Aliases ] ], [ _dataTypes__WEBPACK_IMPORTED_MODULE_3__.We.Tag, [ _dataTypes__WEBPACK_IMPORTED_MODULE_3__.J7.Id, _dataTypes__WEBPACK_IMPORTED_MODULE_3__.J7.Name ] ] ]);
+          var _request__WEBPACK_IMPORTED_MODULE_4__ = __webpack_require__(494);
+          var _observer__WEBPACK_IMPORTED_MODULE_5__ = __webpack_require__(648);
+          var _settings_display__WEBPACK_IMPORTED_MODULE_6__ = __webpack_require__(6);
+          var _settings_providers__WEBPACK_IMPORTED_MODULE_7__ = __webpack_require__(710);
+          var _util_stringUtils__WEBPACK_IMPORTED_MODULE_8__ = __webpack_require__(583);
+          var __webpack_async_dependencies__ = __webpack_handle_async_dependencies__([ _tooltip_tooltip__WEBPACK_IMPORTED_MODULE_0__, _settings_endpoints__WEBPACK_IMPORTED_MODULE_1__, _request__WEBPACK_IMPORTED_MODULE_4__, _settings_display__WEBPACK_IMPORTED_MODULE_6__, _settings_providers__WEBPACK_IMPORTED_MODULE_7__ ]);
+          [_tooltip_tooltip__WEBPACK_IMPORTED_MODULE_0__, _settings_endpoints__WEBPACK_IMPORTED_MODULE_1__, _request__WEBPACK_IMPORTED_MODULE_4__, _settings_display__WEBPACK_IMPORTED_MODULE_6__, _settings_providers__WEBPACK_IMPORTED_MODULE_7__] = __webpack_async_dependencies__.then ? (await __webpack_async_dependencies__)() : __webpack_async_dependencies__;
+          const supportedDataFields = new Map([ [ _dataTypes__WEBPACK_IMPORTED_MODULE_3__.We.Scene, [ _dataTypes__WEBPACK_IMPORTED_MODULE_3__.J7.Id, _dataTypes__WEBPACK_IMPORTED_MODULE_3__.J7.Title, _dataTypes__WEBPACK_IMPORTED_MODULE_3__.J7.Organized, _dataTypes__WEBPACK_IMPORTED_MODULE_3__.J7.Studio, _dataTypes__WEBPACK_IMPORTED_MODULE_3__.J7.Code, _dataTypes__WEBPACK_IMPORTED_MODULE_3__.J7.Date, _dataTypes__WEBPACK_IMPORTED_MODULE_3__.J7.Tags, _dataTypes__WEBPACK_IMPORTED_MODULE_3__.J7.Files ] ], [ _dataTypes__WEBPACK_IMPORTED_MODULE_3__.We.Performer, [ _dataTypes__WEBPACK_IMPORTED_MODULE_3__.J7.Id, _dataTypes__WEBPACK_IMPORTED_MODULE_3__.J7.Name, _dataTypes__WEBPACK_IMPORTED_MODULE_3__.J7.Disambiguation, _dataTypes__WEBPACK_IMPORTED_MODULE_3__.J7.Favorite, _dataTypes__WEBPACK_IMPORTED_MODULE_3__.J7.AliasList, _dataTypes__WEBPACK_IMPORTED_MODULE_3__.J7.Birthdate, _dataTypes__WEBPACK_IMPORTED_MODULE_3__.J7.HeightCm, _dataTypes__WEBPACK_IMPORTED_MODULE_3__.J7.Tags ] ], [ _dataTypes__WEBPACK_IMPORTED_MODULE_3__.We.Gallery, [ _dataTypes__WEBPACK_IMPORTED_MODULE_3__.J7.Id, _dataTypes__WEBPACK_IMPORTED_MODULE_3__.J7.Title, _dataTypes__WEBPACK_IMPORTED_MODULE_3__.J7.Date, _dataTypes__WEBPACK_IMPORTED_MODULE_3__.J7.Tags, _dataTypes__WEBPACK_IMPORTED_MODULE_3__.J7.Files ] ], [ _dataTypes__WEBPACK_IMPORTED_MODULE_3__.We.Group, [ _dataTypes__WEBPACK_IMPORTED_MODULE_3__.J7.Id, _dataTypes__WEBPACK_IMPORTED_MODULE_3__.J7.Name, _dataTypes__WEBPACK_IMPORTED_MODULE_3__.J7.Aliases, _dataTypes__WEBPACK_IMPORTED_MODULE_3__.J7.Date, _dataTypes__WEBPACK_IMPORTED_MODULE_3__.J7.Studio, _dataTypes__WEBPACK_IMPORTED_MODULE_3__.J7.Director, _dataTypes__WEBPACK_IMPORTED_MODULE_3__.J7.SceneCount ] ], [ _dataTypes__WEBPACK_IMPORTED_MODULE_3__.We.Studio, [ _dataTypes__WEBPACK_IMPORTED_MODULE_3__.J7.Id, _dataTypes__WEBPACK_IMPORTED_MODULE_3__.J7.Name, _dataTypes__WEBPACK_IMPORTED_MODULE_3__.J7.Aliases ] ], [ _dataTypes__WEBPACK_IMPORTED_MODULE_3__.We.Tag, [ _dataTypes__WEBPACK_IMPORTED_MODULE_3__.J7.Id, _dataTypes__WEBPACK_IMPORTED_MODULE_3__.J7.Name, _dataTypes__WEBPACK_IMPORTED_MODULE_3__.J7.Aliases ] ] ]);
           const supportedSubDataFields = new Map([ [ _dataTypes__WEBPACK_IMPORTED_MODULE_3__.J7.Studio, [ _dataTypes__WEBPACK_IMPORTED_MODULE_3__.J7.Name ] ], [ _dataTypes__WEBPACK_IMPORTED_MODULE_3__.J7.Tags, [ _dataTypes__WEBPACK_IMPORTED_MODULE_3__.J7.Id, _dataTypes__WEBPACK_IMPORTED_MODULE_3__.J7.Name ] ], [ _dataTypes__WEBPACK_IMPORTED_MODULE_3__.J7.Files, [ _dataTypes__WEBPACK_IMPORTED_MODULE_3__.J7.Path, _dataTypes__WEBPACK_IMPORTED_MODULE_3__.J7.VideoCodec, _dataTypes__WEBPACK_IMPORTED_MODULE_3__.J7.Width, _dataTypes__WEBPACK_IMPORTED_MODULE_3__.J7.Height, _dataTypes__WEBPACK_IMPORTED_MODULE_3__.J7.Size, _dataTypes__WEBPACK_IMPORTED_MODULE_3__.J7.BitRate, _dataTypes__WEBPACK_IMPORTED_MODULE_3__.J7.Duration ] ] ]);
           function getDataFields(target) {
             let supported = new Set(supportedDataFields.get(target) ?? []);
-            if (!_settings_providers__WEBPACK_IMPORTED_MODULE_6__.$k.get(_settings_providers__WEBPACK_IMPORTED_MODULE_6__.vw.showTags)) supported.delete(_dataTypes__WEBPACK_IMPORTED_MODULE_3__.J7.Tags);
-            if (!_settings_providers__WEBPACK_IMPORTED_MODULE_6__.$k.get(_settings_providers__WEBPACK_IMPORTED_MODULE_6__.vw.showFiles)) supported.delete(_dataTypes__WEBPACK_IMPORTED_MODULE_3__.J7.Files);
+            if (!_settings_providers__WEBPACK_IMPORTED_MODULE_7__.$k.get(_settings_providers__WEBPACK_IMPORTED_MODULE_7__.vw.showTags)) supported.delete(_dataTypes__WEBPACK_IMPORTED_MODULE_3__.J7.Tags);
+            if (!_settings_providers__WEBPACK_IMPORTED_MODULE_7__.$k.get(_settings_providers__WEBPACK_IMPORTED_MODULE_7__.vw.showFiles)) supported.delete(_dataTypes__WEBPACK_IMPORTED_MODULE_3__.J7.Files);
             return Array.from(supported).map((field => field + getSubDataFields(field))).join(",");
           }
           function getSubDataFields(field) {
@@ -4854,21 +4911,35 @@
             let string = supported.join(",");
             return string ? `{${string}}` : "";
           }
+          function escapeString(value, method) {
+            let escapedGraphQl = value.replaceAll("\n", "\\n").replaceAll('"', "\\u0022").replaceAll("\\", "\\\\");
+            switch (method) {
+             case _dataTypes__WEBPACK_IMPORTED_MODULE_3__.IT.Get:
+              return encodeURIComponent(escapedGraphQl);
+
+             case _dataTypes__WEBPACK_IMPORTED_MODULE_3__.IT.Post:
+              return escapedGraphQl;
+
+             default:
+              throw Error(`Missing implementation for method ${method}`);
+            }
+          }
           async function queryStash(queryString, onload, target, type, customFilter, stashIdEndpoint) {
             let filter;
             let query;
             let access = d => d;
+            let method = (0, _settings_providers__WEBPACK_IMPORTED_MODULE_7__.gW)();
             switch (type) {
              case _dataTypes__WEBPACK_IMPORTED_MODULE_3__.ZU.StashId:
-              filter = `stash_id_endpoint:{endpoint:"${encodeURIComponent(stashIdEndpoint)}",stash_id:"${encodeURIComponent(queryString)}",modifier:EQUALS}${customFilter}`;
+              filter = `stash_id_endpoint:{endpoint:"${escapeString(stashIdEndpoint, method)}",stash_id:"${escapeString(queryString, method)}",modifier:EQUALS}${customFilter}`;
               break;
 
              case _dataTypes__WEBPACK_IMPORTED_MODULE_3__.ZU.Url:
-              filter = `${type}:{value:"""${encodeURIComponent(queryString)}""",modifier:INCLUDES}${customFilter}`;
+              filter = `${type}:{value:"${escapeString(queryString, method)}",modifier:INCLUDES}${customFilter}`;
               break;
 
              default:
-              filter = `${type}:{value:"""${encodeURIComponent(queryString)}""",modifier:EQUALS}${customFilter}`;
+              filter = `${type}:{value:"${escapeString(queryString, method)}",modifier:EQUALS}${customFilter}`;
               break;
             }
             switch (target) {
@@ -4887,9 +4958,9 @@
               access = d => d.galleries;
               break;
 
-             case _dataTypes__WEBPACK_IMPORTED_MODULE_3__.We.Movie:
-              query = `findMovies(movie_filter:{${filter}}){movies{${getDataFields(target)}}}`;
-              access = d => d.movies;
+             case _dataTypes__WEBPACK_IMPORTED_MODULE_3__.We.Group:
+              query = `findGroups(group_filter:{${filter}}){groups{${getDataFields(target)}}}`;
+              access = d => d.groups;
               break;
 
              case _dataTypes__WEBPACK_IMPORTED_MODULE_3__.We.Studio:
@@ -4906,7 +4977,7 @@
               return;
             }
             _settings_endpoints__WEBPACK_IMPORTED_MODULE_1__.I.forEach((endpoint => {
-              (0, _request__WEBPACK_IMPORTED_MODULE_4__.E)(endpoint, query, true).then((data => onload(target, type, endpoint, access(data))));
+              (0, _request__WEBPACK_IMPORTED_MODULE_4__.E)(endpoint, query, method, true).then((data => onload(target, type, endpoint, access(data))));
             }));
           }
           async function checkElement(target, element, customFilter, display, {displaySelector = e => e, urlSelector = e => e.closest("a")?.href, codeSelector, stashIdSelector, stashIdEndpoint = `https://${window.location.host}/graphql`, nameSelector = _utils__WEBPACK_IMPORTED_MODULE_2__.ou, titleSelector = _utils__WEBPACK_IMPORTED_MODULE_2__.ou}) {
@@ -4915,7 +4986,7 @@
             if (urlSelector) {
               let url = urlSelector(element);
               if (url) {
-                url = (0, _utils__WEBPACK_IMPORTED_MODULE_2__.Si)(url);
+                url = (0, _util_stringUtils__WEBPACK_IMPORTED_MODULE_8__.Si)(url);
                 void 0;
                 await queryStash(url, ((...args) => (0, _tooltip_tooltip__WEBPACK_IMPORTED_MODULE_0__.l)(displayElement, ...args, display)), target, _dataTypes__WEBPACK_IMPORTED_MODULE_3__.ZU.Url, customFilter, stashIdEndpoint);
               } else console.info(`No URL for ${target} found.`);
@@ -4934,15 +5005,21 @@
                 await queryStash(id, ((...args) => (0, _tooltip_tooltip__WEBPACK_IMPORTED_MODULE_0__.l)(displayElement, ...args, display)), target, _dataTypes__WEBPACK_IMPORTED_MODULE_3__.ZU.StashId, customFilter, stashIdEndpoint);
               } else console.info(`No StashId for ${target} found.`);
             }
-            if ([ _dataTypes__WEBPACK_IMPORTED_MODULE_3__.We.Performer, _dataTypes__WEBPACK_IMPORTED_MODULE_3__.We.Movie, _dataTypes__WEBPACK_IMPORTED_MODULE_3__.We.Studio, _dataTypes__WEBPACK_IMPORTED_MODULE_3__.We.Tag ].includes(target) && nameSelector) {
+            if ([ _dataTypes__WEBPACK_IMPORTED_MODULE_3__.We.Performer, _dataTypes__WEBPACK_IMPORTED_MODULE_3__.We.Group, _dataTypes__WEBPACK_IMPORTED_MODULE_3__.We.Studio, _dataTypes__WEBPACK_IMPORTED_MODULE_3__.We.Tag ].includes(target) && nameSelector) {
               let name = nameSelector(element);
-              let nameCount = name?.split(/\s+/)?.length;
-              let kanji = name ? (0, _utils__WEBPACK_IMPORTED_MODULE_2__._t)(name) : false;
-              let ignore = target === _dataTypes__WEBPACK_IMPORTED_MODULE_3__.We.Performer && nameCount === 1 && !kanji;
+              let ignore = target === _dataTypes__WEBPACK_IMPORTED_MODULE_3__.We.Performer && (name ? ignorePerformerName(name) : true);
               if (name && !ignore) {
                 void 0;
                 await queryStash(name, ((...args) => (0, _tooltip_tooltip__WEBPACK_IMPORTED_MODULE_0__.l)(displayElement, ...args, display)), target, _dataTypes__WEBPACK_IMPORTED_MODULE_3__.ZU.Name, customFilter, stashIdEndpoint);
               } else if (name && ignore) console.info(`Ignore single name: ${name}`); else console.info(`No Name for ${target} found.`);
+            }
+            if ([ _dataTypes__WEBPACK_IMPORTED_MODULE_3__.We.Performer, _dataTypes__WEBPACK_IMPORTED_MODULE_3__.We.Studio, _dataTypes__WEBPACK_IMPORTED_MODULE_3__.We.Tag ].includes(target) && nameSelector) {
+              let name = nameSelector(element);
+              let ignore = target === _dataTypes__WEBPACK_IMPORTED_MODULE_3__.We.Performer && (name ? ignorePerformerName(name) : true);
+              if (name && !ignore) {
+                void 0;
+                await queryStash(name, ((...args) => (0, _tooltip_tooltip__WEBPACK_IMPORTED_MODULE_0__.l)(displayElement, ...args, display)), target, _dataTypes__WEBPACK_IMPORTED_MODULE_3__.ZU.Aliases, customFilter, stashIdEndpoint);
+              } else if (name && ignore) console.info(`Ignore single name alias: ${name}`); else console.info(`No name alias for ${target} found.`);
             }
             if ([ _dataTypes__WEBPACK_IMPORTED_MODULE_3__.We.Scene, _dataTypes__WEBPACK_IMPORTED_MODULE_3__.We.Gallery ].includes(target) && titleSelector) {
               let title = titleSelector(element);
@@ -4952,9 +5029,13 @@
               } else console.info(`No Title for ${target} found.`);
             }
           }
+          function ignorePerformerName(name) {
+            let nameCount = name.split(/\s+/).length;
+            return nameCount === 1 && !name.hasKanji();
+          }
           function getCustomRules(target) {
-            let targetRules = _settings_display__WEBPACK_IMPORTED_MODULE_5__.p.filter((rule => rule.target === target));
-            return targetRules.filter((rule => new urlpattern_polyfill__WEBPACK_IMPORTED_MODULE_7__.I(rule.pattern, self.location.href).test(window.location.href)));
+            let targetRules = _settings_display__WEBPACK_IMPORTED_MODULE_6__.p.filter((rule => rule.target === target));
+            return targetRules.filter((rule => new URLPattern(rule.pattern, self.location.href).test(window.location.href)));
           }
           function combineFilters(customAndFilters, customNotFilters) {
             let andFilter = customAndFilters.map((f => ",AND:{" + f)).join();
@@ -4980,7 +5061,7 @@
             return s.length > 0 ? s : "id:{value:-1,modifier:GREATER_THAN}";
           }
           function check(target, elementSelector, {observe = false, ...checkConfig} = {}) {
-            if (observe) (0, _observer__WEBPACK_IMPORTED_MODULE_8__.C)(elementSelector, (element => checkWithCustomRules(target, element, checkConfig)));
+            if (observe) (0, _observer__WEBPACK_IMPORTED_MODULE_5__.C)(elementSelector, (element => checkWithCustomRules(target, element, checkConfig)));
             document.querySelectorAll(elementSelector).forEach((e => checkWithCustomRules(target, e, checkConfig)));
           }
           __webpack_async_result__();
@@ -4989,7 +5070,7 @@
         }
       }));
     },
-    483: (module, __webpack_exports__, __webpack_require__) => {
+    483(module, __webpack_exports__, __webpack_require__) {
       __webpack_require__.a(module, (async (__webpack_handle_async_dependencies__, __webpack_async_result__) => {
         try {
           __webpack_require__.d(__webpack_exports__, {
@@ -4998,7 +5079,8 @@
           var _dataTypes__WEBPACK_IMPORTED_MODULE_0__ = __webpack_require__(389);
           var _settings_providers__WEBPACK_IMPORTED_MODULE_1__ = __webpack_require__(710);
           var __webpack_async_dependencies__ = __webpack_handle_async_dependencies__([ _settings_providers__WEBPACK_IMPORTED_MODULE_1__ ]);
-          _settings_providers__WEBPACK_IMPORTED_MODULE_1__ = (__webpack_async_dependencies__.then ? (await __webpack_async_dependencies__)() : __webpack_async_dependencies__)[0];
+          var __webpack_async_dependencies_result__ = __webpack_async_dependencies__.then ? (await __webpack_async_dependencies__)() : __webpack_async_dependencies__;
+          _settings_providers__WEBPACK_IMPORTED_MODULE_1__ = __webpack_async_dependencies_result__[0];
           function setTheme() {
             const osSetting = window.matchMedia("(prefers-color-scheme: dark)");
             function toggleDarkMode(state) {
@@ -5025,941 +5107,169 @@
         }
       }));
     },
-    487: (__unused_webpack___webpack_module__, __webpack_exports__, __webpack_require__) => {
-      __webpack_require__.d(__webpack_exports__, {
-        I: () => Y
-      });
-      var Pe = Object.defineProperty;
-      var a = (e, t) => Pe(e, "name", {
-        value: t,
-        configurable: !0
-      });
-      var P = class {
-        type=3;
-        name="";
-        prefix="";
-        value="";
-        suffix="";
-        modifier=3;
-        constructor(t, r, n, c, l, f) {
-          this.type = t, this.name = r, this.prefix = n, this.value = c, this.suffix = l, 
-          this.modifier = f;
-        }
-        hasCustomName() {
-          return this.name !== "" && typeof this.name != "number";
-        }
+    484() {
+      Boolean.prototype.not = function() {
+        return !this;
       };
-      a(P, "Part");
-      var Re = /[$_\p{ID_Start}]/u, Ee = /[$_\u200C\u200D\p{ID_Continue}]/u, v = ".*";
-      function Oe(e, t) {
-        return (t ? /^[\x00-\xFF]*$/ : /^[\x00-\x7F]*$/).test(e);
-      }
-      a(Oe, "isASCII");
-      function D(e, t = !1) {
-        let r = [], n = 0;
-        for (;n < e.length; ) {
-          let c = e[n], l = a((function(f) {
-            if (!t) throw new TypeError(f);
-            r.push({
-              type: "INVALID_CHAR",
-              index: n,
-              value: e[n++]
-            });
-          }), "ErrorOrInvalid");
-          if (c === "*") {
-            r.push({
-              type: "ASTERISK",
-              index: n,
-              value: e[n++]
-            });
-            continue;
-          }
-          if (c === "+" || c === "?") {
-            r.push({
-              type: "OTHER_MODIFIER",
-              index: n,
-              value: e[n++]
-            });
-            continue;
-          }
-          if (c === "\\") {
-            r.push({
-              type: "ESCAPED_CHAR",
-              index: n++,
-              value: e[n++]
-            });
-            continue;
-          }
-          if (c === "{") {
-            r.push({
-              type: "OPEN",
-              index: n,
-              value: e[n++]
-            });
-            continue;
-          }
-          if (c === "}") {
-            r.push({
-              type: "CLOSE",
-              index: n,
-              value: e[n++]
-            });
-            continue;
-          }
-          if (c === ":") {
-            let f = "", s = n + 1;
-            for (;s < e.length; ) {
-              let i = e.substr(s, 1);
-              if (s === n + 1 && Re.test(i) || s !== n + 1 && Ee.test(i)) {
-                f += e[s++];
-                continue;
-              }
-              break;
-            }
-            if (!f) {
-              l(`Missing parameter name at ${n}`);
-              continue;
-            }
-            r.push({
-              type: "NAME",
-              index: n,
-              value: f
-            }), n = s;
-            continue;
-          }
-          if (c === "(") {
-            let f = 1, s = "", i = n + 1, o = !1;
-            if (e[i] === "?") {
-              l(`Pattern cannot start with "?" at ${i}`);
-              continue;
-            }
-            for (;i < e.length; ) {
-              if (!Oe(e[i], !1)) {
-                l(`Invalid character '${e[i]}' at ${i}.`), o = !0;
-                break;
-              }
-              if (e[i] === "\\") {
-                s += e[i++] + e[i++];
-                continue;
-              }
-              if (e[i] === ")") {
-                if (f--, f === 0) {
-                  i++;
-                  break;
-                }
-              } else if (e[i] === "(" && (f++, e[i + 1] !== "?")) {
-                l(`Capturing groups are not allowed at ${i}`), o = !0;
-                break;
-              }
-              s += e[i++];
-            }
-            if (o) continue;
-            if (f) {
-              l(`Unbalanced pattern at ${n}`);
-              continue;
-            }
-            if (!s) {
-              l(`Missing pattern at ${n}`);
-              continue;
-            }
-            r.push({
-              type: "REGEX",
-              index: n,
-              value: s
-            }), n = i;
-            continue;
-          }
-          r.push({
-            type: "CHAR",
-            index: n,
-            value: e[n++]
-          });
-        }
-        return r.push({
-          type: "END",
-          index: n,
-          value: ""
-        }), r;
-      }
-      a(D, "lexer");
-      function F(e, t = {}) {
-        let r = D(e);
-        t.delimiter ??= "/#?", t.prefixes ??= "./";
-        let n = `[^${x(t.delimiter)}]+?`, c = [], l = 0, f = 0, s = "", i = new Set, o = a((u => {
-          if (f < r.length && r[f].type === u) return r[f++].value;
-        }), "tryConsume"), h = a((() => o("OTHER_MODIFIER") ?? o("ASTERISK")), "tryConsumeModifier"), p = a((u => {
-          let d = o(u);
-          if (d !== void 0) return d;
-          let {type: g, index: y} = r[f];
-          throw new TypeError(`Unexpected ${g} at ${y}, expected ${u}`);
-        }), "mustConsume"), A = a((() => {
-          let u = "", d;
-          for (;d = o("CHAR") ?? o("ESCAPED_CHAR"); ) u += d;
-          return u;
-        }), "consumeText"), xe = a((u => u), "DefaultEncodePart"), N = t.encodePart || xe, H = "", $ = a((u => {
-          H += u;
-        }), "appendToPendingFixedValue"), M = a((() => {
-          H.length && (c.push(new P(3, "", "", N(H), "", 3)), H = "");
-        }), "maybeAddPartFromPendingFixedValue"), X = a(((u, d, g, y, Z) => {
-          let m = 3;
-          switch (Z) {
-           case "?":
-            m = 1;
-            break;
-
-           case "*":
-            m = 0;
-            break;
-
-           case "+":
-            m = 2;
-            break;
-          }
-          if (!d && !g && m === 3) {
-            $(u);
-            return;
-          }
-          if (M(), !d && !g) {
-            if (!u) return;
-            c.push(new P(3, "", "", N(u), "", m));
-            return;
-          }
-          let S;
-          g ? g === "*" ? S = v : S = g : S = n;
-          let k = 2;
-          S === n ? (k = 1, S = "") : S === v && (k = 0, S = "");
-          let E;
-          if (d ? E = d : g && (E = l++), i.has(E)) throw new TypeError(`Duplicate name '${E}'.`);
-          i.add(E), c.push(new P(k, E, N(u), S, N(y), m));
-        }), "addPart");
-        for (;f < r.length; ) {
-          let u = o("CHAR"), d = o("NAME"), g = o("REGEX");
-          if (!d && !g && (g = o("ASTERISK")), d || g) {
-            let m = u ?? "";
-            t.prefixes.indexOf(m) === -1 && ($(m), m = ""), M();
-            let S = h();
-            X(m, d, g, "", S);
-            continue;
-          }
-          let y = u ?? o("ESCAPED_CHAR");
-          if (y) {
-            $(y);
-            continue;
-          }
-          if (o("OPEN")) {
-            let m = A(), S = o("NAME"), k = o("REGEX");
-            !S && !k && (k = o("ASTERISK"));
-            let E = A();
-            p("CLOSE");
-            let be = h();
-            X(m, S, k, E, be);
-            continue;
-          }
-          M(), p("END");
-        }
-        return c;
-      }
-      a(F, "parse");
-      function x(e) {
-        return e.replace(/([.+*?^${}()[\]|/\\])/g, "\\$1");
-      }
-      a(x, "escapeString");
-      function B(e) {
-        return e && e.ignoreCase ? "ui" : "u";
-      }
-      a(B, "flags");
-      function q(e, t, r) {
-        return W(F(e, r), t, r);
-      }
-      a(q, "stringToRegexp");
-      function T(e) {
-        switch (e) {
-         case 0:
-          return "*";
-
-         case 1:
-          return "?";
-
-         case 2:
-          return "+";
-
-         case 3:
-          return "";
-        }
-      }
-      a(T, "modifierToString");
-      function W(e, t, r = {}) {
-        r.delimiter ??= "/#?", r.prefixes ??= "./", r.sensitive ??= !1, r.strict ??= !1, 
-        r.end ??= !0, r.start ??= !0, r.endsWith = "";
-        let n = r.start ? "^" : "";
-        for (let s of e) {
-          if (s.type === 3) {
-            s.modifier === 3 ? n += x(s.value) : n += `(?:${x(s.value)})${T(s.modifier)}`;
-            continue;
-          }
-          t && t.push(s.name);
-          let i = `[^${x(r.delimiter)}]+?`, o = s.value;
-          if (s.type === 1 ? o = i : s.type === 0 && (o = v), !s.prefix.length && !s.suffix.length) {
-            s.modifier === 3 || s.modifier === 1 ? n += `(${o})${T(s.modifier)}` : n += `((?:${o})${T(s.modifier)})`;
-            continue;
-          }
-          if (s.modifier === 3 || s.modifier === 1) {
-            n += `(?:${x(s.prefix)}(${o})${x(s.suffix)})`, n += T(s.modifier);
-            continue;
-          }
-          n += `(?:${x(s.prefix)}`, n += `((?:${o})(?:`, n += x(s.suffix), n += x(s.prefix), 
-          n += `(?:${o}))*)${x(s.suffix)})`, s.modifier === 0 && (n += "?");
-        }
-        let c = `[${x(r.endsWith)}]|$`, l = `[${x(r.delimiter)}]`;
-        if (r.end) return r.strict || (n += `${l}?`), r.endsWith.length ? n += `(?=${c})` : n += "$", 
-        new RegExp(n, B(r));
-        r.strict || (n += `(?:${l}(?=${c}))?`);
-        let f = !1;
-        if (e.length) {
-          let s = e[e.length - 1];
-          s.type === 3 && s.modifier === 3 && (f = r.delimiter.indexOf(s) > -1);
-        }
-        return f || (n += `(?=${l}|${c})`), new RegExp(n, B(r));
-      }
-      a(W, "partsToRegexp");
-      var b = {
-        delimiter: "",
-        prefixes: "",
-        sensitive: !0,
-        strict: !0
-      }, J = {
-        delimiter: ".",
-        prefixes: "",
-        sensitive: !0,
-        strict: !0
-      }, Q = {
-        delimiter: "/",
-        prefixes: "/",
-        sensitive: !0,
-        strict: !0
-      };
-      function ee(e, t) {
-        return e.length ? e[0] === "/" ? !0 : !t || e.length < 2 ? !1 : (e[0] == "\\" || e[0] == "{") && e[1] == "/" : !1;
-      }
-      a(ee, "isAbsolutePathname");
-      function te(e, t) {
-        return e.startsWith(t) ? e.substring(t.length, e.length) : e;
-      }
-      a(te, "maybeStripPrefix");
-      function ke(e, t) {
-        return e.endsWith(t) ? e.substr(0, e.length - t.length) : e;
-      }
-      a(ke, "maybeStripSuffix");
-      function _(e) {
-        return !e || e.length < 2 ? !1 : e[0] === "[" || (e[0] === "\\" || e[0] === "{") && e[1] === "[";
-      }
-      a(_, "treatAsIPv6Hostname");
-      var re = [ "ftp", "file", "http", "https", "ws", "wss" ];
-      function U(e) {
-        if (!e) return !0;
-        for (let t of re) if (e.test(t)) return !0;
-        return !1;
-      }
-      a(U, "isSpecialScheme");
-      function ne(e, t) {
-        if (e = te(e, "#"), t || e === "") return e;
-        let r = new URL("https://example.com");
-        return r.hash = e, r.hash ? r.hash.substring(1, r.hash.length) : "";
-      }
-      a(ne, "canonicalizeHash");
-      function se(e, t) {
-        if (e = te(e, "?"), t || e === "") return e;
-        let r = new URL("https://example.com");
-        return r.search = e, r.search ? r.search.substring(1, r.search.length) : "";
-      }
-      a(se, "canonicalizeSearch");
-      function ie(e, t) {
-        return t || e === "" ? e : _(e) ? K(e) : j(e);
-      }
-      a(ie, "canonicalizeHostname");
-      function ae(e, t) {
-        if (t || e === "") return e;
-        let r = new URL("https://example.com");
-        return r.password = e, r.password;
-      }
-      a(ae, "canonicalizePassword");
-      function oe(e, t) {
-        if (t || e === "") return e;
-        let r = new URL("https://example.com");
-        return r.username = e, r.username;
-      }
-      a(oe, "canonicalizeUsername");
-      function ce(e, t, r) {
-        if (r || e === "") return e;
-        if (t && !re.includes(t)) return new URL(`${t}:${e}`).pathname;
-        let n = e[0] == "/";
-        return e = new URL(n ? e : "/-" + e, "https://example.com").pathname, n || (e = e.substring(2, e.length)), 
-        e;
-      }
-      a(ce, "canonicalizePathname");
-      function le(e, t, r) {
-        return z(t) === e && (e = ""), r || e === "" ? e : G(e);
-      }
-      a(le, "canonicalizePort");
-      function fe(e, t) {
-        return e = ke(e, ":"), t || e === "" ? e : w(e);
-      }
-      a(fe, "canonicalizeProtocol");
-      function z(e) {
-        switch (e) {
-         case "ws":
-         case "http":
-          return "80";
-
-         case "wws":
-         case "https":
-          return "443";
-
-         case "ftp":
-          return "21";
-
-         default:
-          return "";
-        }
-      }
-      a(z, "defaultPortForProtocol");
-      function w(e) {
-        if (e === "") return e;
-        if (/^[-+.A-Za-z0-9]*$/.test(e)) return e.toLowerCase();
-        throw new TypeError(`Invalid protocol '${e}'.`);
-      }
-      a(w, "protocolEncodeCallback");
-      function he(e) {
-        if (e === "") return e;
-        let t = new URL("https://example.com");
-        return t.username = e, t.username;
-      }
-      a(he, "usernameEncodeCallback");
-      function ue(e) {
-        if (e === "") return e;
-        let t = new URL("https://example.com");
-        return t.password = e, t.password;
-      }
-      a(ue, "passwordEncodeCallback");
-      function j(e) {
-        if (e === "") return e;
-        if (/[\t\n\r #%/:<>?@[\]^\\|]/g.test(e)) throw new TypeError(`Invalid hostname '${e}'`);
-        let t = new URL("https://example.com");
-        return t.hostname = e, t.hostname;
-      }
-      a(j, "hostnameEncodeCallback");
-      function K(e) {
-        if (e === "") return e;
-        if (/[^0-9a-fA-F[\]:]/g.test(e)) throw new TypeError(`Invalid IPv6 hostname '${e}'`);
-        return e.toLowerCase();
-      }
-      a(K, "ipv6HostnameEncodeCallback");
-      function G(e) {
-        if (e === "" || /^[0-9]*$/.test(e) && parseInt(e) <= 65535) return e;
-        throw new TypeError(`Invalid port '${e}'.`);
-      }
-      a(G, "portEncodeCallback");
-      function de(e) {
-        if (e === "") return e;
-        let t = new URL("https://example.com");
-        return t.pathname = e[0] !== "/" ? "/-" + e : e, e[0] !== "/" ? t.pathname.substring(2, t.pathname.length) : t.pathname;
-      }
-      a(de, "standardURLPathnameEncodeCallback");
-      function pe(e) {
-        return e === "" ? e : new URL(`data:${e}`).pathname;
-      }
-      a(pe, "pathURLPathnameEncodeCallback");
-      function ge(e) {
-        if (e === "") return e;
-        let t = new URL("https://example.com");
-        return t.search = e, t.search.substring(1, t.search.length);
-      }
-      a(ge, "searchEncodeCallback");
-      function me(e) {
-        if (e === "") return e;
-        let t = new URL("https://example.com");
-        return t.hash = e, t.hash.substring(1, t.hash.length);
-      }
-      a(me, "hashEncodeCallback");
-      var C = class {
-        #i;
-        #n=[];
-        #t={};
-        #e=0;
-        #s=1;
-        #l=0;
-        #o=0;
-        #d=0;
-        #p=0;
-        #g=!1;
-        constructor(t) {
-          this.#i = t;
-        }
-        get result() {
-          return this.#t;
-        }
-        parse() {
-          for (this.#n = D(this.#i, !0); this.#e < this.#n.length; this.#e += this.#s) {
-            if (this.#s = 1, this.#n[this.#e].type === "END") {
-              if (this.#o === 0) {
-                this.#b(), this.#f() ? this.#r(9, 1) : this.#h() ? this.#r(8, 1) : this.#r(7, 0);
-                continue;
-              } else if (this.#o === 2) {
-                this.#u(5);
-                continue;
-              }
-              this.#r(10, 0);
-              break;
-            }
-            if (this.#d > 0) if (this.#A()) this.#d -= 1; else continue;
-            if (this.#T()) {
-              this.#d += 1;
-              continue;
-            }
-            switch (this.#o) {
-             case 0:
-              this.#P() && this.#u(1);
-              break;
-
-             case 1:
-              if (this.#P()) {
-                this.#C();
-                let t = 7, r = 1;
-                this.#E() ? (t = 2, r = 3) : this.#g && (t = 2), this.#r(t, r);
-              }
-              break;
-
-             case 2:
-              this.#S() ? this.#u(3) : (this.#x() || this.#h() || this.#f()) && this.#u(5);
-              break;
-
-             case 3:
-              this.#O() ? this.#r(4, 1) : this.#S() && this.#r(5, 1);
-              break;
-
-             case 4:
-              this.#S() && this.#r(5, 1);
-              break;
-
-             case 5:
-              this.#y() ? this.#p += 1 : this.#w() && (this.#p -= 1), this.#k() && !this.#p ? this.#r(6, 1) : this.#x() ? this.#r(7, 0) : this.#h() ? this.#r(8, 1) : this.#f() && this.#r(9, 1);
-              break;
-
-             case 6:
-              this.#x() ? this.#r(7, 0) : this.#h() ? this.#r(8, 1) : this.#f() && this.#r(9, 1);
-              break;
-
-             case 7:
-              this.#h() ? this.#r(8, 1) : this.#f() && this.#r(9, 1);
-              break;
-
-             case 8:
-              this.#f() && this.#r(9, 1);
-              break;
-
-             case 9:
-              break;
-
-             case 10:
-              break;
-            }
-          }
-          this.#t.hostname !== void 0 && this.#t.port === void 0 && (this.#t.port = "");
-        }
-        #r(t, r) {
-          switch (this.#o) {
-           case 0:
-            break;
-
-           case 1:
-            this.#t.protocol = this.#c();
-            break;
-
-           case 2:
-            break;
-
-           case 3:
-            this.#t.username = this.#c();
-            break;
-
-           case 4:
-            this.#t.password = this.#c();
-            break;
-
-           case 5:
-            this.#t.hostname = this.#c();
-            break;
-
-           case 6:
-            this.#t.port = this.#c();
-            break;
-
-           case 7:
-            this.#t.pathname = this.#c();
-            break;
-
-           case 8:
-            this.#t.search = this.#c();
-            break;
-
-           case 9:
-            this.#t.hash = this.#c();
-            break;
-
-           case 10:
-            break;
-          }
-          this.#o !== 0 && t !== 10 && ([ 1, 2, 3, 4 ].includes(this.#o) && [ 6, 7, 8, 9 ].includes(t) && (this.#t.hostname ??= ""), 
-          [ 1, 2, 3, 4, 5, 6 ].includes(this.#o) && [ 8, 9 ].includes(t) && (this.#t.pathname ??= this.#g ? "/" : ""), 
-          [ 1, 2, 3, 4, 5, 6, 7 ].includes(this.#o) && t === 9 && (this.#t.search ??= "")), 
-          this.#R(t, r);
-        }
-        #R(t, r) {
-          this.#o = t, this.#l = this.#e + r, this.#e += r, this.#s = 0;
-        }
-        #b() {
-          this.#e = this.#l, this.#s = 0;
-        }
-        #u(t) {
-          this.#b(), this.#o = t;
-        }
-        #m(t) {
-          return t < 0 && (t = this.#n.length - t), t < this.#n.length ? this.#n[t] : this.#n[this.#n.length - 1];
-        }
-        #a(t, r) {
-          let n = this.#m(t);
-          return n.value === r && (n.type === "CHAR" || n.type === "ESCAPED_CHAR" || n.type === "INVALID_CHAR");
-        }
-        #P() {
-          return this.#a(this.#e, ":");
-        }
-        #E() {
-          return this.#a(this.#e + 1, "/") && this.#a(this.#e + 2, "/");
-        }
-        #S() {
-          return this.#a(this.#e, "@");
-        }
-        #O() {
-          return this.#a(this.#e, ":");
-        }
-        #k() {
-          return this.#a(this.#e, ":");
-        }
-        #x() {
-          return this.#a(this.#e, "/");
-        }
-        #h() {
-          if (this.#a(this.#e, "?")) return !0;
-          if (this.#n[this.#e].value !== "?") return !1;
-          let t = this.#m(this.#e - 1);
-          return t.type !== "NAME" && t.type !== "REGEX" && t.type !== "CLOSE" && t.type !== "ASTERISK";
-        }
-        #f() {
-          return this.#a(this.#e, "#");
-        }
-        #T() {
-          return this.#n[this.#e].type == "OPEN";
-        }
-        #A() {
-          return this.#n[this.#e].type == "CLOSE";
-        }
-        #y() {
-          return this.#a(this.#e, "[");
-        }
-        #w() {
-          return this.#a(this.#e, "]");
-        }
-        #c() {
-          let t = this.#n[this.#e], r = this.#m(this.#l).index;
-          return this.#i.substring(r, t.index);
-        }
-        #C() {
-          let t = {};
-          Object.assign(t, b), t.encodePart = w;
-          let r = q(this.#c(), void 0, t);
-          this.#g = U(r);
-        }
-      };
-      a(C, "Parser");
-      var V = [ "protocol", "username", "password", "hostname", "port", "pathname", "search", "hash" ], O = "*";
-      function Se(e, t) {
-        if (typeof e != "string") throw new TypeError("parameter 1 is not of type 'string'.");
-        let r = new URL(e, t);
-        return {
-          protocol: r.protocol.substring(0, r.protocol.length - 1),
-          username: r.username,
-          password: r.password,
-          hostname: r.hostname,
-          port: r.port,
-          pathname: r.pathname,
-          search: r.search !== "" ? r.search.substring(1, r.search.length) : void 0,
-          hash: r.hash !== "" ? r.hash.substring(1, r.hash.length) : void 0
-        };
-      }
-      a(Se, "extractValues");
-      function R(e, t) {
-        return t ? I(e) : e;
-      }
-      a(R, "processBaseURLString");
-      function L(e, t, r) {
-        let n;
-        if (typeof t.baseURL == "string") try {
-          n = new URL(t.baseURL), t.protocol === void 0 && (e.protocol = R(n.protocol.substring(0, n.protocol.length - 1), r)), 
-          !r && t.protocol === void 0 && t.hostname === void 0 && t.port === void 0 && t.username === void 0 && (e.username = R(n.username, r)), 
-          !r && t.protocol === void 0 && t.hostname === void 0 && t.port === void 0 && t.username === void 0 && t.password === void 0 && (e.password = R(n.password, r)), 
-          t.protocol === void 0 && t.hostname === void 0 && (e.hostname = R(n.hostname, r)), 
-          t.protocol === void 0 && t.hostname === void 0 && t.port === void 0 && (e.port = R(n.port, r)), 
-          t.protocol === void 0 && t.hostname === void 0 && t.port === void 0 && t.pathname === void 0 && (e.pathname = R(n.pathname, r)), 
-          t.protocol === void 0 && t.hostname === void 0 && t.port === void 0 && t.pathname === void 0 && t.search === void 0 && (e.search = R(n.search.substring(1, n.search.length), r)), 
-          t.protocol === void 0 && t.hostname === void 0 && t.port === void 0 && t.pathname === void 0 && t.search === void 0 && t.hash === void 0 && (e.hash = R(n.hash.substring(1, n.hash.length), r));
-        } catch {
-          throw new TypeError(`invalid baseURL '${t.baseURL}'.`);
-        }
-        if (typeof t.protocol == "string" && (e.protocol = fe(t.protocol, r)), typeof t.username == "string" && (e.username = oe(t.username, r)), 
-        typeof t.password == "string" && (e.password = ae(t.password, r)), typeof t.hostname == "string" && (e.hostname = ie(t.hostname, r)), 
-        typeof t.port == "string" && (e.port = le(t.port, e.protocol, r)), typeof t.pathname == "string") {
-          if (e.pathname = t.pathname, n && !ee(e.pathname, r)) {
-            let c = n.pathname.lastIndexOf("/");
-            c >= 0 && (e.pathname = R(n.pathname.substring(0, c + 1), r) + e.pathname);
-          }
-          e.pathname = ce(e.pathname, e.protocol, r);
-        }
-        return typeof t.search == "string" && (e.search = se(t.search, r)), typeof t.hash == "string" && (e.hash = ne(t.hash, r)), 
-        e;
-      }
-      a(L, "applyInit");
-      function I(e) {
-        return e.replace(/([+*?:{}()\\])/g, "\\$1");
-      }
-      a(I, "escapePatternString");
-      function Te(e) {
-        return e.replace(/([.+*?^${}()[\]|/\\])/g, "\\$1");
-      }
-      a(Te, "escapeRegexpString");
-      function Ae(e, t) {
-        t.delimiter ??= "/#?", t.prefixes ??= "./", t.sensitive ??= !1, t.strict ??= !1, 
-        t.end ??= !0, t.start ??= !0, t.endsWith = "";
-        let r = ".*", n = `[^${Te(t.delimiter)}]+?`, c = /[$_\u200C\u200D\p{ID_Continue}]/u, l = "";
-        for (let f = 0; f < e.length; ++f) {
-          let s = e[f];
-          if (s.type === 3) {
-            if (s.modifier === 3) {
-              l += I(s.value);
-              continue;
-            }
-            l += `{${I(s.value)}}${T(s.modifier)}`;
-            continue;
-          }
-          let i = s.hasCustomName(), o = !!s.suffix.length || !!s.prefix.length && (s.prefix.length !== 1 || !t.prefixes.includes(s.prefix)), h = f > 0 ? e[f - 1] : null, p = f < e.length - 1 ? e[f + 1] : null;
-          if (!o && i && s.type === 1 && s.modifier === 3 && p && !p.prefix.length && !p.suffix.length) if (p.type === 3) {
-            let A = p.value.length > 0 ? p.value[0] : "";
-            o = c.test(A);
-          } else o = !p.hasCustomName();
-          if (!o && !s.prefix.length && h && h.type === 3) {
-            let A = h.value[h.value.length - 1];
-            o = t.prefixes.includes(A);
-          }
-          o && (l += "{"), l += I(s.prefix), i && (l += `:${s.name}`), s.type === 2 ? l += `(${s.value})` : s.type === 1 ? i || (l += `(${n})`) : s.type === 0 && (!i && (!h || h.type === 3 || h.modifier !== 3 || o || s.prefix !== "") ? l += "*" : l += `(${r})`), 
-          s.type === 1 && i && s.suffix.length && c.test(s.suffix[0]) && (l += "\\"), l += I(s.suffix), 
-          o && (l += "}"), s.modifier !== 3 && (l += T(s.modifier));
-        }
-        return l;
-      }
-      a(Ae, "partsToPattern");
-      var Y = class {
-        #i;
-        #n={};
-        #t={};
-        #e={};
-        #s={};
-        #l=!1;
-        constructor(t = {}, r, n) {
-          try {
-            let c;
-            if (typeof r == "string" ? c = r : n = r, typeof t == "string") {
-              let i = new C(t);
-              if (i.parse(), t = i.result, c === void 0 && typeof t.protocol != "string") throw new TypeError("A base URL must be provided for a relative constructor string.");
-              t.baseURL = c;
-            } else {
-              if (!t || typeof t != "object") throw new TypeError("parameter 1 is not of type 'string' and cannot convert to dictionary.");
-              if (c) throw new TypeError("parameter 1 is not of type 'string'.");
-            }
-            typeof n > "u" && (n = {
-              ignoreCase: !1
-            });
-            let l = {
-              ignoreCase: n.ignoreCase === !0
-            }, f = {
-              pathname: O,
-              protocol: O,
-              username: O,
-              password: O,
-              hostname: O,
-              port: O,
-              search: O,
-              hash: O
-            };
-            this.#i = L(f, t, !0), z(this.#i.protocol) === this.#i.port && (this.#i.port = "");
-            let s;
-            for (s of V) {
-              if (!(s in this.#i)) continue;
-              let i = {}, o = this.#i[s];
-              switch (this.#t[s] = [], s) {
-               case "protocol":
-                Object.assign(i, b), i.encodePart = w;
-                break;
-
-               case "username":
-                Object.assign(i, b), i.encodePart = he;
-                break;
-
-               case "password":
-                Object.assign(i, b), i.encodePart = ue;
-                break;
-
-               case "hostname":
-                Object.assign(i, J), _(o) ? i.encodePart = K : i.encodePart = j;
-                break;
-
-               case "port":
-                Object.assign(i, b), i.encodePart = G;
-                break;
-
-               case "pathname":
-                U(this.#n.protocol) ? (Object.assign(i, Q, l), i.encodePart = de) : (Object.assign(i, b, l), 
-                i.encodePart = pe);
-                break;
-
-               case "search":
-                Object.assign(i, b, l), i.encodePart = ge;
-                break;
-
-               case "hash":
-                Object.assign(i, b, l), i.encodePart = me;
-                break;
-              }
-              try {
-                this.#s[s] = F(o, i), this.#n[s] = W(this.#s[s], this.#t[s], i), this.#e[s] = Ae(this.#s[s], i), 
-                this.#l = this.#l || this.#s[s].some((h => h.type === 2));
-              } catch {
-                throw new TypeError(`invalid ${s} pattern '${this.#i[s]}'.`);
-              }
-            }
-          } catch (c) {
-            throw new TypeError(`Failed to construct 'URLPattern': ${c.message}`);
-          }
-        }
-        get [Symbol.toStringTag]() {
-          return "URLPattern";
-        }
-        test(t = {}, r) {
-          let n = {
-            pathname: "",
-            protocol: "",
-            username: "",
-            password: "",
-            hostname: "",
-            port: "",
-            search: "",
-            hash: ""
-          };
-          if (typeof t != "string" && r) throw new TypeError("parameter 1 is not of type 'string'.");
-          if (typeof t > "u") return !1;
-          try {
-            typeof t == "object" ? n = L(n, t, !1) : n = L(n, Se(t, r), !1);
-          } catch {
-            return !1;
-          }
-          let c;
-          for (c of V) if (!this.#n[c].exec(n[c])) return !1;
-          return !0;
-        }
-        exec(t = {}, r) {
-          let n = {
-            pathname: "",
-            protocol: "",
-            username: "",
-            password: "",
-            hostname: "",
-            port: "",
-            search: "",
-            hash: ""
-          };
-          if (typeof t != "string" && r) throw new TypeError("parameter 1 is not of type 'string'.");
-          if (typeof t > "u") return;
-          try {
-            typeof t == "object" ? n = L(n, t, !1) : n = L(n, Se(t, r), !1);
-          } catch {
-            return null;
-          }
-          let c = {};
-          r ? c.inputs = [ t, r ] : c.inputs = [ t ];
-          let l;
-          for (l of V) {
-            let f = this.#n[l].exec(n[l]);
-            if (!f) return null;
-            let s = {};
-            for (let [i, o] of this.#t[l].entries()) if (typeof o == "string" || typeof o == "number") {
-              let h = f[i + 1];
-              s[o] = h;
-            }
-            c[l] = {
-              input: n[l] ?? "",
-              groups: s
-            };
-          }
-          return c;
-        }
-        static compareComponent(t, r, n) {
-          let c = a(((i, o) => {
-            for (let h of [ "type", "modifier", "prefix", "value", "suffix" ]) {
-              if (i[h] < o[h]) return -1;
-              if (i[h] === o[h]) continue;
-              return 1;
-            }
-            return 0;
-          }), "comparePart"), l = new P(3, "", "", "", "", 3), f = new P(0, "", "", "", "", 3), s = a(((i, o) => {
-            let h = 0;
-            for (;h < Math.min(i.length, o.length); ++h) {
-              let p = c(i[h], o[h]);
-              if (p) return p;
-            }
-            return i.length === o.length ? 0 : c(i[h] ?? l, o[h] ?? l);
-          }), "comparePartList");
-          return !r.#e[t] && !n.#e[t] ? 0 : r.#e[t] && !n.#e[t] ? s(r.#s[t], [ f ]) : !r.#e[t] && n.#e[t] ? s([ f ], n.#s[t]) : s(r.#s[t], n.#s[t]);
-        }
-        get protocol() {
-          return this.#e.protocol;
-        }
-        get username() {
-          return this.#e.username;
-        }
-        get password() {
-          return this.#e.password;
-        }
-        get hostname() {
-          return this.#e.hostname;
-        }
-        get port() {
-          return this.#e.port;
-        }
-        get pathname() {
-          return this.#e.pathname;
-        }
-        get search() {
-          return this.#e.search;
-        }
-        get hash() {
-          return this.#e.hash;
-        }
-        get hasRegExpGroups() {
-          return this.#l;
-        }
-      };
-      a(Y, "URLPattern");
-      if (!globalThis.URLPattern) globalThis.URLPattern = Y;
     },
-    513: (module, __webpack_exports__, __webpack_require__) => {
+    494(module, __webpack_exports__, __webpack_require__) {
+      __webpack_require__.a(module, (async (__webpack_handle_async_dependencies__, __webpack_async_result__) => {
+        try {
+          __webpack_require__.d(__webpack_exports__, {
+            E: () => request
+          });
+          var _dataTypes__WEBPACK_IMPORTED_MODULE_0__ = __webpack_require__(389);
+          var _utils__WEBPACK_IMPORTED_MODULE_1__ = __webpack_require__(185);
+          var _util_jobQueue__WEBPACK_IMPORTED_MODULE_2__ = __webpack_require__(207);
+          var _settings_providers__WEBPACK_IMPORTED_MODULE_3__ = __webpack_require__(710);
+          var __webpack_async_dependencies__ = __webpack_handle_async_dependencies__([ _settings_providers__WEBPACK_IMPORTED_MODULE_3__ ]);
+          var __webpack_async_dependencies_result__ = __webpack_async_dependencies__.then ? (await __webpack_async_dependencies__)() : __webpack_async_dependencies__;
+          _settings_providers__WEBPACK_IMPORTED_MODULE_3__ = __webpack_async_dependencies_result__[0];
+          const batchCollectionTimeout = 10;
+          let batchQueriesGet = new Map;
+          let batchQueriesPost = new Map;
+          let requestQueues = new Map;
+          async function request(endpoint, query, method, batchQueries = false) {
+            if (batchQueries) return addQuery(endpoint, query, method); else return new Promise(((resolve, reject) => sendQuery(endpoint, `q:${query}`, method).then((data => resolve(data.q))).catch(reject)));
+          }
+          async function addQuery(endpoint, query, method) {
+            return new Promise(((resolve, reject) => {
+              let requestQueue = requestQueues.get(endpoint);
+              let batchQueries;
+              switch (method) {
+               case _dataTypes__WEBPACK_IMPORTED_MODULE_0__.IT.Get:
+                batchQueries = batchQueriesGet;
+                break;
+
+               case _dataTypes__WEBPACK_IMPORTED_MODULE_0__.IT.Post:
+                batchQueries = batchQueriesPost;
+                break;
+
+               default:
+                throw Error(`Missing implementation for method ${method}`);
+              }
+              if (!requestQueue) {
+                requestQueue = new _util_jobQueue__WEBPACK_IMPORTED_MODULE_2__.J(2);
+                requestQueues.set(endpoint, requestQueue);
+              }
+              let batchQuery = batchQueries.get(endpoint);
+              if (!batchQuery) {
+                let timerHandle = window.setTimeout((() => {
+                  let query = buildBatchQuery(endpoint, batchQueries.get(endpoint));
+                  requestQueue.enqueue((() => sendQuery(endpoint, query.query, method))).then(query.resolve).catch(query.reject);
+                  batchQueries.delete(endpoint);
+                }), batchCollectionTimeout);
+                batchQuery = {
+                  timerHandle,
+                  queries: []
+                };
+                batchQueries.set(endpoint, batchQuery);
+              }
+              batchQuery.queries.push({
+                query,
+                resolve,
+                reject
+              });
+              const batchSize = _settings_providers__WEBPACK_IMPORTED_MODULE_3__.Es.get(_settings_providers__WEBPACK_IMPORTED_MODULE_3__.vw.batchSize);
+              if (batchQuery.queries.length >= batchSize) {
+                window.clearTimeout(batchQuery.timerHandle);
+                batchQueries.delete(endpoint);
+                let query = buildBatchQuery(endpoint, batchQuery);
+                return requestQueue.enqueue((() => sendQuery(endpoint, query.query, method))).then(query.resolve).catch(query.reject);
+              }
+            }));
+          }
+          function buildBatchQuery(endpoint, batchQuery) {
+            let query = batchQuery.queries.map(((request, index) => `q${index}:${request.query}`)).join();
+            let resolve = data => {
+              void 0;
+              batchQuery.queries.forEach(((request, index) => {
+                if (request.resolve) request.resolve(data[`q${index}`]);
+              }));
+            };
+            let reject = message => {
+              void 0;
+              batchQuery.queries.forEach((request => {
+                if (request.reject) request.reject(message);
+              }));
+            };
+            console.info(`Build batch query of size ${batchQuery.queries.length} for endpoint '${endpoint.name}'`);
+            return {
+              query,
+              resolve,
+              reject
+            };
+          }
+          async function sendQuery(endpoint, query, method) {
+            let url = endpoint.url;
+            let data;
+            switch (method) {
+             case _dataTypes__WEBPACK_IMPORTED_MODULE_0__.IT.Get:
+              url = `${url}?query={${query}}`;
+              break;
+
+             case _dataTypes__WEBPACK_IMPORTED_MODULE_0__.IT.Post:
+              data = JSON.stringify({
+                query: `{${query}}`
+              });
+              break;
+
+             default:
+              throw Error(`Missing implementation for method ${method}`);
+            }
+            void 0;
+            return new Promise(((resolve, reject) => {
+              GM.xmlHttpRequest({
+                method,
+                url,
+                data,
+                headers: {
+                  "Content-Type": "application/json",
+                  ApiKey: endpoint.key
+                },
+                onload: response => {
+                  switch (response.status) {
+                   case 200:
+                    try {
+                      let r = JSON.parse(response.responseText);
+                      if ("errors" in r) r.errors.forEach((e => {
+                        console.error(`Stash returned "${e.extensions.code}" error: ${e.message}`);
+                        reject(e.message);
+                      })); else resolve(r.data);
+                    } catch (e) {
+                      void 0;
+                      reject(response.responseText);
+                    }
+                    break;
+
+                   default:
+                    void 0;
+                    reject(response.responseText ?? statusMessage(response.status, response.statusText));
+                  }
+                },
+                onerror: response => {
+                  void 0;
+                  reject(response.responseText ?? statusMessage(response.status, response.statusText));
+                },
+                onabort() {
+                  reject("aborted");
+                },
+                ontimeout() {
+                  reject("timeout");
+                }
+              });
+            }));
+          }
+          function statusMessage(status, statusText) {
+            if (statusText && statusText.trim() !== "") return `${status}: ${statusText}`; else return `${status}: ${_utils__WEBPACK_IMPORTED_MODULE_1__.iy.get(status)}`;
+          }
+          __webpack_async_result__();
+        } catch (e) {
+          __webpack_async_result__(e);
+        }
+      }));
+    },
+    513(module, __webpack_exports__, __webpack_require__) {
       __webpack_require__.a(module, (async (__webpack_handle_async_dependencies__, __webpack_async_result__) => {
         try {
           __webpack_require__.d(__webpack_exports__, {
@@ -5969,7 +5279,8 @@
           var _settings__WEBPACK_IMPORTED_MODULE_0__ = __webpack_require__(59);
           var _storage__WEBPACK_IMPORTED_MODULE_1__ = __webpack_require__(613);
           var __webpack_async_dependencies__ = __webpack_handle_async_dependencies__([ _settings__WEBPACK_IMPORTED_MODULE_0__ ]);
-          _settings__WEBPACK_IMPORTED_MODULE_0__ = (__webpack_async_dependencies__.then ? (await __webpack_async_dependencies__)() : __webpack_async_dependencies__)[0];
+          var __webpack_async_dependencies_result__ = __webpack_async_dependencies__.then ? (await __webpack_async_dependencies__)() : __webpack_async_dependencies__;
+          _settings__WEBPACK_IMPORTED_MODULE_0__ = __webpack_async_dependencies_result__[0];
           const BLOCKED_SITE_KEY = `blocked_${window.location.host}`.replace(/[.\-]/, "_");
           async function initMenu() {
             GM.registerMenuCommand("Settings", _settings__WEBPACK_IMPORTED_MODULE_0__.YH, "s");
@@ -5992,117 +5303,7 @@
         }
       }));
     },
-    519: (__unused_webpack_module, __webpack_exports__, __webpack_require__) => {
-      __webpack_require__.d(__webpack_exports__, {
-        $0: () => createTableBody,
-        NY: () => createParagraph,
-        RA: () => createHeading,
-        Sw: () => createDiv,
-        Tf: () => createButton,
-        Tg: () => createTableCell,
-        VI: () => createSpan,
-        Ve: () => createTableHead,
-        ZR: () => createTable,
-        dc: () => createTableRow,
-        fp: () => createLabel,
-        ph: () => createInput,
-        qi: () => createBreak
-      });
-      function createBreak(...classes) {
-        let element = document.createElement("br");
-        if (classes.length !== 0) element.classList.add(...classes);
-        return element;
-      }
-      function createButton(...classes) {
-        let element = document.createElement("button");
-        if (classes.length !== 0) element.classList.add(...classes);
-        return element;
-      }
-      function createDiv(...classes) {
-        let element = document.createElement("div");
-        if (classes.length !== 0) element.classList.add(...classes);
-        return element;
-      }
-      function createInput(...classes) {
-        let element = document.createElement("input");
-        if (classes.length !== 0) element.classList.add(...classes);
-        return element;
-      }
-      function createLabel(...classes) {
-        let element = document.createElement("label");
-        if (classes.length !== 0) element.classList.add(...classes);
-        return element;
-      }
-      function createParagraph(...classes) {
-        let element = document.createElement("p");
-        if (classes.length !== 0) element.classList.add(...classes);
-        return element;
-      }
-      function createSpan(...classes) {
-        let element = document.createElement("span");
-        if (classes.length !== 0) element.classList.add(...classes);
-        return element;
-      }
-      function createHeading(size, ...classes) {
-        let element;
-        switch (size) {
-         case 1:
-          element = document.createElement("h1");
-          break;
-
-         case 2:
-          element = document.createElement("h2");
-          break;
-
-         case 3:
-          element = document.createElement("h3");
-          break;
-
-         case 4:
-          element = document.createElement("h4");
-          break;
-
-         case 5:
-          element = document.createElement("h5");
-          break;
-
-         case 6:
-          element = document.createElement("h6");
-          break;
-
-         default:
-          throw Error("Size not a valid header size");
-        }
-        if (classes.length !== 0) element.classList.add(...classes);
-        return element;
-      }
-      function createTable(...classes) {
-        let element = document.createElement("table");
-        if (classes.length !== 0) element.classList.add(...classes);
-        return element;
-      }
-      function createTableBody(...classes) {
-        let element = document.createElement("tbody");
-        if (classes.length !== 0) element.classList.add(...classes);
-        return element;
-      }
-      function createTableCell(...classes) {
-        let element = document.createElement("td");
-        if (classes.length !== 0) element.classList.add(...classes);
-        return element;
-      }
-      function createTableHead(...classes) {
-        let element = document.createElement("thead");
-        if (classes.length !== 0) element.classList.add(...classes);
-        return element;
-      }
-      function createTableRow(...classes) {
-        let element = document.createElement("tr");
-        if (classes.length !== 0) element.classList.add(...classes);
-        return element;
-      }
-    },
-    540: module => {
+    540(module) {
       function insertStyleElement(options) {
         var element = document.createElement("style");
         options.setAttributes(element, options.attributes);
@@ -6111,22 +5312,56 @@
       }
       module.exports = insertStyleElement;
     },
-    591: (__unused_webpack_module, __webpack_exports__, __webpack_require__) => {
+    583(__unused_webpack_module, __webpack_exports__, __webpack_require__) {
+      __webpack_require__.d(__webpack_exports__, {
+        Si: () => nakedDomain,
+        l2: () => capitalized
+      });
+      function capitalized(word) {
+        return word[0].toUpperCase() + word.slice(1).toLowerCase();
+      }
+      function titleCase(text) {
+        return text.split(" ").map((n => capitalized(n))).join(" ");
+      }
+      function nakedDomain(url) {
+        const regex = /^(https?:\/\/)?(www\.)?/i;
+        return url.replace(regex, "");
+      }
+      String.prototype.substringAfter = function(separator) {
+        const index = this.indexOf(separator);
+        if (index === -1) return this; else return this.substring(index + separator.length);
+      };
+      String.prototype.substringBefore = function(separator) {
+        const index = this.indexOf(separator);
+        if (index === -1) return this; else return this.substring(0, index);
+      };
+      String.prototype.isEmpty = function() {
+        return this === "";
+      };
+      String.prototype.hasKana = function() {
+        return /[\u3041-\u3096\u30a0-\u30ff\uff5f-\uff9f]/.test(this);
+      };
+      String.prototype.hasKanji = function() {
+        return /[\u4e00-\u9faf\u3400-\u4dbf]/.test(this);
+      };
+    },
+    591(__unused_webpack_module, __webpack_exports__, __webpack_require__) {
       __webpack_require__.d(__webpack_exports__, {
         OO: () => checkBox,
         _V: () => charBox,
-        g4: () => selectMenu
+        g4: () => selectMenu,
+        jB: () => numberBox
       });
-      var _htmlHelper__WEBPACK_IMPORTED_MODULE_0__ = __webpack_require__(519);
+      var _util_htmlHelper__WEBPACK_IMPORTED_MODULE_0__ = __webpack_require__(128);
       function checkBox(key, label, valueProvider) {
-        let div = (0, _htmlHelper__WEBPACK_IMPORTED_MODULE_0__.Sw)("option");
-        let inputElement = (0, _htmlHelper__WEBPACK_IMPORTED_MODULE_0__.ph)();
+        let div = (0, _util_htmlHelper__WEBPACK_IMPORTED_MODULE_0__.Sw)("option");
+        let inputElement = (0, _util_htmlHelper__WEBPACK_IMPORTED_MODULE_0__.ph)();
         inputElement.id = `stashChecker-checkBox-${key}`;
         inputElement.name = key;
         inputElement.type = "checkbox";
         inputElement.defaultChecked = valueProvider.get(key) ?? false;
         inputElement.addEventListener("input", (() => valueProvider.set(key, inputElement.checked)));
-        let labelElement = (0, _htmlHelper__WEBPACK_IMPORTED_MODULE_0__.fp)();
+        let labelElement = (0, _util_htmlHelper__WEBPACK_IMPORTED_MODULE_0__.fp)();
         labelElement.htmlFor = inputElement.id;
         labelElement.innerHTML = label;
         div.appendChild(labelElement);
@@ -6134,15 +5369,31 @@
         return div;
       }
       function charBox(key, label, valueProvider) {
-        let div = (0, _htmlHelper__WEBPACK_IMPORTED_MODULE_0__.Sw)("option");
-        let inputElement = (0, _htmlHelper__WEBPACK_IMPORTED_MODULE_0__.ph)();
+        let div = (0, _util_htmlHelper__WEBPACK_IMPORTED_MODULE_0__.Sw)("option");
+        let inputElement = (0, _util_htmlHelper__WEBPACK_IMPORTED_MODULE_0__.ph)();
         inputElement.id = `stashChecker-textBox-${key}`;
         inputElement.name = key;
         inputElement.type = "text";
         inputElement.size = 2;
         inputElement.defaultValue = valueProvider.get(key) ?? "";
         inputElement.addEventListener("input", (() => valueProvider.set(key, inputElement.value)));
-        let labelElement = (0, _htmlHelper__WEBPACK_IMPORTED_MODULE_0__.fp)();
+        let labelElement = (0, _util_htmlHelper__WEBPACK_IMPORTED_MODULE_0__.fp)();
+        labelElement.htmlFor = inputElement.id;
+        labelElement.innerHTML = label;
+        div.appendChild(labelElement);
+        div.appendChild(inputElement);
+        return div;
+      }
+      function numberBox(key, label, valueProvider) {
+        let div = (0, _util_htmlHelper__WEBPACK_IMPORTED_MODULE_0__.Sw)("option");
+        let inputElement = (0, _util_htmlHelper__WEBPACK_IMPORTED_MODULE_0__.ph)();
+        inputElement.id = `stashChecker-numberBox-${key}`;
+        inputElement.name = key;
+        inputElement.type = "number";
+        inputElement.size = 3;
+        inputElement.defaultValue = valueProvider.get(key)?.toString() ?? "0";
+        inputElement.addEventListener("input", (() => valueProvider.set(key, parseInt(inputElement.value))));
+        let labelElement = (0, _util_htmlHelper__WEBPACK_IMPORTED_MODULE_0__.fp)();
         labelElement.htmlFor = inputElement.id;
         labelElement.innerHTML = label;
         div.appendChild(labelElement);
@@ -6150,8 +5401,8 @@
         return div;
       }
       function selectMenu(key, label, options, valueProvider) {
-        let div = (0, _htmlHelper__WEBPACK_IMPORTED_MODULE_0__.Sw)("option");
-        let labelElement = (0, _htmlHelper__WEBPACK_IMPORTED_MODULE_0__.fp)();
+        let div = (0, _util_htmlHelper__WEBPACK_IMPORTED_MODULE_0__.Sw)("option");
+        let labelElement = (0, _util_htmlHelper__WEBPACK_IMPORTED_MODULE_0__.fp)();
         labelElement.htmlFor = `stashChecker-dropdown-${key}`;
         labelElement.innerHTML = label;
         let selectElement = document.createElement("select");
@@ -6171,12 +5422,12 @@
         return div;
       }
     },
-    601: module => {
+    601(module) {
       module.exports = function(i) {
         return i[1];
       };
     },
-    613: (__unused_webpack_module, __webpack_exports__, __webpack_require__) => {
+    613(__unused_webpack_module, __webpack_exports__, __webpack_require__) {
       __webpack_require__.d(__webpack_exports__, {
         KY: () => setValue,
         Tc: () => deleteValue,
@@ -6189,6 +5440,7 @@
         StorageKey["CustomDisplayRules"] = "customDisplayRules";
         StorageKey["StashEndpoints"] = "stashEndpoints";
         StorageKey["StringOptions"] = "stringOptions";
+        StorageKey["NumberOptions"] = "numberOptions";
       })(StorageKey || (StorageKey = {}));
       async function getValue(key, defaultValue) {
         const text = await GM.getValue(key, void 0);
@@ -6223,7 +5475,7 @@
         return value;
       }
     },
-    648: (__unused_webpack_module, __webpack_exports__, __webpack_require__) => {
+    648(__unused_webpack_module, __webpack_exports__, __webpack_require__) {
       __webpack_require__.d(__webpack_exports__, {
         C: () => onAddition,
         r: () => clearObservers
@@ -6232,7 +5484,7 @@
       function onAddition(selector, callback) {
         let exclude = ".stashChecker, .stashCheckerSymbol";
         let observer = new MutationObserver((mutations => {
-          let addedElements = mutations.flatMap((m => Array.from(m.addedNodes))).filter((n => n.nodeType === Node.ELEMENT_NODE)).map((n => n));
+          let addedElements = mutations.flatMap((m => Array.from(m.addedNodes))).filter((n => n.isElement())).map((n => n));
           addedElements.filter((e => e.matches(selector))).concat(addedElements.flatMap((e => Array.from(e.querySelectorAll(selector))))).filter((e => !e.matches(exclude) && !e.parentElement?.matches(exclude))).forEach(callback);
         }));
         let body = document.querySelector("body");
@@ -6246,12 +5498,15 @@
         while (observerList.length > 0) observerList.pop()?.disconnect();
       }
     },
-    657: (__unused_webpack_module, __webpack_exports__, __webpack_require__) => {
+    657(__unused_webpack_module, __webpack_exports__, __webpack_require__) {
       __webpack_require__.d(__webpack_exports__, {
         M: () => StashQueryClass
       });
       var _utils__WEBPACK_IMPORTED_MODULE_0__ = __webpack_require__(185);
       class StashQueryClass {
+        endpoint;
+        baseUrl;
+        types;
         constructor(query) {
           this.endpoint = query.endpoint;
           this.baseUrl = query.baseUrl;
@@ -6278,7 +5533,7 @@
         }
       }
     },
-    659: module => {
+    659(module) {
       var memo = {};
       function getTarget(target) {
         if (typeof memo[target] === "undefined") {
@@ -6299,18 +5554,22 @@
       }
       module.exports = insertBySelector;
     },
-    710: (module, __webpack_exports__, __webpack_require__) => {
+    710(module, __webpack_exports__, __webpack_require__) {
       __webpack_require__.a(module, (async (__webpack_handle_async_dependencies__, __webpack_async_result__) => {
         try {
           __webpack_require__.d(__webpack_exports__, {
             $k: () => booleanOptions,
+            Es: () => numberOptions,
+            gW: () => getEnumOptionMethod,
             i3: () => stringOptions,
             vw: () => OptionKey
           });
           var _storage__WEBPACK_IMPORTED_MODULE_0__ = __webpack_require__(613);
           var _dataTypes__WEBPACK_IMPORTED_MODULE_1__ = __webpack_require__(389);
+          var _util_defaultableMap__WEBPACK_IMPORTED_MODULE_2__ = __webpack_require__(172);
           var OptionKey;
           (function(OptionKey) {
+            OptionKey["batchSize"] = "batchSize";
             OptionKey["showCheckMark"] = "showCheckMark";
             OptionKey["showCrossMark"] = "showCrossMark";
             OptionKey["showTags"] = "showTags";
@@ -6319,41 +5578,30 @@
             OptionKey["crossMark"] = "crossMark";
             OptionKey["warningMark"] = "warningMark";
             OptionKey["theme"] = "theme";
+            OptionKey["queryMethod"] = "queryMethod";
           })(OptionKey || (OptionKey = {}));
           const defaultBooleanOptions = new Map([ [ OptionKey.showCheckMark, true ], [ OptionKey.showCrossMark, true ], [ OptionKey.showTags, true ], [ OptionKey.showFiles, true ] ]);
-          const defaultStringOptions = new Map([ [ OptionKey.checkMark, "✓" ], [ OptionKey.crossMark, "✗" ], [ OptionKey.warningMark, "!" ], [ OptionKey.theme, _dataTypes__WEBPACK_IMPORTED_MODULE_1__.Sx.Device ] ]);
-          class DefaultableMap extends Map {
-            constructor(map, defaults, onChange) {
-              super(map.entries());
-              this.defaults = defaults;
-              this.onChange = onChange;
-            }
-            onChange() {}
-            clear() {
-              super.clear();
-              this.onChange();
-            }
-            delete(key) {
-              let result = super.delete(key);
-              this.onChange();
-              return result;
-            }
-            get(key) {
-              return super.get(key) ?? this.defaults.get(key);
-            }
-            set(key, value) {
-              super.set(key, value);
-              this.onChange();
-              return this;
-            }
-          }
+          const defaultStringOptions = new Map([ [ OptionKey.checkMark, "✓" ], [ OptionKey.crossMark, "✗" ], [ OptionKey.warningMark, "!" ], [ OptionKey.theme, _dataTypes__WEBPACK_IMPORTED_MODULE_1__.Sx.Device ], [ OptionKey.queryMethod, _dataTypes__WEBPACK_IMPORTED_MODULE_1__.IT.Get ] ]);
+          const defaultNumberOptions = new Map([ [ OptionKey.batchSize, 50 ] ]);
           const booleanOptions = await optionProvider(_storage__WEBPACK_IMPORTED_MODULE_0__.Zg.BooleanOptions, defaultBooleanOptions);
           const stringOptions = await optionProvider(_storage__WEBPACK_IMPORTED_MODULE_0__.Zg.StringOptions, defaultStringOptions);
+          const numberOptions = await optionProvider(_storage__WEBPACK_IMPORTED_MODULE_0__.Zg.NumberOptions, defaultNumberOptions);
           async function optionProvider(storageKey, defaultOptions) {
             let map = await (0, _storage__WEBPACK_IMPORTED_MODULE_0__._W)(storageKey, new Map);
-            return new DefaultableMap(map, defaultOptions, (function() {
+            return new _util_defaultableMap__WEBPACK_IMPORTED_MODULE_2__.O(map, defaultOptions, (function() {
               (0, _storage__WEBPACK_IMPORTED_MODULE_0__.KY)(storageKey, this);
             }));
+          }
+          function getEnumOptionMethod() {
+            let methodString = stringOptions.get(OptionKey.queryMethod);
+            switch (methodString) {
+             case _dataTypes__WEBPACK_IMPORTED_MODULE_1__.IT.Get:
+             case _dataTypes__WEBPACK_IMPORTED_MODULE_1__.IT.Post:
+              return methodString;
+
+             default:
+              throw Error(`Unknown method string '${methodString}'`);
+            }
           }
           __webpack_async_result__();
         } catch (e) {
@@ -6361,7 +5609,7 @@
         }
       }), 1);
     },
-    782: (module, __webpack_exports__, __webpack_require__) => {
+    782(module, __webpack_exports__, __webpack_require__) {
       __webpack_require__.a(module, (async (__webpack_handle_async_dependencies__, __webpack_async_result__) => {
         try {
           __webpack_require__.d(__webpack_exports__, {
@@ -6371,6 +5619,7 @@
           var _dataTypes__WEBPACK_IMPORTED_MODULE_1__ = __webpack_require__(389);
           var _utils__WEBPACK_IMPORTED_MODULE_2__ = __webpack_require__(185);
           var _settings_menu__WEBPACK_IMPORTED_MODULE_3__ = __webpack_require__(513);
+          var _util_stringUtils__WEBPACK_IMPORTED_MODULE_4__ = __webpack_require__(583);
           var __webpack_async_dependencies__ = __webpack_handle_async_dependencies__([ _check__WEBPACK_IMPORTED_MODULE_0__, _settings_menu__WEBPACK_IMPORTED_MODULE_3__ ]);
           [_check__WEBPACK_IMPORTED_MODULE_0__, _settings_menu__WEBPACK_IMPORTED_MODULE_3__] = __webpack_async_dependencies__.then ? (await __webpack_async_dependencies__)() : __webpack_async_dependencies__;
           async function runStashChecker() {
@@ -6381,6 +5630,7 @@
             console.info("Running Stash Checker");
             let currentSite = () => window.location.href;
             let closestUrl = e => e.closest("a")?.href;
+            let directChildTextNode = e => Array.from(e?.childNodes ?? []).find((n => n.isText()));
             switch (window.location.host) {
              case "www.iwara.tv":
               {
@@ -6423,8 +5673,8 @@
               });
               break;
 
-             case "coomer.su":
-             case "kemono.su":
+             case "coomer.st":
+             case "kemono.cr":
               (0, _check__WEBPACK_IMPORTED_MODULE_0__.z)(_dataTypes__WEBPACK_IMPORTED_MODULE_1__.We.Scene, "h1.post__title", {
                 urlSelector: currentSite,
                 titleSelector: null
@@ -6442,6 +5692,46 @@
               (0, _check__WEBPACK_IMPORTED_MODULE_0__.z)(_dataTypes__WEBPACK_IMPORTED_MODULE_1__.We.Scene, "div.item-info > :is(h4, h5) > a");
               break;
 
+             case "duga.jp":
+              {
+                if (window.location.pathname.startsWith("/ppv/") || window.location.pathname.startsWith("/month/")) {
+                  (0, _check__WEBPACK_IMPORTED_MODULE_0__.z)(_dataTypes__WEBPACK_IMPORTED_MODULE_1__.We.Scene, "#contentsname.title", {
+                    urlSelector: _ => currentSite().replace("/month/", "/ppv/"),
+                    codeSelector: _ => document.querySelector("[itemprop='mpn']")?.textContent
+                  });
+                  (0, _check__WEBPACK_IMPORTED_MODULE_0__.z)(_dataTypes__WEBPACK_IMPORTED_MODULE_1__.We.Studio, ".maintitle.multiple", {
+                    urlSelector: currentSite
+                  });
+                } else if (window.location.pathname.startsWith("/search/=/performerid=")) (0, _check__WEBPACK_IMPORTED_MODULE_0__.z)(_dataTypes__WEBPACK_IMPORTED_MODULE_1__.We.Performer, ".performerdetail .name", {
+                  urlSelector: currentSite
+                });
+                let displaySelector = e => directChildTextNode(e.querySelector(".title"));
+                let titleSelector = e => directChildTextNode(e)?.textContent;
+                let sceneSelector = ".contentslist > a[href*='/ppv/'], .contentslist > a[href*='/month/'], .monthlylist > a[href*='/month/'], .sidemenu > a[href*='/ppv/']";
+                (0, _check__WEBPACK_IMPORTED_MODULE_0__.z)(_dataTypes__WEBPACK_IMPORTED_MODULE_1__.We.Scene, sceneSelector, {
+                  observe: true,
+                  urlSelector: e => e.closest("a")?.href?.replace("/month/", "/ppv/"),
+                  displaySelector,
+                  titleSelector
+                });
+                (0, _check__WEBPACK_IMPORTED_MODULE_0__.z)(_dataTypes__WEBPACK_IMPORTED_MODULE_1__.We.Performer, ".sidemenu.actress > a[href*='/search/=/performerid=']", {
+                  observe: true,
+                  displaySelector,
+                  nameSelector: titleSelector
+                });
+                (0, _check__WEBPACK_IMPORTED_MODULE_0__.z)(_dataTypes__WEBPACK_IMPORTED_MODULE_1__.We.Group, ".serieslist > a[href*='/search/=/seriesid=']", {
+                  observe: true,
+                  displaySelector,
+                  nameSelector: titleSelector
+                });
+                (0, _check__WEBPACK_IMPORTED_MODULE_0__.z)(_dataTypes__WEBPACK_IMPORTED_MODULE_1__.We.Studio, ".newlabel a[href*='/ppv/']", {
+                  observe: true,
+                  displaySelector: e => directChildTextNode(e.querySelector("span")),
+                  nameSelector: e => directChildTextNode(e.querySelector("span"))?.textContent
+                });
+                break;
+              }
+
              case "xcity.jp":
               (0, _check__WEBPACK_IMPORTED_MODULE_0__.z)(_dataTypes__WEBPACK_IMPORTED_MODULE_1__.We.Scene, "#program_detail_title", {
                 urlSelector: currentSite,
@@ -6450,7 +5740,7 @@
               (0, _check__WEBPACK_IMPORTED_MODULE_0__.z)(_dataTypes__WEBPACK_IMPORTED_MODULE_1__.We.Scene, ".x-itemBox", {
                 observe: true,
                 displaySelector: e => e.querySelector(".x-itemBox-title"),
-                urlSelector: e => e.querySelector("a")?.href?.split("&")?.[0],
+                urlSelector: e => e.querySelector("a")?.href?.substringBefore("&"),
                 titleSelector: e => e.querySelector("a")?.title
               });
               (0, _check__WEBPACK_IMPORTED_MODULE_0__.z)(_dataTypes__WEBPACK_IMPORTED_MODULE_1__.We.Performer, "#avidolDetails", {
@@ -6467,18 +5757,17 @@
                 urlSelector: currentSite
               });
               (0, _check__WEBPACK_IMPORTED_MODULE_0__.z)(_dataTypes__WEBPACK_IMPORTED_MODULE_1__.We.Performer, "a[href*='/model/']");
-              (0, _check__WEBPACK_IMPORTED_MODULE_0__.z)(_dataTypes__WEBPACK_IMPORTED_MODULE_1__.We.Scene, "table#movices td > strong", {
+              (0, _check__WEBPACK_IMPORTED_MODULE_0__.z)(_dataTypes__WEBPACK_IMPORTED_MODULE_1__.We.Scene, "table#movices > tbody > tr", {
                 urlSelector: null,
-                codeSelector: e => e.textContent?.trim(),
-                titleSelector: null
+                codeSelector: e => e.querySelector("td:nth-child(1) > strong")?.textContent?.trim(),
+                titleSelector: e => e.querySelector("td:nth-child(2)")?.textContent?.trim()
               });
               break;
 
              case "warashi-asian-pornstars.fr":
               {
-                let nameSelector = e => (0, _utils__WEBPACK_IMPORTED_MODULE_2__.zW)(e).flatMap((s => s.split(" "))).map((s => s.trim())).filter((s => s && !(0, 
-                _utils__WEBPACK_IMPORTED_MODULE_2__._t)(s) && !(0, _utils__WEBPACK_IMPORTED_MODULE_2__.gS)(s))).map((s => (0, 
-                _utils__WEBPACK_IMPORTED_MODULE_2__.l2)(s))).join(" ");
+                let nameSelector = e => e.allTextRecursive().flatMap((s => s.split(" "))).map((s => s.trim())).filter((s => !s.isEmpty() && !s.hasKanji() && !s.hasKana())).map((s => (0, 
+                _util_stringUtils__WEBPACK_IMPORTED_MODULE_4__.l2)(s))).join(" ");
                 (0, _check__WEBPACK_IMPORTED_MODULE_0__.z)(_dataTypes__WEBPACK_IMPORTED_MODULE_1__.We.Performer, "#pornostar-profil [itemprop='name']", {
                   urlSelector: currentSite,
                   nameSelector
@@ -6495,12 +5784,12 @@
               break;
 
              case "www.iafd.com":
-              if (window.location.pathname.startsWith("/person.rme/perfid=")) (0, _check__WEBPACK_IMPORTED_MODULE_0__.z)(_dataTypes__WEBPACK_IMPORTED_MODULE_1__.We.Performer, "h1", {
+              if (window.location.pathname.startsWith("/person.rme/id=")) (0, _check__WEBPACK_IMPORTED_MODULE_0__.z)(_dataTypes__WEBPACK_IMPORTED_MODULE_1__.We.Performer, "h1", {
                 urlSelector: currentSite
               }); else if (window.location.pathname.startsWith("/title.rme/id=")) (0, _check__WEBPACK_IMPORTED_MODULE_0__.z)(_dataTypes__WEBPACK_IMPORTED_MODULE_1__.We.Scene, "h1", {
                 urlSelector: currentSite
               });
-              (0, _check__WEBPACK_IMPORTED_MODULE_0__.z)(_dataTypes__WEBPACK_IMPORTED_MODULE_1__.We.Performer, "a[href*='/person.rme/perfid=']");
+              (0, _check__WEBPACK_IMPORTED_MODULE_0__.z)(_dataTypes__WEBPACK_IMPORTED_MODULE_1__.We.Performer, "a[href*='/person.rme/id=']");
               (0, _check__WEBPACK_IMPORTED_MODULE_0__.z)(_dataTypes__WEBPACK_IMPORTED_MODULE_1__.We.Scene, "a[href*='/title.rme/id=']");
               (0, _check__WEBPACK_IMPORTED_MODULE_0__.z)(_dataTypes__WEBPACK_IMPORTED_MODULE_1__.We.Studio, "a[href*='/studio.rme/studio=']");
               break;
@@ -6557,13 +5846,13 @@
                   stashIdSelector,
                   stashIdEndpoint
                 });
-                (0, _check__WEBPACK_IMPORTED_MODULE_0__.z)(_dataTypes__WEBPACK_IMPORTED_MODULE_1__.We.Movie, "div.flex.justify-between > h2", {
+                (0, _check__WEBPACK_IMPORTED_MODULE_0__.z)(_dataTypes__WEBPACK_IMPORTED_MODULE_1__.We.Group, "div.flex.justify-between > h2", {
                   observe: true,
                   displaySelector: e => window.location.pathname.startsWith("/movies/") ? e : null,
                   urlSelector: currentSite,
                   stashIdSelector
                 });
-                (0, _check__WEBPACK_IMPORTED_MODULE_0__.z)(_dataTypes__WEBPACK_IMPORTED_MODULE_1__.We.Movie, "div.flex.justify-between > h2", {
+                (0, _check__WEBPACK_IMPORTED_MODULE_0__.z)(_dataTypes__WEBPACK_IMPORTED_MODULE_1__.We.Group, "div.flex.justify-between > h2", {
                   observe: true,
                   displaySelector: e => window.location.pathname.startsWith("/movies/") ? e : null,
                   urlSelector: null,
@@ -6577,7 +5866,7 @@
                 (0, _check__WEBPACK_IMPORTED_MODULE_0__.z)(_dataTypes__WEBPACK_IMPORTED_MODULE_1__.We.Scene, "a[href^='https://theporndb.net/scenes/'], a[href^='https://theporndb.net/jav/']", {
                   observe: true
                 });
-                (0, _check__WEBPACK_IMPORTED_MODULE_0__.z)(_dataTypes__WEBPACK_IMPORTED_MODULE_1__.We.Movie, "a[href^='https://theporndb.net/movies/']", {
+                (0, _check__WEBPACK_IMPORTED_MODULE_0__.z)(_dataTypes__WEBPACK_IMPORTED_MODULE_1__.We.Group, "a[href^='https://theporndb.net/movies/']", {
                   observe: true
                 });
                 break;
@@ -6585,27 +5874,31 @@
 
              case "www.javlibrary.com":
               {
-                (0, _check__WEBPACK_IMPORTED_MODULE_0__.z)(_dataTypes__WEBPACK_IMPORTED_MODULE_1__.We.Scene, "div#video_title", {
-                  urlSelector: _ => currentSite().replace("videoreviews.php", "").replace(/&.*$/, ""),
-                  codeSelector: _ => document.querySelector("div#video_id td.text")?.textContent?.trim(),
-                  titleSelector: _ => document.querySelector("div#video_id td.text")?.textContent?.trim()
-                });
                 let searchParams = new URLSearchParams(window.location.search);
-                if (searchParams.has("list")) (0, _check__WEBPACK_IMPORTED_MODULE_0__.z)(_dataTypes__WEBPACK_IMPORTED_MODULE_1__.We.Scene, ".video a[href^='./?v=jav'], .title a[href^='./?v=jav']", {
+                (0, _check__WEBPACK_IMPORTED_MODULE_0__.z)(_dataTypes__WEBPACK_IMPORTED_MODULE_1__.We.Scene, "div#video_title", {
+                  urlSelector: _ => currentSite().replace(/videoreviews\.php.*$/, searchParams.get("v") + ".html"),
+                  codeSelector: _ => document.querySelector("div#video_id td.text")?.textContent?.trim(),
+                  titleSelector: e => (0, _utils__WEBPACK_IMPORTED_MODULE_2__.ou)(e)?.substringAfter(" ")
+                });
+                if (searchParams.has("list")) (0, _check__WEBPACK_IMPORTED_MODULE_0__.z)(_dataTypes__WEBPACK_IMPORTED_MODULE_1__.We.Scene, ".video a[href^='./jav'], .title a[href^='./jav']", {
                   observe: true,
-                  urlSelector: e => closestUrl(e)?.replace(/&.*$/, ""),
-                  codeSelector: e => e.getAttribute("title")?.split(" ", 1)?.[0],
-                  titleSelector: e => e.getAttribute("title")?.replace(/^\S*\s/, "")
-                }); else (0, _check__WEBPACK_IMPORTED_MODULE_0__.z)(_dataTypes__WEBPACK_IMPORTED_MODULE_1__.We.Scene, ".video a[href^='./?v=jav']", {
+                  urlSelector: e => closestUrl(e)?.substringBefore("&"),
+                  codeSelector: e => e.getAttribute("title")?.substringBefore(" "),
+                  titleSelector: e => e.getAttribute("title")?.substringAfter(" ")
+                }); else (0, _check__WEBPACK_IMPORTED_MODULE_0__.z)(_dataTypes__WEBPACK_IMPORTED_MODULE_1__.We.Scene, ".video a[href^='./jav']", {
                   observe: true,
-                  urlSelector: e => closestUrl(e)?.replace(/&.*$/, ""),
+                  urlSelector: e => closestUrl(e)?.substringBefore("&"),
                   codeSelector: e => e.querySelector("div.id")?.textContent?.trim(),
                   titleSelector: e => e.querySelector("div.title")?.textContent?.trim() ?? (0, _utils__WEBPACK_IMPORTED_MODULE_2__.ou)(e)
                 });
                 (0, _check__WEBPACK_IMPORTED_MODULE_0__.z)(_dataTypes__WEBPACK_IMPORTED_MODULE_1__.We.Scene, ".comment strong > a[href^='videoreviews.php?v=jav']", {
-                  urlSelector: e => closestUrl(e)?.replace("videoreviews.php", "").replace(/&.*$/, ""),
-                  codeSelector: e => (0, _utils__WEBPACK_IMPORTED_MODULE_2__.ou)(e)?.split(" ")?.[0],
-                  titleSelector: e => (0, _utils__WEBPACK_IMPORTED_MODULE_2__.ou)(e)?.replace(/^\S*\s/, "")
+                  urlSelector: e => {
+                    let url = closestUrl(e);
+                    let page = new URLSearchParams(url?.substringAfter("?")).get("v") + ".html";
+                    return url?.replace(/videoreviews\.php.*$/, page);
+                  },
+                  codeSelector: e => (0, _utils__WEBPACK_IMPORTED_MODULE_2__.ou)(e)?.substringBefore(" "),
+                  titleSelector: e => (0, _utils__WEBPACK_IMPORTED_MODULE_2__.ou)(e)?.substringAfter(" ")
                 });
                 break;
               }
@@ -6644,10 +5937,71 @@
 
              case "www.minnano-av.com":
               if (/actress\d{1,6}/.test(window.location.pathname)) (0, _check__WEBPACK_IMPORTED_MODULE_0__.z)(_dataTypes__WEBPACK_IMPORTED_MODULE_1__.We.Performer, "h1", {
-                urlSelector: _ => currentSite().split("?")[0]
+                urlSelector: _ => currentSite().substringBefore("?")
               });
               (0, _check__WEBPACK_IMPORTED_MODULE_0__.z)(_dataTypes__WEBPACK_IMPORTED_MODULE_1__.We.Performer, "a[href*='actress']:not([href*='list']):not([href*='.php']):not([href*='http'])", {
-                urlSelector: e => closestUrl(e)?.split("?")?.[0]
+                urlSelector: e => closestUrl(e)?.substringBefore("?")
+              });
+              break;
+
+             case "fc2ppvdb.com":
+              {
+                let prefix = "FC2-PPV-";
+                if (/articles\//.test(window.location.pathname)) {
+                  (0, _check__WEBPACK_IMPORTED_MODULE_0__.z)(_dataTypes__WEBPACK_IMPORTED_MODULE_1__.We.Scene, "main h2.title-font", {
+                    observe: true,
+                    codeSelector: _ => `${prefix}${window.location.pathname.substringAfter("articles/")}`,
+                    urlSelector: _ => currentSite()
+                  });
+                  (0, _check__WEBPACK_IMPORTED_MODULE_0__.z)(_dataTypes__WEBPACK_IMPORTED_MODULE_1__.We.Studio, "main h2.title-font ~ div a[href*='writers/']", {
+                    observe: true
+                  });
+                  (0, _check__WEBPACK_IMPORTED_MODULE_0__.z)(_dataTypes__WEBPACK_IMPORTED_MODULE_1__.We.Performer, "main h2.title-font ~ div a[href*='actresses/']", {
+                    observe: true
+                  });
+                }
+                (0, _check__WEBPACK_IMPORTED_MODULE_0__.z)(_dataTypes__WEBPACK_IMPORTED_MODULE_1__.We.Scene, "a[href*='articles/'][title]", {
+                  observe: true,
+                  codeSelector: e => `${prefix}${e.getAttribute("href")?.substringAfter("articles/")}`
+                });
+                (0, _check__WEBPACK_IMPORTED_MODULE_0__.z)(_dataTypes__WEBPACK_IMPORTED_MODULE_1__.We.Studio, "a[href*='writers/'][title]", {
+                  observe: true
+                });
+                (0, _check__WEBPACK_IMPORTED_MODULE_0__.z)(_dataTypes__WEBPACK_IMPORTED_MODULE_1__.We.Performer, "a[href*='actresses/'][title]", {
+                  observe: true
+                });
+                break;
+              }
+
+             case "www.avbase.net":
+              (0, _check__WEBPACK_IMPORTED_MODULE_0__.z)(_dataTypes__WEBPACK_IMPORTED_MODULE_1__.We.Performer, "a[href*='/talents/']:not([href*='on_sale']):not([href*='page='])", {
+                observe: true
+              });
+              (0, _check__WEBPACK_IMPORTED_MODULE_0__.z)(_dataTypes__WEBPACK_IMPORTED_MODULE_1__.We.Scene, "div:not(.bg-base-100) > a[href*='/works/']:not([href*='/works/date']):not([href*='/edit'])", {
+                observe: true,
+                codeSelector: e => e.getAttribute("href")?.substringAfter(":") || e.getAttribute("href")?.substringAfter("works/")
+              });
+              (0, _check__WEBPACK_IMPORTED_MODULE_0__.z)(_dataTypes__WEBPACK_IMPORTED_MODULE_1__.We.Studio, "a[href*='/makers/']:not([href*='page='])", {
+                observe: true
+              });
+              (0, _check__WEBPACK_IMPORTED_MODULE_0__.z)(_dataTypes__WEBPACK_IMPORTED_MODULE_1__.We.Studio, "a[href*='/labels/']:not([href*='page='])", {
+                observe: true
+              });
+              (0, _check__WEBPACK_IMPORTED_MODULE_0__.z)(_dataTypes__WEBPACK_IMPORTED_MODULE_1__.We.Group, "a[href*='/series/']:not([href*='page='])", {
+                observe: true
+              });
+              if (/talents\//.test(window.location.pathname)) (0, _check__WEBPACK_IMPORTED_MODULE_0__.z)(_dataTypes__WEBPACK_IMPORTED_MODULE_1__.We.Performer, "h1:first-child", {
+                observe: true
+              });
+              if (/works\//.test(window.location.pathname)) (0, _check__WEBPACK_IMPORTED_MODULE_0__.z)(_dataTypes__WEBPACK_IMPORTED_MODULE_1__.We.Scene, "h1:first-child", {
+                observe: true,
+                codeSelector: _ => currentSite().substringAfter("works/")?.substringAfter(":") || currentSite().substringAfter("works/")
+              });
+              if (/makers\/|labels\//.test(window.location.pathname)) (0, _check__WEBPACK_IMPORTED_MODULE_0__.z)(_dataTypes__WEBPACK_IMPORTED_MODULE_1__.We.Studio, "h1:first-child", {
+                observe: true
+              });
+              if (/series\//.test(window.location.pathname)) (0, _check__WEBPACK_IMPORTED_MODULE_0__.z)(_dataTypes__WEBPACK_IMPORTED_MODULE_1__.We.Group, "h1:first-child", {
+                observe: true
               });
               break;
 
@@ -6675,7 +6029,7 @@
                   observe: true,
                   titleSelector: e => e.getAttribute("title")?.trim()
                 });
-                (0, _check__WEBPACK_IMPORTED_MODULE_0__.z)(_dataTypes__WEBPACK_IMPORTED_MODULE_1__.We.Movie, "a[href^='https://www.data18.com/movies/']:not([href*='#']):not([href$='/movies/series']):not([href$='/movies/showcases'])", {
+                (0, _check__WEBPACK_IMPORTED_MODULE_0__.z)(_dataTypes__WEBPACK_IMPORTED_MODULE_1__.We.Group, "a[href^='https://www.data18.com/movies/']:not([href*='#']):not([href$='/movies/series']):not([href$='/movies/showcases'])", {
                   observe: true,
                   nameSelector: e => e.getAttribute("title")?.trim()
                 });
@@ -6739,7 +6093,7 @@
                 nameSelector: e => (0, _utils__WEBPACK_IMPORTED_MODULE_2__.ou)(e)?.replace("porn", "")?.replace("videos", "")?.trim()
               });
               (0, _check__WEBPACK_IMPORTED_MODULE_0__.z)(_dataTypes__WEBPACK_IMPORTED_MODULE_1__.We.Performer, "h1", {
-                nameSelector: e => (0, _utils__WEBPACK_IMPORTED_MODULE_2__.ou)(e)?.replace("Free Amateur Porn - Hobby.porn", "").split("porn videos")?.[0].trim()
+                nameSelector: e => (0, _utils__WEBPACK_IMPORTED_MODULE_2__.ou)(e)?.replace("Free Amateur Porn - Hobby.porn", "").substringBefore("porn videos")?.trim()
               });
               (0, _check__WEBPACK_IMPORTED_MODULE_0__.z)(_dataTypes__WEBPACK_IMPORTED_MODULE_1__.We.Performer, "#tab_info > div.model-info > div > b");
               (0, _check__WEBPACK_IMPORTED_MODULE_0__.z)(_dataTypes__WEBPACK_IMPORTED_MODULE_1__.We.Scene, "h1[itemprop='name']", {
@@ -6758,7 +6112,7 @@
               (0, _check__WEBPACK_IMPORTED_MODULE_0__.z)(_dataTypes__WEBPACK_IMPORTED_MODULE_1__.We.Performer, "span.pornStarName.performerCardName, div.userCardNameBlock, span.usernameBadgesWrapper");
               (0, _check__WEBPACK_IMPORTED_MODULE_0__.z)(_dataTypes__WEBPACK_IMPORTED_MODULE_1__.We.Performer, "div.modelVideosTitle, div.subHeaderOverrite > h2", {
                 urlSelector: currentSite,
-                nameSelector: e => (0, _utils__WEBPACK_IMPORTED_MODULE_2__.ou)(e)?.split("'s")?.[0].trim()
+                nameSelector: e => (0, _utils__WEBPACK_IMPORTED_MODULE_2__.ou)(e)?.substringBefore("'s")?.trim()
               });
               (0, _check__WEBPACK_IMPORTED_MODULE_0__.z)(_dataTypes__WEBPACK_IMPORTED_MODULE_1__.We.Studio, "[class*='pcVideoListItem'] a[href*='/channels/']");
               (0, _check__WEBPACK_IMPORTED_MODULE_0__.z)(_dataTypes__WEBPACK_IMPORTED_MODULE_1__.We.Studio, "[id='channelsProfile'] h1", {
@@ -6782,11 +6136,11 @@
                   urlSelector: currentSite
                 });
                 (0, _check__WEBPACK_IMPORTED_MODULE_0__.z)(_dataTypes__WEBPACK_IMPORTED_MODULE_1__.We.Studio, `a[data-testid*='studio-link']${hrefStudio}, a[data-testid*='clip-page-clipCategory']${hrefStudio}`, {
-                  urlSelector: e => closestUrl(e)?.split("/Cat")?.[0]
+                  urlSelector: e => closestUrl(e)?.substringBefore("/Cat")
                 });
                 (0, _check__WEBPACK_IMPORTED_MODULE_0__.z)(_dataTypes__WEBPACK_IMPORTED_MODULE_1__.We.Studio, `a[data-testid*='clip-category-link']${hrefStudio}, a[data-testid*='clip-studio']${hrefStudio}, a[data-testid*='studioAnchor']${hrefStudio}, div[data-testid*='categoryTopStores'] a${hrefStudio}`, {
                   observe: true,
-                  urlSelector: e => closestUrl(e)?.split("/Cat")?.[0]
+                  urlSelector: e => closestUrl(e)?.substringBefore("/Cat")
                 });
                 if (window.location.pathname.startsWith("/clips/page/studios")) (0, _check__WEBPACK_IMPORTED_MODULE_0__.z)(_dataTypes__WEBPACK_IMPORTED_MODULE_1__.We.Studio, `a${hrefStudio}`, {
                   observe: true
@@ -6904,7 +6258,7 @@
                 urlSelector: currentSite
               }); else if (window.location.pathname.startsWith("/episode/")) (0, _check__WEBPACK_IMPORTED_MODULE_0__.z)(_dataTypes__WEBPACK_IMPORTED_MODULE_1__.We.Scene, "[id='data'] h1", {
                 urlSelector: currentSite
-              }); else if (window.location.pathname.startsWith("/video/")) (0, _check__WEBPACK_IMPORTED_MODULE_0__.z)(_dataTypes__WEBPACK_IMPORTED_MODULE_1__.We.Movie, "[id='data'] h1", {
+              }); else if (window.location.pathname.startsWith("/video/")) (0, _check__WEBPACK_IMPORTED_MODULE_0__.z)(_dataTypes__WEBPACK_IMPORTED_MODULE_1__.We.Group, "[id='data'] h1", {
                 urlSelector: currentSite
               });
               (0, _check__WEBPACK_IMPORTED_MODULE_0__.z)(_dataTypes__WEBPACK_IMPORTED_MODULE_1__.We.Performer, "a[href*='performer/']", {
@@ -6913,7 +6267,7 @@
               (0, _check__WEBPACK_IMPORTED_MODULE_0__.z)(_dataTypes__WEBPACK_IMPORTED_MODULE_1__.We.Scene, "a[href*='episode/']", {
                 observe: true
               });
-              (0, _check__WEBPACK_IMPORTED_MODULE_0__.z)(_dataTypes__WEBPACK_IMPORTED_MODULE_1__.We.Movie, "a[href*='video/']", {
+              (0, _check__WEBPACK_IMPORTED_MODULE_0__.z)(_dataTypes__WEBPACK_IMPORTED_MODULE_1__.We.Group, "a[href*='video/']", {
                 observe: true
               });
               break;
@@ -6977,6 +6331,16 @@
                   ...stashBoxDefault,
                   stashIdSelector: e => findId(closestUrl(e))
                 });
+                (0, _check__WEBPACK_IMPORTED_MODULE_0__.z)(_dataTypes__WEBPACK_IMPORTED_MODULE_1__.We.Tag, ".MainContent > .NarrowPage h3 > span", {
+                  ...stashBoxDefault,
+                  displaySelector: e => window.location.pathname.startsWith("/tags/") ? e : null,
+                  stashIdSelector: () => findId(currentSite())
+                });
+                (0, _check__WEBPACK_IMPORTED_MODULE_0__.z)(_dataTypes__WEBPACK_IMPORTED_MODULE_1__.We.Tag, `a[href^='/tags/']${exclude}, a[href^='https://${currentSite()}/tags/']${exclude}`, {
+                  ...stashBoxDefault,
+                  displaySelector: e => window.location.pathname === "/tags" ? e : null,
+                  stashIdSelector: e => findId(closestUrl(e))
+                });
                 break;
               }
 
@@ -6991,7 +6355,7 @@
         }
       }));
     },
-    821: (module, __webpack_exports__, __webpack_require__) => {
+    821(module, __webpack_exports__, __webpack_require__) {
       __webpack_require__.a(module, (async (__webpack_handle_async_dependencies__, __webpack_async_result__) => {
         try {
           __webpack_require__.d(__webpack_exports__, {
@@ -7000,20 +6364,21 @@
           });
           var _dataTypes__WEBPACK_IMPORTED_MODULE_0__ = __webpack_require__(389);
           var _settings__WEBPACK_IMPORTED_MODULE_1__ = __webpack_require__(59);
-          var _htmlHelper__WEBPACK_IMPORTED_MODULE_2__ = __webpack_require__(519);
+          var _util_htmlHelper__WEBPACK_IMPORTED_MODULE_2__ = __webpack_require__(128);
           var __webpack_async_dependencies__ = __webpack_handle_async_dependencies__([ _settings__WEBPACK_IMPORTED_MODULE_1__ ]);
-          _settings__WEBPACK_IMPORTED_MODULE_1__ = (__webpack_async_dependencies__.then ? (await __webpack_async_dependencies__)() : __webpack_async_dependencies__)[0];
+          var __webpack_async_dependencies_result__ = __webpack_async_dependencies__.then ? (await __webpack_async_dependencies__)() : __webpack_async_dependencies__;
+          _settings__WEBPACK_IMPORTED_MODULE_1__ = __webpack_async_dependencies_result__[0];
           function initStatistics() {
             (0, _settings__WEBPACK_IMPORTED_MODULE_1__.Lc)("statistics", "Statistics");
           }
           function updateStatistics() {
             let statisticsSection = (0, _settings__WEBPACK_IMPORTED_MODULE_1__.zH)("statistics");
-            let targets = [ _dataTypes__WEBPACK_IMPORTED_MODULE_0__.We.Scene, _dataTypes__WEBPACK_IMPORTED_MODULE_0__.We.Movie, _dataTypes__WEBPACK_IMPORTED_MODULE_0__.We.Gallery, _dataTypes__WEBPACK_IMPORTED_MODULE_0__.We.Performer, _dataTypes__WEBPACK_IMPORTED_MODULE_0__.We.Studio, _dataTypes__WEBPACK_IMPORTED_MODULE_0__.We.Tag ];
+            let targets = [ _dataTypes__WEBPACK_IMPORTED_MODULE_0__.We.Scene, _dataTypes__WEBPACK_IMPORTED_MODULE_0__.We.Group, _dataTypes__WEBPACK_IMPORTED_MODULE_0__.We.Gallery, _dataTypes__WEBPACK_IMPORTED_MODULE_0__.We.Performer, _dataTypes__WEBPACK_IMPORTED_MODULE_0__.We.Studio, _dataTypes__WEBPACK_IMPORTED_MODULE_0__.We.Tag ];
             let string = targets.flatMap((target => {
               let s = statistics(target);
               return s ? [ s ] : [];
             })).join("<br>");
-            let span = (0, _htmlHelper__WEBPACK_IMPORTED_MODULE_2__.VI)();
+            let span = (0, _util_htmlHelper__WEBPACK_IMPORTED_MODULE_2__.VI)();
             span.innerHTML = string;
             statisticsSection.replaceChildren(span);
           }
@@ -7035,7 +6400,7 @@
         }
       }));
     },
-    825: module => {
+    825(module) {
       function apply(styleElement, options, obj) {
         var css = "";
         if (obj.supports) css += "@supports (".concat(obj.supports, ") {");
@@ -7084,9 +6449,10 @@
     return module.exports;
   }
   (() => {
-    var webpackQueues = typeof Symbol === "function" ? Symbol("webpack queues") : "__webpack_queues__";
-    var webpackExports = typeof Symbol === "function" ? Symbol("webpack exports") : "__webpack_exports__";
-    var webpackError = typeof Symbol === "function" ? Symbol("webpack error") : "__webpack_error__";
+    var hasSymbol = typeof Symbol === "function";
+    var webpackQueues = hasSymbol ? Symbol("webpack queues") : "__webpack_queues__";
+    var webpackExports = hasSymbol ? Symbol("webpack exports") : "__webpack_exports__";
+    var webpackError = hasSymbol ? Symbol("webpack error") : "__webpack_error__";
     var resolveQueue = queue => {
       if (queue && queue.d < 1) {
         queue.d = 1;
@@ -7132,7 +6498,7 @@
       promise[webpackExports] = exports;
       promise[webpackQueues] = fn => (queue && fn(queue), depQueues.forEach(fn), promise["catch"]((x => {})));
       module.exports = promise;
-      body((deps => {
+      var handle = deps => {
         currentDeps = wrapDeps(deps);
         var fn;
         var getResult = () => currentDeps.map((d => {
@@ -7147,8 +6513,10 @@
           currentDeps.map((dep => dep[webpackQueues](fnQueue)));
         }));
         return fn.r ? promise : getResult();
-      }), (err => (err ? reject(promise[webpackError] = err) : outerResolve(exports), 
-      resolveQueue(queue))));
+      };
+      var done = err => (err ? reject(promise[webpackError] = err) : outerResolve(exports), 
+      resolveQueue(queue));
+      body(handle, done);
       queue && queue.d < 0 && (queue.d = 0);
     };
   })();
