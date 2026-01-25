@@ -37,5 +37,8 @@
     "webpack-dev-server": "^5.2.1",
     "webpack-sources": "^3.3.0",
     "webpack-userscript": "^3.2.3"
+  },
+  "dependencies": {
+    "module": "^1.2.5"
   }
 }

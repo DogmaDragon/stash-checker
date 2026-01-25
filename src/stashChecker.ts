@@ -15,6 +15,322 @@ export async function runStashChecker() {
     let closestUrl = (e: Element) => e.closest("a")?.href
 
     switch (window.location.host) {
+        case "4based.com": {
+            check(Target.Performer, "span.max-width", {
+                observe: true,
+                urlSelector: currentSite,
+            });
+            break;
+        }
+        case "admireme.vip": {
+            check(Target.Performer, "div.profile-info h4.name, div.profile-infoh5.tag", { 
+                observe: true,
+                nameSelector: e => firstText(e)?.replace(/^@/, "").trim(),
+                urlSelector: _ => currentSite().replace(/\/$/, ""),
+            });
+            break;
+        }
+        case "alua.com": {
+            check(Target.Performer, "#intro h1,h2:not(.stashChecker)", { 
+                observe: true,
+                urlSelector: currentSite,
+                nameSelector: e => firstText(e)?.replace(/^@/, "").trim(),
+            });
+            break;
+        }
+        case "apclips.com": {
+            check(Target.Performer, ".page-modelname", {
+                observe: true,
+                urlSelector: currentSite,
+                nameSelector: e => firstText(e)?.trim(),
+            });
+            break;
+        }
+        case "arousetv.vip": {
+            check(Target.Performer, ".creator-name-banner", {
+                observe: true,
+                urlSelector: currentSite,
+                nameSelector: e => firstText(e)?.trim(),
+            });
+            check(Target.Performer, ".profile-information-box h1", {
+                observe: true,
+                urlSelector: currentSite,
+                nameSelector: e => firstText(e)?.trim(),
+            });
+            break;
+        }
+        case "arsmate.com": {
+            check(Target.Performer, ".media-body .font-14,.media-body .mt-1:not(small)", {
+                observe: true,
+                urlSelector: currentSite,
+                nameSelector: e => firstText(e)?.replace(/^@/, "").trim(),
+            });
+            break;
+        }
+        case "www.bestfans.com": {
+            check(Target.Performer, "a.username .ellipsis", {
+                observe: true,
+                urlSelector: currentSite,
+                nameSelector: e => firstText(e)?.trim(),
+            });
+            break;
+        }
+        //case "bongacams.com": {
+        //
+        //}
+        case "www.cam4.com": {
+            check(Target.Performer, ".index__profileName__2mmR0,.index__performerName__qO7Zt", {
+                observe: true,
+                urlSelector: currentSite,
+                nameSelector: e => firstText(e)?.trim(),
+            });
+            break;
+        }
+        case "cameraprive.com": {
+            check(Target.Performer, ".header-profile__nickname-link", {
+                observe: true,
+                urlSelector: currentSite,
+                nameSelector: e => firstText(e)?.trim(),
+            });
+            break;
+        }
+        //case "www.camsoda.com": {
+        //
+        //}
+        case "candfans.jp": {
+            check(Target.Performer, "p.body--center:nth-child(2)", {
+                observe: true,
+                urlSelector: currentSite,
+                nameSelector: e => firstText(e)?.replace(/^@/, "").trim(),
+            });
+            break;
+        }
+        case "chaturbate.com": {
+            check(Target.Performer, ".bio-title,h1.bioHeader,a.gender-tab.active,.subnav-1 a.selected", {
+                observe: true,
+                urlSelector: _ => currentSite().replace(/\/$/, ""),
+                nameSelector: e => firstText(e)?.replace(/\'.+$/, "").trim(),
+            });
+            break;
+        }
+        case "darkfans.com": {
+            check(Target.Performer, ".row .title-text-2,.row .regular-text", {
+                observe: true,
+                urlSelector: currentSite,
+                nameSelector: e => firstText(e)?.replace(/^@/, "").trim(),
+            });
+            break;
+        }
+        case "www.dirtyfans.com": {
+            check(Target.Performer, ".model-profile-header__name .title-md,.model-profile-header__name .text-xl", {
+                observe: true,
+                urlSelector: currentSite,
+                nameSelector: e => firstText(e)?.replace(/^@/, "").trim(),
+            });
+            break;
+        }
+        case "www.eplay.com": {
+            check(Target.Performer, ".overflow-x-hidden > div:nth-child(1)", {
+                observe: true,
+                urlSelector: currentSite,
+                nameSelector: e => firstText(e)?.trim(),
+            });
+            break;
+        }
+        case "f2f.com": {
+            check(Target.Performer, "h1.display-name, span.username", { 
+                observe: true,
+                nameSelector: e => firstText(e)?.replace(/^@/, "").trim(),
+                urlSelector: _ => currentSite().replace(/\/$/, ""),
+            });
+            break;
+        }
+        case "fancentro.com": {
+            check(Target.Performer, ".mui-style-180rkz7", {
+                observe: true,
+                urlSelector: currentSite,
+                nameSelector: e => firstText(e)?.trim(),
+            });
+            break;
+        }
+        case "fanfever.com": {
+            check(Target.Performer, ".header-data__nickname,.header-data__userid", {
+                observe: true,
+                urlSelector: currentSite,
+                nameSelector: e => firstText(e)?.replace(/^@/, "").trim(),
+            });
+            break;
+        }
+        case "fanplace.com": {
+            check(Target.Performer, "span.csf,.g-pa-h-25 > div:nth-child(1) > div:nth-child(1) > div:nth-child(1) > div:nth-child(1) > div:nth-child(2)", {
+                observe: true,
+                urlSelector: currentSite,
+                nameSelector: e => firstText(e)?.replace(/^@/, "").trim(),
+            });
+            break;
+        }
+        case "fanseven.com": {
+            check(Target.Performer, ".mui-tgbijx", {
+                observe: true,
+                urlSelector: currentSite,
+                nameSelector: e => firstText(e)?.trim(),
+            });
+            break;
+        }
+        case "fansly.com": {
+            check(Target.Performer, "a.username-wrapper > div > span.display-name,a.username-wrapper > div > span.user-name", {
+                observe: true, 
+                urlSelector: currentSite,
+                nameSelector: e => firstText(e)?.replace(/^@/, "").trim(),
+            });
+            break;
+        }
+        case "www.fansoda.com": {
+            check(Target.Performer, "#csf_profile__edit_name_button", {
+                observe: true,
+                urlSelector: currentSite,
+                nameSelector: e => firstText(e)?.trim(),
+            });
+            break;
+        }
+        case "fansone.co": {
+            check(Target.Performer, ".ProfileHeader_username__R_yJX", {
+                observe: true,
+                urlSelector: currentSite,
+                nameSelector: e => firstText(e)?.trim(),
+            });
+            break;
+        }
+        case "fanspicy.com": {
+            check(Target.Performer, ".username h1,div.nd-header-profile-name-line2:nth-child(3)", {
+                observe: true, 
+                nameSelector: e => firstText(e)?.replace(/^@/, "").trim(),
+                urlSelector: _ => currentSite().replace(/\/$/, ""),
+            });
+            break;
+        }
+        case "fantia.jp": {
+            check(Target.Performer, "h1.fanclub-name", {
+                observe: true,
+                urlSelector: currentSite,
+                nameSelector: e => firstText(e)?.trim(),
+            });
+            break;
+        }
+        case "www.fanvue.com": {
+            check(Target.Performer, ".mui-192los,.mui-70qvj9", {
+                observe: true, 
+                urlSelector: currentSite,
+                nameSelector: e => firstText(e)?.replace(/^@/, "").trim(),
+            });
+            break;
+        }
+        //case "adult.contents.fc2.com": {
+        //
+        //}
+        case "fikfap.com": {
+            check(Target.Performer, "span.truncate:nth-child(1)", {
+                observe: true,
+                urlSelector: currentSite,
+                nameSelector: e => firstText(e)?.trim(),
+            });
+            break;
+        }
+        case "findrow.com": {
+            check(Target.Performer, ".section-profile__title", {
+                observe: true,
+                urlSelector: currentSite,
+                nameSelector: e => firstText(e)?.trim(),
+            });
+            break;
+        }
+        //case "frisk.chat": {
+        //
+        //}
+        case "www.glamino.com": {
+            check(Target.Performer, ".profile-desktop__name,.profile-desktop__info .usercaption__main", {
+                observe: true, 
+                urlSelector: currentSite,
+                nameSelector: e => firstText(e)?.replace(/^@/, "").trim(),
+            });
+            break;
+        }
+        case "honeydrip.com": {
+            check(Target.Performer, "h1.styled__Username-sc-9h2w84-7", {
+                observe: true, 
+                urlSelector: currentSite,
+                nameSelector: e => firstText(e)?.replace(/^@/, "").trim(),
+            });
+            break;
+        }
+        case "justforfans.app": {
+            check(Target.Performer, ".media-body .font-14,.media-body .mt-1:not(small)", {
+                observe: true,
+                urlSelector: currentSite,
+                nameSelector: e => firstText(e)?.replace(/^@/, "").trim(),
+            });
+            break;
+        }
+        case "justfor.fans": {
+            check(Target.Performer, "#profileUsername", {
+                observe: true,
+                urlSelector: currentSite,
+                nameSelector: e => firstText(e)?.trim(),
+            });
+            break;
+        }
+        case "www.jvid.com": {
+            check(Target.Performer, ".channel_name,.name_follower_amount_wrapper > p:nth-child(1)", {
+                observe: true,
+                urlSelector: currentSite,
+                nameSelector: e => firstText(e)?.trim(),
+            });
+            break;
+        }
+        case "www.keendom.co": {
+            check(Target.Performer, "._creator-info_Username__dqWcr", {
+                observe: true,
+                urlSelector: currentSite,
+                nameSelector: e => firstText(e)?.trim(),
+            });
+            break;
+        }
+        //case "kinkyclips.com": {
+        //
+        //}
+        case "loverfans.com": {
+            check(Target.Performer, ".text-primary,.text-secondary-500", {
+                observe: true,
+                urlSelector: currentSite,
+                nameSelector: e => firstText(e)?.replace(/^@/, "").trim(),
+            });
+            break;
+        }
+        case "www.loyalfans.com": {
+            check(Target.Performer, ".username h1,h2.user-handle", {
+                observe: true,
+                urlSelector: currentSite,
+                nameSelector: e => firstText(e)?.replace(/^@/, "").trim(),
+            });
+            break;
+        }
+        case "www.manyvids.com": {
+            check(Target.Performer, ".ProfileAboutMeUI_stageName__z8bio,.ProfileAboutMeUI_urlHandle__2NqKJ", {
+                observe: true,
+                urlSelector: currentSite,
+                nameSelector: e => firstText(e)?.replace(/^@/, "").trim(),
+            });
+            check(Target.Scene, "h1[class^='VideoMetaInfo_title_']", {
+                observe: true,
+                urlSelector: currentSite,
+                codeSelector: _ => window.location.pathname.split("/")[2]
+            });
+            check(Target.Scene, "[class^='VideoCardUI_videoTitle_'] a[href^='/Video/']", {
+                observe: true,
+                codeSelector: e => e.getAttribute("href")?.split("/")?.[2]
+            });
+            break;
+        }
         case "www.iwara.tv": {
             // TODO translate to graphql filter
             //(d: any) => d.files.some((f: any) => f.path.endsWith("_Source.mp4")) ? "green" : "blue"
@@ -242,26 +558,6 @@ export async function runStashChecker() {
             });
             break;
         }
-        case "www.manyvids.com": {
-            check(Target.Studio, "[class^='ProfileAboutMeUI_stageName_']", {
-                observe: true,
-                urlSelector: currentSite,
-            });
-            check(Target.Studio, "[class^='VideoProfileCard_actions_'] a[href^='/Profile/'], [class^='CardCreatorHeaderUI_creatorInfo_'] a[href^='/Profile/']", {
-                observe: true,
-                urlSelector: e => closestUrl(e)?.replace(/Store\/Videos$/, ""),
-            });
-            check(Target.Scene, "h1[class^='VideoMetaInfo_title_']", {
-                observe: true,
-                urlSelector: currentSite,
-                codeSelector: _ => window.location.pathname.split("/")[2]
-            });
-            check(Target.Scene, "[class^='VideoCardUI_videoTitle_'] a[href^='/Video/']", {
-                observe: true,
-                codeSelector: e => e.getAttribute("href")?.split("/")?.[2]
-            });
-            break;
-        }
         case "www.minnano-av.com": {
             if (/actress\d{1,6}/.test(window.location.pathname)) {
                 check(Target.Performer, "h1", {
@@ -397,13 +693,6 @@ export async function runStashChecker() {
         case "onlyfans.com": {
             check(Target.Performer, "div.b-username > div.g-user-name", {observe: true, urlSelector: currentSite});
             check(Target.Performer, "a.b-username > div.g-user-name", {observe: true});
-            break;
-        }
-        case "fansly.com": {
-            check(Target.Performer, "a.username-wrapper > div > span.display-name", {observe: true, urlSelector: currentSite});
-            check(Target.Performer, "a.username-wrapper > div > span.user-name", {
-                urlSelector: _ => currentSite().replace("/^@/", "")
-        });
             break;
         }
         case "www.slayed.com":
