@@ -24,6 +24,11 @@ export type StashFile = {
     [key in DataField]: any;
 }
 
+export enum Method {
+    Get = "GET",
+    Post = "POST",
+}
+
 /**
  * A batch collector of requests.
  */
@@ -62,6 +67,7 @@ export enum DataField {
     BitRate = "bit_rate",
     Code = "code",
     Date = "date",
+    Director = "director",
     Disambiguation = "disambiguation",
     Duration = "duration",
     Favorite = "favorite",
@@ -72,6 +78,7 @@ export enum DataField {
     Name = "name",
     Organized = "organized",
     Path = "path",
+    SceneCount = "scene_count",
     Size = "size",
     Studio = "studio",
     Tags = "tags",
@@ -91,7 +98,7 @@ export enum StashSymbol {
  */
 export enum Target {
     Gallery = "gallery",
-    Movie = "movie",
+    Group = "group",
     Performer = "performer",
     Scene = "scene",
     Studio = "studio",
@@ -113,6 +120,7 @@ export function readablePlural(target: Target): string {
  * Ways to query for an entry
  */
 export enum Type {
+    Aliases = "aliases",
     Code = "code",
     Name = "name",
     StashId = "stash_id",
@@ -138,7 +146,7 @@ export type Selector = (e: Element) => null | undefined | string;
  * Configure queries for an entry.
  */
 export interface CheckOptions {
-    displaySelector?: (e: Element) => Element | null | undefined;
+    displaySelector?: (e: Element) => Node | null | undefined;
     urlSelector?: Selector | null;
     codeSelector?: Selector | null;
     stashIdSelector?: Selector | null;

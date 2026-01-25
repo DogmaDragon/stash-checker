@@ -1,6 +1,22 @@
 
 ## [WIP]
 
+## [1.2.1]
+
+- Fix Javlibrary query and use actual title instead of code as title [#76]
+- Add titles to xslist scene query
+
+## [1.2.0]
+
+- Add support for websites: avbase.net, duga.jp, fc2ppvdb.com
+- Add aliases matching for tags, performers and studios
+- Add batchSize setting [#65]
+- Add query method setting (get/post) [#65]
+- Change Movie to Group [#68]
+- Fix iafd performer sites
+- Fix quotes in title parsing error [#45]
+
+## [1.1.0]
 - Add support for studio websites: Vixen Media Group, MetArt Network, WowNetwork
 - Add support for websites: manyvids, warashi-asian-pornstars.fr, hobby.porn, pornhub, fansly, brazzers, clips4sale
 - Add showCheckMark setting
@@ -8,6 +24,7 @@
 - Add custom rules to change the checkmark color based on graphQL filters (WIP)
 - Use floating-ui for better tooltip positioning
 - Fix indexxx performer search results
+- Update coomer.st and kemono.cr domains
 
 ## [1.0.0]
 

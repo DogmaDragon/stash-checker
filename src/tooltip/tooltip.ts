@@ -9,22 +9,28 @@ import {
     Target,
     Type
 } from "../dataTypes";
-import {bytesToReadable, firstTextChild, secondsToReadable, typeToString} from "../utils";
+import {bytesToReadable, secondsToReadable, typeToString} from "../utils";
 import {StashQuery, StashQueryClass} from "./stashQuery";
-import {symbolMouseoverListener, symbolMouseoutListener} from "./tooltipElement";
+import {symbolMouseoutListener, symbolMouseoverListener} from "./tooltipElement";
 import {booleanOptions, OptionKey, stringOptions} from "../settings/providers";
-import {createSpan} from "../htmlHelper";
+import {createSpan} from "../util/htmlHelper";
 
 /**
  * find existing symbol span recursively, undefined if none available
  */
-function getExistingSymbol(element: Element): HTMLSpanElement | undefined {
-    if (element.getAttribute("data-type") === "stash-symbol") {
-        return element as HTMLSpanElement;
+function getExistingSymbol(node: Node): HTMLSpanElement | undefined {
+    if (node instanceof Element) {
+        if (node.getAttribute("data-type") === "stash-symbol") {
+            return node as HTMLSpanElement;
+        } else {
+            return Array.from(node.childNodes)  // child nodes
+                .filter(n => n.isElement())
+                .map(getExistingSymbol)
+                .find(n => n);  // first truthy
+        }
     } else {
-        return Array.from(element.childNodes)
-            .filter(n => n.nodeType === Node.ELEMENT_NODE)
-            .map(n => n as Element)
+        return Array.from(node.parentElement?.childNodes ?? [])  // sibling nodes
+            .filter(n => n.isElement())
             .map(getExistingSymbol)
             .find(n => n);  // first truthy
     }
@@ -42,6 +48,7 @@ const propertyStrings: Map<string, (datum: any, queries: StashQuery[], target: T
     [DataField.BitRate, (bit_rate: any) => `&nbsp;&nbsp;&nbsp;&nbsp;Bitrate: ${(bit_rate / 1000000).toFixed(2)}Mbit/s`],
     [DataField.Code, (code: string) => `<br>Code: ${code}`],
     [DataField.Date, (date: string) => `<br>Date: ${date}`],
+    [DataField.Director, (director: string) => `<br>Director: ${director}`],
     [DataField.Disambiguation, (disambiguation: string) => ` <span style="color: grey">(${disambiguation})</span>`],
     [DataField.Duration, (duration: any) => `&nbsp;&nbsp;&nbsp;&nbsp;Duration: ${secondsToReadable(duration)}`],
     [DataField.Favorite, () => "&emsp;&#10084;&#65039;"],
@@ -52,6 +59,7 @@ const propertyStrings: Map<string, (datum: any, queries: StashQuery[], target: T
     [DataField.Name, (name: string) => `<br>Name: ${name}`],
     [DataField.Organized, (organized: any) => organized ? `&emsp;&#128230;` : ""],
     [DataField.Path, (path: string) => `Path: ${path}`],
+    [DataField.SceneCount, (count: any) => `<br>Scene Count: ${count}`],
     [DataField.Size, (size: any) => `&nbsp;&nbsp;&nbsp;&nbsp;Size: ${bytesToReadable(size)}`],
     [DataField.Studio, (studio: any) => `<br>Studio: ${studio[DataField.Name]}`],
     [DataField.Tags, (tags: any) => tags.length === 0 ? "" : `<br>Tags: ${tags.map(formatTagPill).join("<wbr>")}`],
@@ -133,7 +141,7 @@ function stashSymbol(): HTMLSpanElement {
  * Also populates tooltip window.
  */
 export function prefixSymbol(
-    element: Element,
+    node: Node,
     target: Target,
     type: Type,
     endpoint: StashEndpoint,
@@ -154,7 +162,7 @@ export function prefixSymbol(
     });
 
     // Look for existing check symbol
-    let symbol = getExistingSymbol(element);
+    let symbol = getExistingSymbol(node);
     if (symbol) {
         // Merge new result with existing results
         endpoints = [...new Set<string>(JSON.parse(symbol.getAttribute("data-endpoints")!)).add(endpoint.name)].sort();
@@ -165,10 +173,10 @@ export function prefixSymbol(
         // insert new symbol before first text because css selectors cannot select text nodes directly
         // it works with cases were non text elements (images) are inside the selected element
         symbol = stashSymbol();
-        let text = firstTextChild(element);
+        let text = node.firstTextChildDfs();
         if (text) {
             // If node contains text, insert symbol before the text
-            text.parentNode?.insertBefore(symbol, text);
+            text?.parentNode?.insertBefore(symbol, text);
         } else {
             return;  // abort if no text in symbol
         }

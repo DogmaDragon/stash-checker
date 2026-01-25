@@ -96,6 +96,24 @@
   font-size: 1.25rem;
 }
 
+.stashChecker.settings select {
+  padding: 0.25rem 2.25rem 0.25rem 0.25rem;
+}
+
+.stashChecker.settings input[type="text"] {
+  padding: 0.25rem;
+}
+
+.stashChecker.settings input[type="radio"] {
+  appearance: radio;
+  vertical-align: middle;
+}
+
+.stashChecker.settings input[type="checkbox"]  {
+  appearance: checkbox;
+  vertical-align: middle;
+}
+
 .stashChecker.settingsSection {
   width: 50rem;
 }
@@ -133,12 +151,12 @@
 .stashChecker.endpoint {
   width: 100%;
   display: flex;
+  box-sizing: border-box;
   flex-direction: row;
   justify-content: space-between;
   justify-items: flex-start;
   align-items: center;
   padding: 1rem;
-  margin: 0.1rem;
   background-color: var(--stash-checker-color-card);
 }
 

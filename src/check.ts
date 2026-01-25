@@ -1,26 +1,29 @@
 import {prefixSymbol} from "./tooltip/tooltip";
 import {stashEndpoints} from "./settings/endpoints";
-import {firstText, hasKanji, nakedDomain} from "./utils";
-import {CheckOptions, CustomDisplayRule, DataField, DisplayOptions, StashEndpoint, Target, Type} from "./dataTypes";
+import {firstText} from "./utils";
+import {
+    CheckOptions,
+    CustomDisplayRule,
+    DataField,
+    DisplayOptions,
+    Method,
+    StashEndpoint,
+    Target,
+    Type
+} from "./dataTypes";
 import {request} from "./request";
 import {onAddition} from "./observer";
 import {customDisplayRules} from "./settings/display";
-import {booleanOptions, OptionKey} from "./settings/providers";
-
-// Conditional ESM module loading (Node.js and browser)
-// @ts-ignore: Property 'UrlPattern' does not exist
-/*if (!globalThis.URLPattern) {
-    await import("urlpattern-polyfill");
-}*/ // Short Form not yet supported by native chromium implementation -> always polyfill
-import {URLPattern} from "urlpattern-polyfill";
+import {booleanOptions, getEnumOptionMethod, OptionKey} from "./settings/providers";
+import {nakedDomain} from "./util/stringUtils";
 
 const supportedDataFields = new Map<Target, DataField[]>([
     [Target.Scene, [DataField.Id, DataField.Title, DataField.Organized, DataField.Studio, DataField.Code, DataField.Date, DataField.Tags, DataField.Files]],
     [Target.Performer, [DataField.Id, DataField.Name, DataField.Disambiguation, DataField.Favorite, DataField.AliasList, DataField.Birthdate, DataField.HeightCm, DataField.Tags]],
     [Target.Gallery, [DataField.Id, DataField.Title, DataField.Date, DataField.Tags, DataField.Files]],
-    [Target.Movie, [DataField.Id, DataField.Name, DataField.Date]],
+    [Target.Group, [DataField.Id, DataField.Name, DataField.Aliases, DataField.Date, DataField.Studio, DataField.Director, DataField.SceneCount]],
     [Target.Studio, [DataField.Id, DataField.Name, DataField.Aliases]],
-    [Target.Tag, [DataField.Id, DataField.Name]],
+    [Target.Tag, [DataField.Id, DataField.Name, DataField.Aliases]],
 ]);
 
 const supportedSubDataFields = new Map<DataField, DataField[]>([
@@ -46,6 +49,22 @@ function getSubDataFields(field: DataField): string {
     return string ? `{${string}}` : ""
 }
 
+function escapeString(value: string, method: Method): string {
+    let escapedGraphQl = value
+        .replaceAll("\n", "\\n")
+        .replaceAll('"', "\\u0022")
+        .replaceAll("\\", "\\\\")
+
+    switch (method) {
+        case Method.Get:
+            return encodeURIComponent(escapedGraphQl)
+        case Method.Post:
+            return escapedGraphQl
+        default:
+            throw Error(`Missing implementation for method ${method}`);
+    }
+}
+
 async function queryStash(
     queryString: string,
     onload: (target: Target, type: Type, endpoint: StashEndpoint, data: any[]) => any,
@@ -57,17 +76,18 @@ async function queryStash(
     let filter: string;
     let query: string;
     let access = (d: any) => d;
+    let method = getEnumOptionMethod()
 
     // Build filter
     switch (type) {
         case Type.StashId:
-            filter = `stash_id_endpoint:{endpoint:"${encodeURIComponent(stashIdEndpoint)}",stash_id:"${encodeURIComponent(queryString)}",modifier:EQUALS}${customFilter}`;
+            filter = `stash_id_endpoint:{endpoint:"${escapeString(stashIdEndpoint, method)}",stash_id:"${escapeString(queryString, method)}",modifier:EQUALS}${customFilter}`;
             break;
         case Type.Url:
-            filter = `${type}:{value:"""${encodeURIComponent(queryString)}""",modifier:INCLUDES}${customFilter}`;
+            filter = `${type}:{value:"${escapeString(queryString, method)}",modifier:INCLUDES}${customFilter}`;
             break;
         default:
-            filter = `${type}:{value:"""${encodeURIComponent(queryString)}""",modifier:EQUALS}${customFilter}`;
+            filter = `${type}:{value:"${escapeString(queryString, method)}",modifier:EQUALS}${customFilter}`;
             break;
     }
 
@@ -85,9 +105,9 @@ async function queryStash(
             query = `findGalleries(gallery_filter:{${filter}}){galleries{${getDataFields(target)}}}`;
             access = (d) => d.galleries;
             break;
-        case Target.Movie:
-            query = `findMovies(movie_filter:{${filter}}){movies{${getDataFields(target)}}}`;
-            access = (d) => d.movies;
+        case Target.Group:
+            query = `findGroups(group_filter:{${filter}}){groups{${getDataFields(target)}}}`;
+            access = (d) => d.groups;
             break;
         case Target.Studio:
             query = `findStudios(studio_filter:{${filter}}){studios{${getDataFields(target)}}}`;
@@ -103,7 +123,7 @@ async function queryStash(
 
     // Get config values or wait for popup if it is not stored
     stashEndpoints.forEach((endpoint: StashEndpoint) => {
-        request(endpoint, query, true)
+        request(endpoint, query, method, true)
             .then((data: any) => onload(target, type, endpoint, access(data)));
     });
 }
@@ -160,12 +180,9 @@ async function checkElement(
             console.info(`No StashId for ${target} found.`);
         }
     }
-    if ([Target.Performer, Target.Movie, Target.Studio, Target.Tag].includes(target) && nameSelector) {
+    if ([Target.Performer, Target.Group, Target.Studio, Target.Tag].includes(target) && nameSelector) {
         let name = nameSelector(element);
-        // Do not use single performer names
-        let nameCount = name?.split(/\s+/)?.length
-        let kanji = name ? hasKanji(name) : false
-        let ignore = target === Target.Performer && nameCount === 1 && !kanji
+        let ignore = target === Target.Performer && (name ? ignorePerformerName(name) : true);
         if (name && !ignore) {
             console.debug(`Name: ${name}`);
             await queryStash(name, (...args) => prefixSymbol(displayElement!, ...args, display), target, Type.Name, customFilter, stashIdEndpoint);
@@ -173,6 +190,18 @@ async function checkElement(
             console.info(`Ignore single name: ${name}`)
         } else {
             console.info(`No Name for ${target} found.`);
+        }
+    }
+    if ([Target.Performer, Target.Studio, Target.Tag].includes(target) && nameSelector) {
+        let name = nameSelector(element);
+        let ignore = target === Target.Performer && (name ? ignorePerformerName(name) : true);
+        if (name && !ignore) {
+            console.debug(`Alias name: ${name}`);
+            await queryStash(name, (...args) => prefixSymbol(displayElement!, ...args, display), target, Type.Aliases, customFilter, stashIdEndpoint);
+        } else if (name && ignore) {
+            console.info(`Ignore single name alias: ${name}`)
+        } else {
+            console.info(`No name alias for ${target} found.`);
         }
     }
     if ([Target.Scene, Target.Gallery].includes(target) && titleSelector) {
@@ -186,8 +215,15 @@ async function checkElement(
     }
 }
 
+function ignorePerformerName(name: string): boolean {
+    // Do not use single performer names
+    let nameCount = name.split(/\s+/).length
+    return nameCount === 1 && !name.hasKanji()
+}
+
 function getCustomRules(target: Target): CustomDisplayRule[] {
     let targetRules = customDisplayRules.filter(rule => rule.target === target)
+    // @ts-ignore: Property 'URLPattern' does not exist TODO remove
     return targetRules.filter(rule => new URLPattern(rule.pattern, self.location.href).test(window.location.href))
 }
 

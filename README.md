@@ -10,7 +10,7 @@ Hovering over the checkmark gives you a tooltip with information about the item 
 
 - A tooltip for matched entries including basic metadata and a link to the entry
 - Supported websites: StashDB, TPDB, IAFD, JavLibrary and many more (see `@match` section in the userscript; go [here](https://github.com/timo95/stash-checker/issues/5) to request more)
-- Many different types of entries: Scene, Performer, Movie, Gallery, Studio and Tag (not yet supported by Stash)
+- Many different types of entries: Scene, Performer, Group, Gallery, Studio and Tag
 - Match entries by: StashId, URL, Studio Code, Name and Title
 - Multiple Stash endpoints
 - Dark mode (check your browser preferences)
@@ -48,6 +48,12 @@ Here you can edit the Stash URL and API key or add another Stash endpoint.
 
 - Check for the correct URL. It should include the scheme (`http`/`https`) at the beginning and end with `/graphql`.
 - Some users had problems with Tampermonkey which got fixed by switching to Violentmonkey.
+
+### Queries fail with a GraphQL parsing error
+
+Some reverse proxies may truncate long URLs resulting in parsing errors. To circumvent this problem you can:
+- Reduce the batch size in the settings
+- Change the query method from GET to POST
 
 ## Development
 

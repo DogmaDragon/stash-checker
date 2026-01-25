@@ -1,7 +1,8 @@
 import {check} from "./check";
 import {CheckOptions, Target} from "./dataTypes";
-import {allText, capitalized, firstText, hasKana, hasKanji} from "./utils";
+import {firstText} from "./utils";
 import {isSiteBlocked} from "./settings/menu";
+import {capitalized} from "./util/stringUtils";
 
 export async function runStashChecker() {
     // Stop, if site block is configured
@@ -13,6 +14,7 @@ export async function runStashChecker() {
     console.info("Running Stash Checker")
     let currentSite = () => window.location.href
     let closestUrl = (e: Element) => e.closest("a")?.href
+    let directChildTextNode = (e: Element | null | undefined) => Array.from(e?.childNodes ?? []).find(n => n.isText())
 
     switch (window.location.host) {
         case "4based.com": {
@@ -367,8 +369,8 @@ export async function runStashChecker() {
             check(Target.Scene, "h2.main__list-title", {titleSelector: null});
             break;
         }
-        case "coomer.su":
-        case "kemono.su": {
+        case "coomer.st":
+        case "kemono.cr": {
             check(Target.Scene, "h1.post__title", {urlSelector: currentSite, titleSelector: null});
             check(Target.Scene, ".post-card > a[href*='/post/']", {titleSelector: null});
             break;
@@ -383,6 +385,32 @@ export async function runStashChecker() {
             check(Target.Scene, "div.item-info > :is(h4, h5) > a");
             break;
         }
+        case "duga.jp": {
+            if (window.location.pathname.startsWith("/ppv/") || window.location.pathname.startsWith("/month/")) {
+                check(Target.Scene, "#contentsname.title", {
+                    urlSelector: _ => currentSite().replace("/month/", "/ppv/"),
+                    codeSelector: _ => document.querySelector("[itemprop='mpn']")?.textContent
+                });
+                check(Target.Studio, ".maintitle.multiple", {urlSelector: currentSite});
+            } else if (window.location.pathname.startsWith("/search/=/performerid=")) {
+                check(Target.Performer, ".performerdetail .name", {
+                    urlSelector: currentSite,
+                });
+            }
+            let displaySelector = (e: Element) => directChildTextNode(e.querySelector(".title"))
+            let titleSelector = (e: Element) => directChildTextNode(e)?.textContent
+            let sceneSelector = ".contentslist > a[href*='/ppv/'], .contentslist > a[href*='/month/'], .monthlylist > a[href*='/month/'], .sidemenu > a[href*='/ppv/']"
+
+            check(Target.Scene, sceneSelector, {observe: true, urlSelector: e => e.closest("a")?.href?.replace("/month/", "/ppv/"), displaySelector: displaySelector, titleSelector: titleSelector});
+            check(Target.Performer, ".sidemenu.actress > a[href*='/search/=/performerid=']", {observe: true, displaySelector: displaySelector, nameSelector: titleSelector});
+            check(Target.Group, ".serieslist > a[href*='/search/=/seriesid=']", {observe: true, displaySelector: displaySelector, nameSelector: titleSelector});
+            check(Target.Studio, ".newlabel a[href*='/ppv/']", {
+                observe: true,
+                displaySelector: e => directChildTextNode(e.querySelector("span")),
+                nameSelector: e => directChildTextNode(e.querySelector("span"))?.textContent
+            });
+            break;
+        }
         case "xcity.jp": {
             check(Target.Scene, "#program_detail_title", {
                 urlSelector: currentSite,
@@ -391,7 +419,7 @@ export async function runStashChecker() {
             check(Target.Scene, ".x-itemBox", {
                 observe: true,
                 displaySelector: e => e.querySelector(".x-itemBox-title"),
-                urlSelector: e => e.querySelector("a")?.href?.split("&")?.[0],
+                urlSelector: e => e.querySelector("a")?.href?.substringBefore("&"),
                 titleSelector: e => e.querySelector("a")?.title
             });
             check(Target.Performer, "#avidolDetails", {
@@ -404,18 +432,18 @@ export async function runStashChecker() {
         case "xslist.org": {
             check(Target.Performer, "span[itemprop='name']", {urlSelector: currentSite});
             check(Target.Performer, "a[href*='/model/']");
-            check(Target.Scene, "table#movices td > strong", {
+            check(Target.Scene, "table#movices > tbody > tr", {
                 urlSelector: null,
-                codeSelector: e => e.textContent?.trim(),
-                titleSelector: null,
+                codeSelector: e => e.querySelector("td:nth-child(1) > strong")?.textContent?.trim(),
+                titleSelector: e => e.querySelector("td:nth-child(2)")?.textContent?.trim(),
             });
             break;
         }
         case "warashi-asian-pornstars.fr": {
-            let nameSelector = (e: Element) => allText(e)
+            let nameSelector = (e: Element) => e.allTextRecursive()
                 .flatMap(s => s.split(" "))
                 .map(s => s.trim())
-                .filter(s => s && !hasKanji(s) && !hasKana(s))
+                .filter(s => !s.isEmpty() && !s.hasKanji() && !s.hasKana())
                 .map(s => capitalized(s))
                 .join(" ");
 
@@ -430,12 +458,12 @@ export async function runStashChecker() {
             check(Target.Performer, "a[href*='characters.php']:not([href*='_']):not([href*='series'])");
             break;
         case "www.iafd.com": {
-            if (window.location.pathname.startsWith("/person.rme/perfid=")) {
+            if (window.location.pathname.startsWith("/person.rme/id=")) {
                 check(Target.Performer, "h1", {urlSelector: currentSite});
             } else if (window.location.pathname.startsWith("/title.rme/id=")) {
                 check(Target.Scene, "h1", {urlSelector: currentSite});
             }
-            check(Target.Performer, "a[href*='/person.rme/perfid=']");
+            check(Target.Performer, "a[href*='/person.rme/id=']");
             check(Target.Scene, "a[href*='/title.rme/id=']");
             check(Target.Studio, "a[href*='/studio.rme/studio=']");
             break;
@@ -496,13 +524,13 @@ export async function runStashChecker() {
                 stashIdSelector,
                 stashIdEndpoint
             });
-            check(Target.Movie, "div.flex.justify-between > h2", {
+            check(Target.Group, "div.flex.justify-between > h2", {
                 observe: true,
                 displaySelector: e => window.location.pathname.startsWith("/movies/") ? e : null,
                 urlSelector: currentSite,
                 stashIdSelector
             });
-            check(Target.Movie, "div.flex.justify-between > h2", {
+            check(Target.Group, "div.flex.justify-between > h2", {
                 observe: true,
                 displaySelector: e => window.location.pathname.startsWith("/movies/") ? e : null,
                 urlSelector: null,
@@ -512,37 +540,42 @@ export async function runStashChecker() {
             });
             check(Target.Performer, "a[href^='https://theporndb.net/performers/']", {observe: true});
             check(Target.Scene, "a[href^='https://theporndb.net/scenes/'], a[href^='https://theporndb.net/jav/']", {observe: true});
-            check(Target.Movie, "a[href^='https://theporndb.net/movies/']", {observe: true});
+            check(Target.Group, "a[href^='https://theporndb.net/movies/']", {observe: true});
             break;
         }
         case "www.javlibrary.com": {
-            check(Target.Scene, "div#video_title", {
-                urlSelector: _ => currentSite().replace("videoreviews.php", "").replace(/&.*$/, ""),
-                codeSelector: _ => document.querySelector("div#video_id td.text")?.textContent?.trim(),
-                titleSelector: _ => document.querySelector("div#video_id td.text")?.textContent?.trim(),
-            });
-            // generic video links as list view / thumbnail view
             let searchParams = new URLSearchParams(window.location.search)
+            check(Target.Scene, "div#video_title", {
+                urlSelector: _ => currentSite().replace(/videoreviews\.php.*$/, searchParams.get("v") + ".html"),
+                codeSelector: _ => document.querySelector("div#video_id td.text")?.textContent?.trim(),
+                titleSelector: e => firstText(e)?.substringAfter(" "),
+            });
             if (searchParams.has("list")) {
-                check(Target.Scene, ".video a[href^='./?v=jav'], .title a[href^='./?v=jav']", {
+                // list view
+                check(Target.Scene, ".video a[href^='./jav'], .title a[href^='./jav']", {
                     observe: true,
-                    urlSelector: e => closestUrl(e)?.replace(/&.*$/, ""),
-                    codeSelector: e => e.getAttribute("title")?.split(" ", 1)?.[0],
-                    titleSelector: e => e.getAttribute("title")?.replace(/^\S*\s/, ""),
+                    urlSelector: e => closestUrl(e)?.substringBefore("&"),
+                    codeSelector: e => e.getAttribute("title")?.substringBefore(" "),
+                    titleSelector: e => e.getAttribute("title")?.substringAfter(" "),
                 });
             } else {
-                check(Target.Scene, ".video a[href^='./?v=jav']", {
+                // thumbnail view
+                check(Target.Scene, ".video a[href^='./jav']", {
                     observe: true,
-                    urlSelector: e => closestUrl(e)?.replace(/&.*$/, ""),
+                    urlSelector: e => closestUrl(e)?.substringBefore("&"),
                     codeSelector: e => e.querySelector("div.id")?.textContent?.trim(),
                     titleSelector: e => e.querySelector("div.title")?.textContent?.trim() ?? firstText(e),
                 });
             }
             // best reviews
             check(Target.Scene, ".comment strong > a[href^='videoreviews.php?v=jav']", {
-                urlSelector: e => closestUrl(e)?.replace("videoreviews.php", "").replace(/&.*$/, ""),
-                codeSelector: e => firstText(e)?.split(" ")?.[0],
-                titleSelector: e => firstText(e)?.replace(/^\S*\s/, ""),
+                urlSelector: e => {
+                    let url = closestUrl(e)
+                    let page = new URLSearchParams(url?.substringAfter("?")).get("v") + ".html"
+                    return url?.replace(/videoreviews\.php.*$/, page)
+                },
+                codeSelector: e => firstText(e)?.substringBefore(" "),
+                titleSelector: e => firstText(e)?.substringAfter(" "),
             });
             break;
         }
@@ -561,12 +594,57 @@ export async function runStashChecker() {
         case "www.minnano-av.com": {
             if (/actress\d{1,6}/.test(window.location.pathname)) {
                 check(Target.Performer, "h1", {
-                    urlSelector: _ => currentSite().split("?")[0],
+                    urlSelector: _ => currentSite().substringBefore("?"),
                 });
             }
             check(Target.Performer, "a[href*='actress']:not([href*='list']):not([href*='.php']):not([href*='http'])", {
-                urlSelector: e => closestUrl(e)?.split("?")?.[0],
+                urlSelector: e => closestUrl(e)?.substringBefore("?"),
             });
+            break;
+        }
+        case "fc2ppvdb.com": {
+            let prefix = "FC2-PPV-";
+            if (/articles\//.test(window.location.pathname)) {
+                check(Target.Scene, "main h2.title-font", {
+                    observe: true,
+                    codeSelector: _ => `${prefix}${window.location.pathname.substringAfter("articles/")}`,
+                    urlSelector: _ => currentSite(),
+                });
+                check(Target.Studio, "main h2.title-font ~ div a[href*='writers/']", {observe: true});
+                check(Target.Performer, "main h2.title-font ~ div a[href*='actresses/']", {observe: true});
+            }
+            check(Target.Scene, "a[href*='articles/'][title]", {
+                observe: true,
+                codeSelector: e => `${prefix}${e.getAttribute("href")?.substringAfter("articles/")}`,
+            });
+            check(Target.Studio, "a[href*='writers/'][title]", {observe: true});
+            check(Target.Performer, "a[href*='actresses/'][title]", {observe: true});
+            break;
+        }
+        case 'www.avbase.net': {
+            check(Target.Performer, "a[href*='/talents/']:not([href*='on_sale']):not([href*='page='])", {observe: true});
+            check(Target.Scene, "div:not(.bg-base-100) > a[href*='/works/']:not([href*='/works/date']):not([href*='/edit'])", {
+                observe: true,
+                codeSelector: e => e.getAttribute("href")?.substringAfter(":") || e.getAttribute("href")?.substringAfter("works/"),
+            });
+            check(Target.Studio, "a[href*='/makers/']:not([href*='page='])", {observe: true});
+            check(Target.Studio, "a[href*='/labels/']:not([href*='page='])", {observe: true});
+            check(Target.Group, "a[href*='/series/']:not([href*='page='])", {observe: true});
+            if (/talents\//.test(window.location.pathname)) {
+                check(Target.Performer, "h1:first-child", {observe: true})
+            }
+            if (/works\//.test(window.location.pathname)) {
+                check(Target.Scene, "h1:first-child", {
+                    observe: true,
+                    codeSelector: _ => currentSite().substringAfter("works/")?.substringAfter(":") || currentSite().substringAfter("works/"),
+                })
+            }
+            if (/makers\/|labels\//.test(window.location.pathname)) {
+                check(Target.Studio, "h1:first-child", {observe: true})
+            }
+            if (/series\//.test(window.location.pathname)) {
+                check(Target.Group, "h1:first-child", {observe: true})
+            }
             break;
         }
         case "www.indexxx.com": {
@@ -584,7 +662,7 @@ export async function runStashChecker() {
                 observe: true,
                 titleSelector: e => e.getAttribute("title")?.trim()
             });
-            check(Target.Movie, "a[href^='https://www.data18.com/movies/']:not([href*='#']):not([href$='/movies/series']):not([href$='/movies/showcases'])", {
+            check(Target.Group, "a[href^='https://www.data18.com/movies/']:not([href*='#']):not([href$='/movies/series']):not([href$='/movies/showcases'])", {
                 observe: true,
                 nameSelector: e => e.getAttribute("title")?.trim()
             });
@@ -638,7 +716,7 @@ export async function runStashChecker() {
                 urlSelector: e => closestUrl(e)?.match(/\/model\/[^\/]+\/\d+$/)?.[0],
                 nameSelector: e => firstText(e)?.replace("porn", "")?.replace("videos", "")?.trim()
             });
-            check(Target.Performer, "h1", { nameSelector: e => firstText(e)?.replace("Free Amateur Porn - Hobby.porn", "").split("porn videos")?.[0].trim()});
+            check(Target.Performer, "h1", { nameSelector: e => firstText(e)?.replace("Free Amateur Porn - Hobby.porn", "").substringBefore("porn videos")?.trim()});
             check(Target.Performer, "#tab_info > div.model-info > div > b");
             check(Target.Scene, "h1[itemprop='name']", { urlSelector: currentSite });
             check(Target.Scene, "div[class*='item item-video item-lozad'] a[href*='hobby.porn/video/'] div.title-holder", { observe: true });
@@ -650,7 +728,7 @@ export async function runStashChecker() {
             check(Target.Performer, "span.pornStarName.performerCardName, div.userCardNameBlock, span.usernameBadgesWrapper");
             check(Target.Performer, "div.modelVideosTitle, div.subHeaderOverrite > h2", {
                 urlSelector: currentSite,
-                nameSelector: e => firstText(e)?.split("'s")?.[0].trim()
+                nameSelector: e => firstText(e)?.substringBefore("'s")?.trim()
             });
             check(Target.Studio, "[class*='pcVideoListItem'] a[href*='/channels/']");
             check(Target.Studio, "[id='channelsProfile'] h1", { urlSelector: currentSite });
@@ -662,10 +740,10 @@ export async function runStashChecker() {
         case "www.clips4sale.com": {
             let hrefStudio = "[href^='/studio/']";
             check(Target.Studio, "h1[data-testid*='studio-title']", {urlSelector: currentSite});
-            check(Target.Studio, `a[data-testid*='studio-link']${hrefStudio}, a[data-testid*='clip-page-clipCategory']${hrefStudio}`, {urlSelector: e => closestUrl(e)?.split("/Cat")?.[0]});
+            check(Target.Studio, `a[data-testid*='studio-link']${hrefStudio}, a[data-testid*='clip-page-clipCategory']${hrefStudio}`, {urlSelector: e => closestUrl(e)?.substringBefore("/Cat")});
             check(Target.Studio, `a[data-testid*='clip-category-link']${hrefStudio}, a[data-testid*='clip-studio']${hrefStudio}, a[data-testid*='studioAnchor']${hrefStudio}, div[data-testid*='categoryTopStores'] a${hrefStudio}`, {
                 observe: true,
-                urlSelector: e => closestUrl(e)?.split("/Cat")?.[0]
+                urlSelector: e => closestUrl(e)?.substringBefore("/Cat")
             });
             if (window.location.pathname.startsWith("/clips/page/studios")) {
                 check(Target.Studio, `a${hrefStudio}`, {observe: true});
@@ -748,11 +826,11 @@ export async function runStashChecker() {
             } else if (window.location.pathname.startsWith("/episode/")) {
                 check(Target.Scene, "[id='data'] h1", {urlSelector: currentSite});
             } else if (window.location.pathname.startsWith("/video/")) {
-                check(Target.Movie, "[id='data'] h1", {urlSelector: currentSite});
+                check(Target.Group, "[id='data'] h1", {urlSelector: currentSite});
             }
             check(Target.Performer, "a[href*='performer/']", {observe: true});
             check(Target.Scene, "a[href*='episode/']", {observe: true});
-            check(Target.Movie, "a[href*='video/']", {observe: true});
+            check(Target.Group, "a[href*='video/']", {observe: true});
             break;
         }
         case "pmvhaven.com": {
@@ -761,13 +839,13 @@ export async function runStashChecker() {
                 displaySelector: e => window.location.pathname.startsWith("/video/") ? e : null,
                 urlSelector: currentSite
             });
-            check(Target.Scene, "a[href^='/video/'] .v-card-text", {observe: true,});
+            check(Target.Scene, "a[href^='/video/'] .v-card-text", {observe: true});
             check(Target.Studio, ".v-card-title", {
                 observe: true,
                 displaySelector: e => window.location.pathname.startsWith("/creator/") ? e : null,
                 urlSelector: currentSite
             });
-            check(Target.Studio, "a[href^='/creator/'] .v-chip__content", {observe: true,});
+            check(Target.Studio, "a[href^='/creator/'] .v-chip__content", {observe: true});
             break;
         }
         case "fansdb.cc":
@@ -813,8 +891,7 @@ export async function runStashChecker() {
                 ...stashBoxDefault,
                 stashIdSelector: (e) => findId(closestUrl(e)),
             });
-            // Tag by StashId isn't supported by Stash yet
-            /*check(Target.Tag, ".MainContent > .NarrowPage h3 > span", {
+            check(Target.Tag, ".MainContent > .NarrowPage h3 > span", {
                 ...stashBoxDefault,
                 displaySelector: e => window.location.pathname.startsWith("/tags/") ? e : null,  // only on tag page
                 stashIdSelector: () => findId(currentSite()),
@@ -823,7 +900,7 @@ export async function runStashChecker() {
                 ...stashBoxDefault,
                 displaySelector: e => window.location.pathname === "/tags" ? e : null,  // only on overview page
                 stashIdSelector: (e) => findId(closestUrl(e)),
-            });*/
+            });
             break;
         }
         default:
