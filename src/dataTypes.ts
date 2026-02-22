@@ -65,6 +65,7 @@ export enum DataField {
     AliasList = "alias_list",
     Birthdate = "birthdate",
     BitRate = "bit_rate",
+    CareerLength = "career_length",
     Code = "code",
     Date = "date",
     Director = "director",
@@ -135,6 +136,14 @@ export enum Theme {
     Light = "light",
     Dark = "dark",
     Device = "device"
+}
+
+/**
+ * Date display formats
+ */
+export enum DateFormat {
+    Local = "local",
+    Iso = "iso"
 }
 
 /**
