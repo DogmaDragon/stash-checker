@@ -316,23 +316,6 @@ export async function runStashChecker() {
             });
             break;
         }
-        case "www.manyvids.com": {
-            check(Target.Performer, ".ProfileAboutMeUI_stageName__z8bio,.ProfileAboutMeUI_urlHandle__2NqKJ", {
-                observe: true,
-                urlSelector: currentSite,
-                nameSelector: e => firstText(e)?.replace(/^@/, "").trim(),
-            });
-            check(Target.Scene, "h1[class^='VideoMetaInfo_title_']", {
-                observe: true,
-                urlSelector: currentSite,
-                codeSelector: _ => window.location.pathname.split("/")[2]
-            });
-            check(Target.Scene, "[class^='VideoCardUI_videoTitle_'] a[href^='/Video/']", {
-                observe: true,
-                codeSelector: e => e.getAttribute("href")?.split("/")?.[2]
-            });
-            break;
-        }
         case "www.iwara.tv": {
             // Video code in the URL
             let codeRegex = /(?<=video\/)([a-zA-Z0-9]+)(?=\/|$)/
@@ -613,6 +596,11 @@ export async function runStashChecker() {
                 observe: true,
                 codeSelector: e => e.getAttribute("href")?.split("/")?.[2],
                 urlSelector: e => e.getAttribute("href")
+            });
+            check(Target.Performer, ".ProfileAboutMeUI_stageName__z8bio,.ProfileAboutMeUI_urlHandle__2NqKJ", {
+                observe: true,
+                urlSelector: currentSite,
+                nameSelector: e => firstText(e)?.replace(/^@/, "").trim(),
             });
             break;
         }
