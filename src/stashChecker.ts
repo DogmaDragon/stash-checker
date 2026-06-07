@@ -334,8 +334,6 @@ export async function runStashChecker() {
             break;
         }
         case "www.iwara.tv": {
-            // TODO translate to graphql filter
-            //(d: any) => d.files.some((f: any) => f.path.endsWith("_Source.mp4")) ? "green" : "blue"
             // Video code in the URL
             let codeRegex = /(?<=video\/)([a-zA-Z0-9]+)(?=\/|$)/
             // Cut URL after code off
@@ -358,13 +356,11 @@ export async function runStashChecker() {
             break;
         }
         case "oreno3d.com": {
-            //(d: any) => d.files.some((f: any) => f.path.endsWith("_Source.mp4")) ? "green" : "blue"
             check(Target.Scene, "h1.video-h1", {urlSelector: currentSite, titleSelector: null});
             check(Target.Scene, "a h2.box-h2", {titleSelector: null});
             break;
         }
         case "erommdtube.com": {
-            //(d: any) => d.files.some((f: any) => f.path.endsWith("_Source.mp4")) ? "green" : "blue"
             check(Target.Scene, "h1.show__h1", {urlSelector: currentSite, titleSelector: null});
             check(Target.Scene, "h2.main__list-title", {titleSelector: null});
             break;
@@ -601,6 +597,22 @@ export async function runStashChecker() {
             check(Target.Scene, ".video-label > a[href*='/movies/detail/']", {
                 observe: true,
                 codeSelector: firstText,
+            });
+            break;
+        }
+        case "www.manyvids.com": {
+            check(Target.Studio, "h1", {
+                observe: true,
+                urlSelector: currentSite,
+            });
+            check(Target.Studio, "a[href^='/Profile/']", {
+                observe: true,
+                urlSelector: e => closestUrl(e)?.replace(/Store\/Videos$/, ""),
+            });
+            check(Target.Scene, "a[href^='/Video/']", {
+                observe: true,
+                codeSelector: e => e.getAttribute("href")?.split("/")?.[2],
+                urlSelector: e => e.getAttribute("href")
             });
             break;
         }
@@ -871,7 +883,7 @@ export async function runStashChecker() {
                 urlSelector: _ => currentSite().substringBefore('?')
             });
 
-            check(Target.Scene, "a.playable:not(.artwork)[href*='/films/']", {
+            check(Target.Scene, "a.playable:not(.artwork):is([href*='/films/'],[href*='/massage/'],[href*='/sexed/'])", {
                 observe: true,
                 urlSelector: e => e.closest("a")?.href?.substringBefore('?'),
                 titleSelector: e => directChildTextNode(e.querySelector('h4'))?.textContent?.trim(),
@@ -884,6 +896,44 @@ export async function runStashChecker() {
             check(Target.Gallery, "a[href*='/photos/']:not([href*='#'])", {
                 observe: true,
                 urlSelector: e => e.closest("a")?.href?.substringBefore('?')
+            });
+			check(Target.Scene, "a.open-in-content-overlay:not(.playable):is([href*='/films/'],[href*='/massage/'])", {
+				observe: true,
+				urlSelector: e => e.closest("a")?.href?.substringBefore('?'),
+				titleSelector: e => e.querySelector('.details strong')?.textContent?.trim(),
+				displaySelector: e => e.querySelector('.details strong')
+			});
+			check(Target.Scene, "a[href*='/sexed/']:not(.playable)", {
+				observe: true,
+				urlSelector: e => e.closest("a")?.href?.substringBefore('?'),
+				titleSelector: e => (e.querySelector('.details strong') ?? e.closest('.item')?.querySelector('h5'))?.textContent?.trim(),
+				displaySelector: e => e.querySelector('.details strong') ?? e.closest('.item')?.querySelector('h5') as Element | undefined
+			});
+            break;
+        }
+        case "puffynetwork.com":
+        case "www.puffynetwork.com":
+        case "members.puffynetwork.com": {
+            // Detail page — scene title heading; strip fragment so #set on gallery view doesn't break matching
+            check(Target.Scene, "h2.title span", {
+                observe: true,
+                urlSelector: _ => currentSite().substringBefore('#')
+            });
+            // Figure cards — performer, name from <a title="...">
+            check(Target.Performer, "figure a[href*='/girls/']", {
+                observe: true,
+                nameSelector: e => e.getAttribute("title"),
+                displaySelector: e => e.closest("figure")?.querySelector("figcaption > strong")
+            });
+            // Scene listing cards — image-wrapper link, title from sibling text node
+            check(Target.Scene, "a.image-wrapper[href^='/videos/']", {
+                observe: true,
+                titleSelector: e => directChildTextNode(e.closest("li")?.querySelector("strong.col-xs-7"))?.textContent?.trim(),
+                displaySelector: e => directChildTextNode(e.closest("li")?.querySelector("strong.col-xs-7"))
+            });
+            // Scene listing cards — in-card performer link
+            check(Target.Performer, "strong.col-xs-7 a[href*='/girls/']", {
+                observe: true
             });
             break;
         }
@@ -976,6 +1026,46 @@ export async function runStashChecker() {
             });
             break;
         }
+		case "playboyplus.com":
+		case "members.playboyplus.com":
+		case "www.playboyplus.com": {
+			check(Target.Scene, "a[href*='/en/update/']:has(.Icon-Video)", {
+				observe: true,
+				urlSelector: e => e.closest("a")?.href?.substringBefore('?'),
+				titleSelector: e => e.querySelector('.Card-Info-Title')?.textContent?.trim(),
+				displaySelector: e => e.querySelector('.Card-Info-Title')
+			});
+			check(Target.Gallery, "a[href*='/en/update/']:has(.Icon-Picture)", {
+				observe: true,
+				urlSelector: e => e.closest("a")?.href?.substringBefore('?'),
+				titleSelector: e => e.querySelector('.Card-Info-Title')?.textContent?.trim(),
+				displaySelector: e => e.querySelector('.Card-Info-Title')
+			});
+			check(Target.Performer, "a[href*='/en/model/view/']", {
+				observe: true,
+				urlSelector: e => e.closest("a")?.href?.substringBefore('?'),
+				   nameSelector: e => e.querySelector('.ActorThumb-Card-Name-Text')?.textContent?.trim() ?? e.getAttribute('title') ?? e.textContent?.trim(),
+                displaySelector: e => e.querySelector('.ActorThumb-Card-Name-Text') ?? e
+			});
+			if (window.location.pathname.startsWith('/en/model/view/')) {
+				check(Target.Performer, "h1.Title", {
+					observe: true,
+					urlSelector: _ => currentSite().substringBefore('?')
+				});
+			}
+			// Note: <title> tag prepends "Pics from" and is unreliable - use h1 instead
+			if (window.location.pathname.startsWith('/en/update/')) {
+				check(Target.Scene, "h1.TitleBlock-Title", {
+					observe: true,
+					urlSelector: _ => currentSite().substringBefore('?')
+				});
+				check(Target.Gallery, "h1.TitleBlock-Title", {
+					observe: true,
+					urlSelector: _ => currentSite().substringBefore('?')
+				});
+			}
+			break;
+		}
         default:
             console.warn("No configuration for website found.");
             break;
