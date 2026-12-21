@@ -597,10 +597,17 @@ export async function runStashChecker() {
                 codeSelector: e => e.getAttribute("href")?.split("/")?.[2],
                 urlSelector: e => e.getAttribute("href")
             });
-            check(Target.Performer, ".ProfileAboutMeUI_stageName__z8bio,.ProfileAboutMeUI_urlHandle__2NqKJ", {
+            check(Target.Performer, "div[class^='ProfileAboutMeUI'] > h1", {
+                observe: true,
+                urlSelector: currentSite,
+                nameSelector: e => firstText(e),
+            });
+            check(Target.Performer, "div[class^='ProfileAboutMeUI'] > h2", {
                 observe: true,
                 urlSelector: currentSite,
                 nameSelector: e => firstText(e)?.replace(/^@/, "").trim(),
+                displaySelector: _ => null,
+                ...({ignoreSingleName: false} as any),
             });
             break;
         }
