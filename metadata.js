@@ -38,7 +38,7 @@ const wow = [
 ];
 
 export default {
-    name: "Stash Checker",
+    name: "Stash Checker (fork)",
     description: packageJson.description,
     icon: "https://docs.stashapp.cc/assets/images/favicon.ico",
     version: packageJson.version,
