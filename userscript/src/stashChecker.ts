@@ -1171,6 +1171,60 @@ export async function runStashChecker() {
             });
             break;
         }
+        case "network:paysitemanager": {
+            let path = window.location.pathname
+            if (path.startsWith("/updates/")) {
+                check(Target.Scene, "h1", {
+                    urlSelector: _ => currentSite().substringBefore('?')
+                });
+            } else if (path.startsWith("/models/")) {
+                // Some sites show a bio with the name, others only a "<name> videos" heading
+                if (document.querySelector(".modelBioInfo > h1")) {
+                    check(Target.Performer, ".modelBioInfo > h1", {
+                        urlSelector: _ => currentSite().substringBefore('?'),
+                        nameSelector: e => document.querySelector(".modelBioPic img")?.getAttribute("alt") ?? firstText(e)
+                    });
+                } else {
+                    check(Target.Performer, ".modelArea .videoArea > .subTitle", {
+                        urlSelector: _ => currentSite().substringBefore('?'),
+                        nameSelector: e => firstText(e)?.replace(/ videos$/i, "")
+                    });
+                }
+            }
+            // Scene cards on the front page, update lists, search results, performer and scene pages
+            check(Target.Scene, ":is(.videoBlock, .videoBlock-sm) h3 > a[href*='/updates/']", {
+                observe: true,
+                urlSelector: e => closestUrl(e)?.substringBefore('?')
+            });
+            // Performer links on scene cards, performer cards and scene pages
+            check(Target.Performer, ":is(.videoBlock, .videoBlock-sm) .modelName > a[href*='/models/'], .modelBlock h3 > a[href*='/models/'], div.models li > a[href*='/models/']", {
+                observe: true,
+                urlSelector: e => closestUrl(e)?.substringBefore('?')
+            });
+            break;
+        }
+        case "network:xsiteability": {
+            // Scene links may carry an extra "&user=<site>" parameter. Normalize to "/x-new/new-set.php?setid=<id>"
+            let sceneUrl = (url: string | undefined) => {
+                let id = url?.match(/\/new-set\.php\?(?:.*&)?setid=(\d+)/)?.[1]
+                return id ? `${window.location.origin}/x-new/new-set.php?setid=${id}` : undefined
+            }
+            // Some sites show quotes with stray backslashes, e.g. "Jolie\'s Strappado"
+            let sceneTitle = (e: Element) => firstText(e)?.replace(/\\(['"\\])/g, "$1")
+            if (window.location.pathname.endsWith("/new-set.php")) {
+                check(Target.Scene, ".container > .row-fluid > .span12 > h3", {
+                    urlSelector: _ => sceneUrl(currentSite()),
+                    titleSelector: sceneTitle
+                });
+            }
+            // Scene cards on the home page, grid and list views and search results
+            check(Target.Scene, "a[href*='new-set.php?setid='] > .album-block > :is(h3, h4)", {
+                observe: true,
+                urlSelector: e => sceneUrl(closestUrl(e)),
+                titleSelector: sceneTitle
+            });
+            break;
+        }
         default:
             console.warn("No configuration for website found.");
             break;
