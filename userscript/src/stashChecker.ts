@@ -3,6 +3,7 @@ import {CheckOptions, Target} from "./dataTypes";
 import {firstText} from "./utils";
 import {isSiteBlocked} from "./settings/menu";
 import {capitalized} from "./util/stringUtils";
+import networks from "./networks.json";
 
 export async function runStashChecker() {
     // Stop, if site block is configured
@@ -16,7 +17,11 @@ export async function runStashChecker() {
     let closestUrl = (e: Element) => e.closest("a")?.href
     let directChildTextNode = (e: Element | null | undefined) => Array.from(e?.childNodes ?? []).find(n => n.isText() && !n.textContent?.isBlank())
 
-    switch (window.location.host) {
+    // Sites sharing a CMS are listed in networks.json and configured together as "network:<name>"
+    let host = window.location.host
+    let network = Object.entries(networks).find(([_, hosts]) => hosts.includes(host))?.[0]
+
+    switch (network ? `network:${network}` : host) {
         case "4based.com": {
             check(Target.Performer, "span.max-width", {
                 observe: true,
@@ -460,6 +465,96 @@ export async function runStashChecker() {
             check(Target.Studio, "a[href*='/studio.rme/studio=']");
             break;
         }
+        case "www.imdb.com": {
+            if (window.location.pathname.startsWith("/title/")) {
+                // Scene page
+                check(Target.Scene, "[data-testid='hero__pageTitle'] > span[data-testid='hero__primary-text']", {
+                    urlSelector: _ => currentSite().substringBefore("?")
+                });
+            } else if (window.location.pathname.startsWith("/name/")) {
+                // Person page
+                check(Target.Performer, "[data-testid='hero__pageTitle'] > span[data-testid='hero__primary-text']", {
+                    urlSelector: _ => currentSite().substringBefore("?")
+                });
+            }
+            // Featured today
+            check(Target.Scene, "a.ipc-slate-card__title[data-testid='title']", {
+                observe: true,
+                urlSelector: e => closestUrl(e)?.substringBefore("?")
+            });
+            // More like this
+            check(Target.Scene, "a > span[data-testid='title']", {
+                observe: true,
+                urlSelector: e => closestUrl(e)?.substringBefore("?")
+            });
+            // All cast
+            check(Target.Performer, "li[data-testid='name-credits-list-item'] a[href^='/name/']", {
+                observe: true,
+                urlSelector: e => closestUrl(e)?.substringBefore("?")
+            });
+            // Top Cast
+            check(Target.Performer, "a[data-testid='title-cast-item__actor'][href^='/name/']", {
+                observe: true,
+                urlSelector: e => closestUrl(e)?.substringBefore("?")
+            });
+            // Details People list
+            check(Target.Performer, "li[data-testid='title-pc-principal-credit'] > div a[href^='/name/']", {
+                observe: true,
+                urlSelector: e => closestUrl(e)?.substringBefore("?")
+            });
+            // Born Today
+            check(Target.Performer, "div[data-testid='name-born-today-card']", {
+                observe: true,
+                displaySelector: e => e.querySelector("div[data-testid='born-today-name']"),
+                nameSelector: e => e.querySelector("div[data-testid='born-today-name']")?.textContent?.trim(),
+                urlSelector: e => e.querySelector("a")?.href?.substringBefore("?"),
+            });
+            // Trending People
+            check(Target.Performer, "div[data-testid='popular-celebrity-card']", {
+                observe: true,
+                displaySelector: e => e.querySelector("div[data-testid='popular-celebrity-name-text']"),
+                nameSelector: e => e.querySelector("div[data-testid='popular-celebrity-name-text']")?.textContent?.trim(),
+                urlSelector: e => e.querySelector("a")?.href?.substringBefore("?"),
+            });
+            // Recently Viewed (Scene)
+            check(Target.Scene, "div[data-testid='shoveler-items-container'] > div > a[href^='/title/']", {
+                observe: true,
+                urlSelector: e => closestUrl(e)?.substringBefore("?")
+            });
+            // Recently Viewed (Person)
+            check(Target.Performer, "div[data-testid='shoveler-items-container'] > div > a[href^='/name/']", {
+                observe: true,
+                urlSelector: e => closestUrl(e)?.substringBefore("?")
+            });
+            // Top box office
+            check(Target.Scene, "div[data-testid='feature-row-top-box-office'] a[href^='/title/']", {
+                observe: true,
+                urlSelector: e => closestUrl(e)?.substringBefore("?")
+            });
+            // Coming Soon
+            check(Target.Scene, "div.ipc-slate-card__content > div > a[href^='/title/']", {
+                observe: true,
+                displaySelector: e => e.querySelector("div.ipc-slate-card__title-text"),
+                nameSelector: e => e.querySelector("div.ipc-slate-card__title-text")?.textContent?.trim(),
+                urlSelector: e => closestUrl(e)?.substringBefore("?")
+            });
+            // Person - Upcoming, Previous
+            check(Target.Scene, "a.ipc-metadata-list-summary-item__t[href^='/title/']", {
+                observe: true,
+                urlSelector: e => closestUrl(e)?.substringBefore("?")
+            });
+            // Personal Details
+            check(Target.Performer, "a.ipc-metadata-list-item__list-content-item--link[href^='/name/']", {
+                observe: true,
+                urlSelector: e => closestUrl(e)?.substringBefore("?")
+            });
+            // Known for
+            check(Target.Scene, "a.ipc-primary-image-list-card__title[href^='/title/']", {
+                observe: true,
+                urlSelector: e => closestUrl(e)?.substringBefore("?")
+            });
+            break;
+        }
         case "javdb.com": {
             check(Target.Scene, ".video-detail > h2", {
                 urlSelector: currentSite,
@@ -584,10 +679,19 @@ export async function runStashChecker() {
             break;
         }
         case "www.manyvids.com": {
-            check(Target.Studio, "h1", {
-                observe: true,
-                urlSelector: currentSite,
-            });
+            if (window.location.pathname.startsWith("/Video/")) {
+                // The h1 on a video page is the video title
+                check(Target.Scene, "h1", {
+                    observe: true,
+                    urlSelector: currentSite,
+                    codeSelector: () => window.location.pathname.split("/")[2],
+                });
+            } else {
+                check(Target.Studio, "h1", {
+                    observe: true,
+                    urlSelector: currentSite,
+                });
+            }
             check(Target.Studio, "a[href^='/Profile/']", {
                 observe: true,
                 urlSelector: e => closestUrl(e)?.replace(/Store\/Videos$/, ""),
@@ -803,43 +907,18 @@ export async function runStashChecker() {
             });
             break;
         }
-        case "www.slayed.com":
-        case "www.blacked.com":
-        case "www.tushy.com":
-        case "www.vixen.com":
-        case "www.blackedraw.com":
-        case "www.tushyraw.com":
-        case "www.deeper.com":
-        case "www.milfy.com":
-        case "www.wifey.com": {
+        case "network:vixen": {
             check(Target.Scene, 'a[data-test-component="TitleLink"]', {observe: true});
             check(Target.Scene, 'h1[data-test-component="VideoTitle"]', {observe: true});
             check(Target.Performer, "a[href*='/performers/']", {observe: true});
             break;
         }
-        case "www.angelslove.xxx":
-        case "www.sensuallove.xxx":
-        case "www.wowgirlsblog.com":
-        case "www.ultrafilms.xxx":
-        case "www.18onlygirlsblog.com": {
+        case "network:wow": {
             check(Target.Scene, "article a header span");
             check(Target.Performer, "a[href*='/actor/']");
             break;
         }
-        case "www.metart.com":
-        case "www.metartx.com":
-        case "www.sexart.com":
-        case "www.vivthomas.com":
-        case "www.thelifeerotic.com":
-        case "www.straplez.com":
-        case "www.errotica-archives.com":
-        case "www.domai.com":
-        case "www.goddessnudes.com":
-        case "www.eroticbeauty.com":
-        case "www.lovehairy.com":
-        case "www.alsscan.com":
-        case "www.rylskyart.com":
-        case "www.eternaldesire.com": {
+        case "network:metart": {
             check(Target.Scene, "a[href*='/movie']:not(.tab):not(:has(.update-stream-card))", {observe: true});
             check(Target.Gallery, "a[href*='/gallery/']:not(.page-button):not(:has(.update-stream-card))", {observe: true});
             check(Target.Performer, "a[href*='/model/']:not([href*='/movie']):not([href*='/gallery/']):not(.page-button):not(.tab):not(:has(.update-stream-card))", {observe: true});
@@ -952,18 +1031,18 @@ export async function runStashChecker() {
             break;
         }
         case "pmvhaven.com": {
-            check(Target.Scene, "h1.pl-2", {
+            check(Target.Scene, "h1.font-bold", {
                 observe: true,
                 displaySelector: e => window.location.pathname.startsWith("/video/") ? e : null,
                 urlSelector: currentSite
             });
-            check(Target.Scene, "a[href^='/video/'] .v-card-text", {observe: true});
-            check(Target.Studio, ".v-card-title", {
+            check(Target.Scene, "a[href^='/video/'] h3, a[href^='/video/'] h4", {observe: true});
+            check(Target.Studio, "h1.font-bold", {
                 observe: true,
-                displaySelector: e => window.location.pathname.startsWith("/creator/") ? e : null,
+                displaySelector: e => (window.location.pathname.startsWith("/creator/") || window.location.pathname.startsWith("/users/")) ? e : null,
                 urlSelector: currentSite
             });
-            check(Target.Studio, "a[href^='/creator/'] .v-chip__content", {observe: true});
+            check(Target.Studio, "a[href^='/creator/'] h3, a[href^='/users/'] h3, [class*='group/uploader'] span", {observe: true});
             break;
         }
         case "fansdb.cc":
@@ -1061,6 +1140,37 @@ export async function runStashChecker() {
 			}
 			break;
 		}
+        case "futilestruggles.com":
+        case "www.futilestruggles.com": {
+            // Normalize to the URL format linked throughout the site, e.g. "/trial/gallery.php?id=2694&type=vids"
+            let sceneUrl = (url: string | undefined) => {
+                let id = url?.match(/\/gallery\.php\?(?:.*&)?id=(\d+)/)?.[1]
+                return id ? `https://www.futilestruggles.com/trial/gallery.php?id=${id}&type=vids` : undefined
+            }
+            let performerUrl = (url: string | undefined) => {
+                let id = url?.match(/\/sets\.php\?(?:.*&)?id=(\d+)/)?.[1]
+                return id ? `https://www.futilestruggles.com/trial/sets.php?id=${id}` : undefined
+            }
+            if (window.location.pathname.endsWith("/gallery.php")) {
+                check(Target.Scene, "div.title_bar > span", {
+                    urlSelector: _ => sceneUrl(currentSite())
+                });
+            } else if (window.location.pathname.endsWith("/sets.php")) {
+                check(Target.Performer, "div.title_bar > span.title_bar_hilite", {
+                    urlSelector: _ => performerUrl(currentSite())
+                });
+            }
+            // Update cards on the front page, search results, performer pages and related scenes
+            check(Target.Scene, "div.update_details > a[href*='gallery.php?id=']:not(:has(img))", {
+                observe: true,
+                urlSelector: e => sceneUrl(closestUrl(e))
+            });
+            check(Target.Performer, "span.update_models > a[href*='sets.php?id=']", {
+                observe: true,
+                urlSelector: e => performerUrl(closestUrl(e))
+            });
+            break;
+        }
         default:
             console.warn("No configuration for website found.");
             break;
