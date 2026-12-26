@@ -1274,6 +1274,142 @@ export async function runStashChecker() {
             });
             break;
         }
+        case "closeupmall.com":
+        case "www.closeupmall.com":
+        case "megamalldownloads.com":
+        case "www.megamalldownloads.com": {
+            // Shops with the same Shopify theme.
+            // Product links may be "/products/<slug>" or "/collections/<collection>/products/<slug>" with tracking parameters.
+            // Normalize to the canonical "/products/<slug>" URL.
+            let productUrl = (url: string | undefined) => {
+                let slug = url?.match(/\/products\/([^/?#]+)/)?.[1]
+                return slug ? `https://${window.location.host.replace(/^www\./, "")}/products/${slug}` : undefined
+            }
+            if (window.location.pathname.includes("/products/")) {
+                check(Target.Scene, "h1[itemprop='name']", {
+                    urlSelector: _ => productUrl(currentSite())
+                });
+            }
+            // Product cards on search, collection and product pages
+            check(Target.Scene, "a.product-grid-item[href*='/products/']", {
+                observe: true,
+                urlSelector: e => productUrl(closestUrl(e)),
+                titleSelector: e => e.querySelector(":scope > p")?.textContent?.trim(),
+                displaySelector: e => e.querySelector(":scope > p")
+            });
+            break;
+        }
+        case "houseofgord.com":
+        case "www.houseofgord.com": {
+            // The site navigates with Turbo, so pages can change without a reload: check the path when elements appear
+            let isScenePage = () => window.location.pathname.startsWith("/d/")
+            // "Featuring:" lists performers separated by commas, then the machines used, sometimes after " - ".
+            // Keywords follow after a line break. All of them link to "/b/<slug>".
+            let featuredPerformers = (block: Element) => {
+                let performers: Element[] = []
+                let expectPerformer = true
+                for (let node of Array.from(block.childNodes)) {
+                    if (node.nodeName === "BR") break
+                    if (node.isText()) {
+                        let text = node.textContent ?? ""
+                        if (text.includes("-")) break
+                        if (text.includes(",")) expectPerformer = true
+                    } else if (node.nodeName === "A") {
+                        if (!expectPerformer) break
+                        performers.push(node as Element)
+                        expectPerformer = false
+                    }
+                }
+                return performers
+            }
+            let isPerformer = (link: Element) => {
+                let block = link.parentElement
+                return !!block?.textContent?.trim().startsWith("Featuring:") && featuredPerformers(block).includes(link)
+            }
+
+            check(Target.Scene, "#main_content > div.text-2xl", {
+                observe: true,
+                urlSelector: _ => currentSite().substringBefore("?"),
+                displaySelector: e => isScenePage() ? e : null
+            });
+            // Scene cards: the title link, not the thumbnail or description links
+            check(Target.Scene, "a[href^='/d/']:not(:has(img, p))", {
+                observe: true,
+                urlSelector: e => closestUrl(e)?.substringBefore("?")
+            });
+            // names use non-breaking spaces
+            let performerName = (link: Element | undefined) => link?.textContent?.replace(/\s+/g, " ").trim()
+            check(Target.Performer, "a[href^='/b/']", {
+                observe: true,
+                displaySelector: e => isPerformer(e) ? e : null,
+                nameSelector: performerName
+            });
+            // Performer pages share "/b/<slug>" and their layout with tag and machine pages. On a performer's page,
+            // the "Featuring:" lines of its scenes link back to the page itself. Its heading ("Lydia Mc Lane, page 1 of 14")
+            // spells names differently, so take the name from that link ("Lydia McLane").
+            let ownPerformerLink = (main: Element) => Array.from(main.querySelectorAll("a[href^='/b/']"))
+                .find(a => a.getAttribute("href") === window.location.pathname && isPerformer(a))
+            check(Target.Performer, "#main_content", {
+                observe: true,
+                displaySelector: e => ownPerformerLink(e) ? Array.from(e.querySelectorAll(":scope > div"))
+                    .find(div => /, page \d+ of \d+$/.test(div.textContent?.trim() ?? "")) : null,
+                urlSelector: _ => currentSite().substringBefore("?"),
+                nameSelector: e => performerName(ownPerformerLink(e))
+            });
+            break;
+        }
+        case "zfx-shockwavevideo.com":
+        case "www.zfx-shockwavevideo.com": {
+            // Titles read "ZFX - Creep" (or "ZFX-Shockwave - ...") on movie pages, just "Creep" in the movie list
+            let movieTitle = (title: string | undefined) => title?.replace(/^ZFX(-Shockwave)?\s*-\s*/, "").trim()
+            if (window.location.pathname.endsWith("-movie.html")) {
+                check(Target.Scene, "body > h1", {
+                    urlSelector: _ => currentSite().substringBefore("?"),
+                    titleSelector: e => movieTitle(e.textContent ?? undefined)
+                });
+            }
+            // Movie list: each link holds a thumbnail and the title. Movie pages are named "...-bondage-movie.html",
+            // once just "...-movie.html".
+            check(Target.Scene, "a[href$='-movie.html']", {
+                urlSelector: e => closestUrl(e)?.substringBefore("?")
+            });
+            // Damsels and villains lists
+            check(Target.Performer, "a[href*='zfx-models/']", {
+                urlSelector: e => closestUrl(e)?.substringBefore("?")
+            });
+            break;
+        }
+        case "estore.surfnetcorp.com": {
+            if (window.location.pathname.startsWith("/store/zfxproductions/")) {
+                // The ZFX store. Products are full movies ("ZFX - Creep-Full Movie", once "-Full-Movie") and clips
+                // ("ZFX - Creep Clip 03"), a few named "ZFX-Shockwave - ..." or "ZFX- ...".
+                // Links add the category ("products.cfm?fullid=<id>&id=867") and spell it "fullid" or "FullID".
+                let productUrl = (url: string | undefined) => {
+                    let id = url?.match(/[?&]fullid=([^&#]+)/i)?.[1]
+                    return id ? `https://estore.surfnetcorp.com/store/zfxproductions/products.cfm?fullid=${id}` : undefined
+                }
+                let productTitle = (title: string | null | undefined) =>
+                    title?.trim().replace(/^ZFX(-Shockwave)?\s*-\s*/, "").replace(/\s*-\s*Full[ -]Movie$/, "").trim()
+                // Product page
+                check(Target.Scene, "h1.product-info-title", {
+                    urlSelector: _ => productUrl(currentSite()),
+                    titleSelector: e => productTitle(e.textContent)
+                });
+                // Product cards in categories and best sellers. Long titles are cut off ("...") but complete in "title".
+                check(Target.Scene, ".product-card h3.product-title", {
+                    observe: true,
+                    urlSelector: e => productUrl(e.closest(".product-card")?.querySelector<HTMLAnchorElement>("a[href*='fullid=' i]")?.href),
+                    titleSelector: e => productTitle(e.getAttribute("title"))
+                });
+                // "You May Also Enjoy" cards on product pages
+                check(Target.Scene, ".cross-sell-title", {
+                    observe: true,
+                    urlSelector: e => productUrl(closestUrl(e)),
+                    titleSelector: e => productTitle(e.textContent)
+                });
+            }
+            break;
+        }
         default:
             console.warn("No configuration for website found.");
             break;

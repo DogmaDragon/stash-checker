@@ -1,10 +1,13 @@
 
 ## [WIP]
 
+- Add ZFX Productions
+- Add House of Gord
 - Add MyMemberSite sites (372 sites)
-- Add XSiteAbility sites (90 sites)
+- Add XSiteAbility sites (92 sites)
 - Add PaysiteManager sites (45 sites)
 - Add Futile Struggles
+- Add MegaMallDownloads and CloseUpMall
 
 ## [1.2.4]
 
